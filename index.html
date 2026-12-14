@@ -162,11 +162,32 @@
   .stat b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
   .stat span { font-size: 13px; color: var(--muted); }
   .ws { padding: 20px; }
-  .ws-top { display: flex; align-items: center; gap: 14px; }
-  .ws-ava { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 21px; font-weight: 800; color: #fff; background: var(--grad); flex: none; overflow: hidden; }
-  .ws-ava img { width: 100%; height: 100%; object-fit: cover; }
-  .ws-name { font-weight: 800; font-size: 17px; line-height: 1.25; }
+  .ws-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-top: 4px; }
+  .ws-ava { position: relative; width: 118px; height: 118px; border-radius: 50%; padding: 3px; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #fff; background: var(--grad); flex: none; margin-bottom: 10px;
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .ws-ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; border-radius: 50%; border: 3px solid var(--surface-solid); }
+  .ws-dot { position: absolute; right: 8px; bottom: 8px; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); border: 3px solid var(--surface-solid); animation: ping 2s infinite; }
+  .ws-name { font-weight: 800; font-size: 20px; line-height: 1.25; }
   .ws-role { font-size: 13px; color: var(--muted); }
+  .ws-avail { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ok); padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 13%, transparent); }
+  .ws .tabs { display: flex; justify-content: center; width: fit-content; margin-inline: auto; }
+  .btn svg { flex: none; }
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+  .why-card { padding: 26px; display: flex; flex-direction: column; align-items: flex-start; }
+  .why-card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--cyan); }
+  .why-card .ic svg { width: 20px; height: 20px; }
+  .why-card h4 { font-size: 17px; margin: 16px 0 8px; line-height: 1.3; }
+  .why-card p { font-size: 14px; color: var(--muted); }
+  .why-card .link-pill { margin-top: 14px; }
+  .hire { margin-top: 18px; padding: 26px 28px; }
+  .hire h4 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+  .hire-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .hire-grid div { padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+  .hire-grid small { display: block; color: var(--faint); font-size: 12px; }
+  .hire-grid b { font-size: 14px; line-height: 1.45; display: block; margin-top: 2px; }
+  .hire-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  @media (max-width: 1020px) { .why, .hire-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .why, .hire-grid { grid-template-columns: 1fr; } }
   .ws .tabs { margin-top: 18px; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
   .ws .tab { border: 0; padding: 6px 12px; font-size: 12.5px; background: transparent; backdrop-filter: none; }
   .ws .tab.on { background: var(--surface-solid); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
@@ -429,7 +450,8 @@ const GH = "https://github.com/atomic2551";
 const PROFILE = {
   name: "Boboqulov Rahmatjon",
   brand: "RAHMATJON",
-  photo: "",                                   // rasm qo‘shsangiz: "img/photo.jpg"
+  photo: "img/photo.jpg",
+  cv: "cv/Rahmatjon_Boboqulov_CV.pdf",          // "CV yuklab olish" tugmasi
   email: "boboqulovrahmatjon6@gmail.com",
   role: { uz: "Vibe Coder · AI bilan full-stack dasturlash", en: "Vibe Coder · Full-stack development with AI", ru: "Vibe Coder · Full-stack разработка с AI" },
   role2: { uz: "Kiberxavfsizlik / SOC yo‘nalishi", en: "Cybersecurity / SOC track", ru: "Направление: кибербезопасность / SOC" },
@@ -441,6 +463,28 @@ const PROFILE = {
     en: "I build apps together with AI agents: I define the idea precisely, steer the architecture, then review, test and ship every piece. That’s how I’ve built an Android app, a 3D web platform and SOC systems.",
     ru: "Создаю приложения вместе с AI-агентами: чётко формулирую идею, управляю архитектурой, проверяю, тестирую и запускаю каждую часть. Так я создал Android-приложение, 3D веб-платформу и SOC-системы."
   },
+
+  availability: { uz: "Ishga tayyor · masofaviy yoki Qarshi", en: "Available · remote or Karshi", ru: "Готов к работе · удалённо или Карши" },
+
+  // "Nega aynan men?" — ish beruvchi uchun dalillar bilan
+  why: [
+    { icon: "check", title: { uz: "Mijozga topshirilgan mahsulot", en: "Delivered to a real client", ru: "Сдано реальному клиенту" },
+      desc: { uz: "SAVDO HISOB — do‘kon uchun oflayn Android ilova. MVP tayyorlanib, mijozga namoyish qilingan va keyingi bosqichlar rejalashtirilgan.", en: "SAVDO HISOB — an offline Android app for a shop. The MVP was built, demoed to the client and its next stages are planned.", ru: "SAVDO HISOB — офлайн Android-приложение для магазина. MVP готов, показан клиенту, следующие этапы запланированы." } },
+    { icon: "cube", title: { uz: "Jonli 3D platforma", en: "A live 3D platform", ru: "Живая 3D-платформа" },
+      desc: { uz: "ArchiVision BIM internetda ishlayapti: CAD chizmadan 8 qavatli, to‘liq jihozlangan 3D bino. Hoziroq ochib ko‘rish mumkin.", en: "ArchiVision BIM runs online: a fully furnished 8-story 3D building generated from a CAD drawing. You can open it right now.", ru: "ArchiVision BIM работает онлайн: полностью обставленное 8-этажное 3D-здание из CAD-чертежа. Можно открыть прямо сейчас." },
+      link: { label: { uz: "Jonli demoni ochish", en: "Open the live demo", ru: "Открыть демо" }, url: "https://archivision-72hd.onrender.com/" } },
+    { icon: "shield", title: { uz: "Xavfsizlikni o‘ylab yozaman", en: "Security-minded", ru: "Думаю о безопасности" },
+      desc: { uz: "Ilova kodini xavfsizlik bo‘yicha audit qilganman (Capri Secure); TCM Security, OPSWAT va boshqa 6 ta sertifikat.", en: "I’ve run a security audit of an app’s source code (Capri Secure); 6 certificates incl. TCM Security and OPSWAT.", ru: "Проводил аудит безопасности кода приложения (Capri Secure); 6 сертификатов, включая TCM Security и OPSWAT." } },
+    { icon: "bolt", title: { uz: "Tez o‘rganaman va yetkazaman", en: "Learn fast, ship fast", ru: "Быстро учусь и делаю" },
+      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — bir yilda 10 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 10 projects in one year, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 10 проектов за год, с тестами и документацией." } }
+  ],
+  // Ish formati (o‘zingizga moslab o‘zgartiring)
+  hire: [
+    { label: { uz: "Lavozimlar", en: "Roles", ru: "Позиции" }, value: { uz: "Junior Full-stack / Mobile dasturchi · Junior SOC Analyst", en: "Junior Full-stack / Mobile developer · Junior SOC Analyst", ru: "Junior Full-stack / Mobile разработчик · Junior SOC Analyst" } },
+    { label: { uz: "Ish turi", en: "Type", ru: "Формат занятости" }, value: { uz: "To‘liq stavka · yarim stavka · amaliyot · frilans", en: "Full-time · part-time · internship · freelance", ru: "Полная · частичная · стажировка · фриланс" } },
+    { label: { uz: "Joylashuv", en: "Location", ru: "Локация" }, value: { uz: "Masofaviy yoki Qarshi", en: "Remote or Karshi, Uzbekistan", ru: "Удалённо или Карши" } },
+    { label: { uz: "Tillar", en: "Languages", ru: "Языки" }, value: { uz: "O‘zbek · Ingliz (B1–B2)", en: "Uzbek · English (B1–B2)", ru: "Узбекский · Английский (B1–B2)" } }
+  ],
 
   // "Vibe coding" bo‘limi: ish jarayoni va AI vositalar
   vibe: {
@@ -711,8 +755,13 @@ const PROFILE = {
    2) INTERFEYS MATNLARI
    ===================================================================== */
 const UI = {
-  nav: { home: ["Bosh sahifa", "Home", "Главная"], vibe: ["Vibe coding", "Vibe coding", "Vibe coding"], projects: ["Loyihalar", "Projects", "Проекты"], about: ["Haqimda", "About", "Обо мне"], certificates: ["Sertifikatlar", "Certificates", "Сертификаты"], contact: ["Aloqa", "Contact", "Контакты"] },
+  nav: { home: ["Bosh sahifa", "Home", "Главная"], why: ["Nega men", "Why me", "Почему я"], vibe: ["Vibe coding", "Vibe coding", "Vibe coding"], projects: ["Loyihalar", "Projects", "Проекты"], about: ["Haqimda", "About", "Обо мне"], certificates: ["Sertifikatlar", "Certificates", "Сертификаты"], contact: ["Aloqa", "Contact", "Контакты"] },
   vibeEyebrow: ["Mening ish uslubim", "How I work", "Как я работаю"],
+  downloadCv: ["CV yuklab olish", "Download CV", "Скачать CV"],
+  whyEyebrow: ["Ish beruvchilar uchun", "For employers", "Для работодателей"],
+  whyTitle: ["Nega aynan men?", "Why hire me?", "Почему я?"],
+  whySub: ["Va’dalar emas — tekshirsa bo‘ladigan natijalar.", "Not promises — results you can check.", "Не обещания — результаты, которые можно проверить."],
+  hireTitle: ["Ish formati", "How we can work", "Формат работы"],
   aiTools: ["AI vositalar va amaliyotlar", "AI tools & practices", "AI-инструменты и практики"],
   biggest: ["Eng katta loyiha", "Flagship project", "Ключевой проект"],
   vibeChip: ["Vibe coded", "Vibe coded", "Vibe coded"],
@@ -769,6 +818,8 @@ const ICONS = {
   db: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
   code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>',
   cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -874,8 +925,10 @@ function workspaceHTML() {
   const w = PROFILE.workspace[wsIndex];
   return `
     <div class="ws-top">
-      <div class="ws-ava">${photoHTML(initials)}</div>
-      <div><div class="ws-name">${esc(PROFILE.name)}</div><div class="ws-role">${esc(t(PROFILE.role))}</div></div>
+      <div class="ws-ava">${photoHTML(initials)}<i class="ws-dot" title="${esc(t(PROFILE.availability))}"></i></div>
+      <div class="ws-name">${esc(PROFILE.name)}</div>
+      <div class="ws-role">${esc(t(PROFILE.role))}</div>
+      <div class="ws-avail">${esc(t(PROFILE.availability))}</div>
     </div>
     <div class="tabs" role="tablist">${PROFILE.workspace.map((x, i) => `<button type="button" role="tab" class="tab ${i === wsIndex ? "on" : ""}" data-ws="${i}">${esc(t(x.tab))}</button>`).join("")}</div>
     <div class="term">
@@ -963,6 +1016,7 @@ function render() {
         <div class="actions">
           <a href="#projects" class="btn primary">${u(UI.viewProjects)} ${arrow}</a>
           <a href="#contact" class="btn ghost">${u(UI.contactMe)}</a>
+          ${PROFILE.cv ? `<a href="${esc(PROFILE.cv)}" class="btn ghost" download>${ICONS.download}${u(UI.downloadCv)}</a>` : ""}
         </div>
         <div class="stats">
           <div class="stat"><b data-count="${P.length}">0</b><span>${u(UI.statProjects)}</span></div>
@@ -973,6 +1027,31 @@ function render() {
         <div class="meta"><b>${esc(PROFILE.name)}</b> · ${esc(t(PROFILE.role2))}</div>
       </div>
       <div class="card ws glow reveal" id="ws">${workspaceHTML()}</div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">${u(UI.whyEyebrow)}</div>
+        <h2>${u(UI.whyTitle)}</h2>
+        <p class="sub">${u(UI.whySub)}</p>
+      </div>
+      <div class="why">${PROFILE.why.map(w => `
+        <div class="card glow reveal why-card">
+          <div class="ic">${ICONS[w.icon] || ""}</div>
+          <h4>${esc(t(w.title))}</h4>
+          <p>${esc(t(w.desc))}</p>
+          ${w.link ? `<a class="link-pill live" href="${esc(w.link.url)}" target="_blank" rel="noopener">▶ ${esc(t(w.link.label))} ${ext}</a>` : ""}
+        </div>`).join("")}</div>
+      <div class="card hire glow reveal">
+        <h4>${u(UI.hireTitle)}</h4>
+        <div class="hire-grid">${PROFILE.hire.map(h => `<div><small>${esc(t(h.label))}</small><b>${esc(t(h.value))}</b></div>`).join("")}</div>
+        <div class="hire-cta">
+          <a href="#contact" class="btn primary">${u(UI.contactMe)} ${arrow}</a>
+          ${PROFILE.cv ? `<a href="${esc(PROFILE.cv)}" class="btn ghost" download>${ICONS.download}${u(UI.downloadCv)}</a>` : ""}
+        </div>
+      </div>
     </div>
   </section>
 
