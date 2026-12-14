@@ -224,6 +224,9 @@
   .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .vibe-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--grad); }
   .vibe-chip svg { width: 11px; height: 11px; }
+  .link-pill.live { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .link-pill.live:hover { color: #fff; filter: brightness(1.08); }
+  .proj-foot .note + .note { flex-basis: 100%; }
   .note.lock { display: inline-flex; align-items: center; gap: 7px; }
   .note.lock svg { width: 14px; height: 14px; flex: none; }
   .proj.featured { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
@@ -526,6 +529,7 @@ const PROFILE = {
         { v: "pytest", l: { uz: "API testlari", en: "API tests", ru: "тесты API" } }
       ],
       tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "FastAPI", "ezdxf", "shapely", "trimesh", "Docker"],
+      demo: "https://archivision-72hd.onrender.com/",
       link: null },
 
     { vibe: true, status: "wip", cats: ["security", "web"],
@@ -712,6 +716,8 @@ const UI = {
   aiTools: ["AI vositalar va amaliyotlar", "AI tools & practices", "AI-инструменты и практики"],
   biggest: ["Eng katta loyiha", "Flagship project", "Ключевой проект"],
   vibeChip: ["Vibe coded", "Vibe coded", "Vibe coded"],
+  liveDemo: ["Jonli demo", "Live demo", "Живое демо"],
+  liveNote: ["Bepul server: birinchi ochilish ~1 daqiqa", "Free server: first load takes ~1 min", "Бесплатный сервер: первый запуск ~1 мин"],
   privateNote: ["Kod yopiq (private repo) — so‘rov bo‘yicha ko‘rsataman", "Private repo — demo available on request", "Закрытый репозиторий — покажу по запросу"],
   statVibe: ["vibe coded", "vibe coded", "vibe coded"],
   viewProjects: ["Loyihalarni ko‘rish", "View projects", "Смотреть проекты"],
@@ -906,10 +912,13 @@ function projectsHTML() {
     const h = hues[p.i % hues.length];
     const mark = p.title.replace(/[^A-Za-zА-Яа-я0-9 ]/g, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
     const wide = !!p.featured;
-    const foot = p.link
+    const live = p.demo
+      ? `<a class="link-pill live" href="${esc(p.demo)}" target="_blank" rel="noopener" title="${esc(u(UI.liveNote))}">▶ ${u(UI.liveDemo)} ${ext}</a><span class="note">${u(UI.liveNote)}</span>`
+      : "";
+    const foot = live + (p.link
       ? `<a class="link-pill" href="${esc(p.link.url)}" target="_blank" rel="noopener">${p.link.label === "GitHub" ? ICONS.gh : ""}${esc(p.link.label)} ${ext}</a>`
       : p.private ? `<span class="note lock">${ICONS.lock}${u(UI.privateNote)}</span>`
-      : (p.status === "done" ? `<span class="note">${u(UI.noLink)}</span>` : "");
+      : (p.status === "done" && !p.demo ? `<span class="note">${u(UI.noLink)}</span>` : ""));
     return `
       <article class="card proj glow ${wide ? "wide featured" : ""} reveal">
         <div class="shot ${p.art ? "has-art" : ""}">
