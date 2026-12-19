@@ -342,10 +342,78 @@
   .cert-info small { font: 500 11.5px var(--mono); color: var(--cyan); }
   .cert-info h4 { font-size: 16px; font-weight: 800; line-height: 1.35; margin: 4px 0 4px; }
   .cert-info p { font-size: 13px; color: var(--muted); }
-  .lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 24px; background: rgba(5, 6, 15, .82); backdrop-filter: blur(10px); }
+  .lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 24px 70px; background: rgba(5, 6, 15, .88); backdrop-filter: blur(12px); }
   .lightbox.open { display: grid; animation: fadeIn .25s; }
-  .lightbox img { max-height: 86vh; border-radius: 14px; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
-  .lightbox button { position: absolute; top: 18px; right: 22px; color: #fff; font-size: 30px; line-height: 1; }
+  .lightbox figure { margin: 0; max-width: min(1400px, 100%); text-align: center; }
+  .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 80px rgba(0,0,0,.6); animation: fadeIn .3s; }
+  .lightbox figcaption { margin-top: 14px; color: #cfd3ea; font-size: 14px; font-weight: 600; }
+  .lb-close { position: absolute; top: 14px; right: 20px; color: #fff; font-size: 34px; line-height: 1; padding: 6px 10px; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; display: none; place-items: center; color: #fff; font-size: 30px; line-height: 1; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+  .lb-nav:hover { background: rgba(255,255,255,.2); }
+  .lightbox.multi .lb-nav { display: grid; }
+  .lb-nav.prev { left: 14px; } .lb-nav.next { right: 14px; }
+
+  /* ---------- Project showcase + bento ---------- */
+  .btn.sm { padding: 10px 16px; font-size: 14px; border-radius: 12px; }
+  .showcase { display: grid; grid-template-columns: 1.35fr 1fr; gap: 30px; padding: 16px; margin-bottom: 26px; align-items: center; }
+  .showcase.rev { grid-template-columns: 1fr 1.35fr; }
+  .showcase.rev .sc-media { order: 2; }
+  .showcase::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--grad);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .65; }
+  .sc-stage { position: relative; display: block; width: 100%; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; background: #0b0d1c; cursor: zoom-in; padding: 0; }
+  .sc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 6s ease; }
+  .sc-img.on { opacity: 1; transform: scale(1); }
+  .sc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,6,15,.35) 0%, transparent 25%, transparent 60%, rgba(5,6,15,.75) 100%); pointer-events: none; }
+  .sc-stage .flag { top: 14px; right: 14px; }
+  .media-tag { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px; font: 600 11.5px var(--mono); letter-spacing: .03em; color: #fff; background: rgba(5,6,15,.55); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
+  .sc-cap { position: absolute; left: 18px; bottom: 16px; right: 60px; z-index: 2; color: #fff; font-weight: 700; font-size: 15px; text-align: left; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .sc-zoom { position: absolute; right: 14px; bottom: 12px; z-index: 2; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: rgba(5,6,15,.5); border: 1px solid rgba(255,255,255,.2); font-size: 16px; opacity: 0; transition: .25s; }
+  .sc-stage:hover .sc-zoom, .pc-cover:hover .sc-zoom { opacity: 1; }
+  .sc-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .sc-thumb { aspect-ratio: 16/10; border-radius: 10px; overflow: hidden; padding: 0; border: 2px solid transparent; opacity: .6; transition: .25s; }
+  .sc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .sc-thumb:hover { opacity: .9; }
+  .sc-thumb.on { opacity: 1; border-color: var(--cyan); }
+  .sc-info { padding: 6px 8px; }
+  .sc-info h3 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; margin: 10px 0 8px; }
+  .sc-info p { color: var(--muted); font-size: 15px; }
+  .sc-info ul { margin-top: 12px; }
+  .sc-info li { list-style: none; font-size: 14px; color: var(--muted); padding: 4px 0 4px 20px; position: relative; }
+  .sc-info li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 8px; }
+  .pcard { grid-column: span var(--span, 2); display: flex; flex-direction: column; padding: 12px; transition: transform .3s, border-color .3s; }
+  .pcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .pc-cover { position: relative; display: block; width: 100%; aspect-ratio: 16/10; border-radius: 13px; overflow: hidden; background: #0b0d1c; padding: 0; cursor: zoom-in; }
+  .pc-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .pcard:hover .pc-cover img { transform: scale(1.05); }
+  .pc-body { padding: 16px 6px 6px; display: flex; flex-direction: column; flex: 1; }
+  .pc-body h3 { font-size: 21px; font-weight: 800; letter-spacing: -.025em; margin: 10px 0 6px; }
+  .pc-body p { color: var(--muted); font-size: 14px; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcard .chips { margin-top: 12px; }
+  .pcard .proj-foot { margin-top: auto; padding-top: 16px; }
+
+  /* ---------- Hero: latest project card ---------- */
+  .hero-side { display: grid; gap: 14px; }
+  .latest { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; transition: transform .25s, border-color .25s; }
+  .latest:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--cyan) 50%, var(--border)); }
+  .latest img { width: 104px; height: 66px; object-fit: cover; border-radius: 10px; flex: none; }
+  .latest small { display: block; font: 600 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--cyan); }
+  .latest b { display: block; font-size: 16px; }
+  .latest em { font-style: normal; font-size: 13px; color: var(--muted); }
+  @media (max-width: 1020px) {
+    .showcase, .showcase.rev { grid-template-columns: 1fr; }
+    .showcase.rev .sc-media { order: 0; }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .pcard { grid-column: span 1; }
+  }
+  @media (max-width: 640px) {
+    .bento { grid-template-columns: 1fr; }
+    .sc-thumbs { grid-template-columns: repeat(3, 1fr); }
+    .sc-info h3 { font-size: 24px; }
+    .lightbox { padding: 16px; }
+    .lb-nav { top: auto; bottom: 18px; transform: none; }
+  }
   @keyframes fadeIn { from { opacity: 0; } }
 
   /* ---------- Contact ---------- */
@@ -438,7 +506,12 @@
 
 <main id="app"></main>
 <footer><div class="wrap" id="footer"></div></footer>
-<div class="lightbox" id="lightbox"><button type="button" id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""></div>
+<div class="lightbox" id="lightbox">
+  <button type="button" id="lbClose" class="lb-close" aria-label="Close">×</button>
+  <button type="button" id="lbPrev" class="lb-nav prev" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" id="lbNext" class="lb-nav next" aria-label="Next">›</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -531,30 +604,16 @@ const PROFILE = {
   // art:      "phone" | "building" — kartadagi maxsus rasm
   // private:  true — kod yopiq repo (havola o‘rniga izoh chiqadi)
   projects: [
-    { featured: true, vibe: true, private: true, art: "phone", status: "done", cats: ["mobile"],
-      title: "SAVDO HISOB",
-      type: { uz: "Android ilova · v0.1.0 MVP · mijozga topshirilgan", en: "Android app · v0.1.0 MVP · delivered to a client", ru: "Android-приложение · v0.1.0 MVP · передано клиенту" },
-      desc: {
-        uz: "Kichik do‘konlar uchun ta’minotchilar bilan hisob-kitob ilovasi: mahsulot kelishi, to‘lovlar va qarzdorlikni qog‘oz daftar o‘rniga telefonda yuritadi. To‘liq oflayn ishlaydi, internet va server talab qilinmaydi.",
-        en: "A supplier ledger app for small shops: tracks deliveries, payments and debts on the phone instead of a paper notebook. Fully offline — no internet or server needed.",
-        ru: "Приложение для расчётов магазина с поставщиками: поставки, оплаты и долги в телефоне вместо бумажной тетради. Полностью офлайн — без интернета и сервера."
-      },
-      points: [
-        { uz: "Bosh sahifa: qolgan qarz, avans, eng katta qarzlar va so‘nggi operatsiyalar — hammasi bazadan hisoblanadi", en: "Dashboard: remaining debt, advances, largest debts and recent operations — all computed from the database", ru: "Главная: остаток долга, авансы, крупнейшие долги и последние операции — всё считается из базы" },
-        { uz: "Bir operatsiyada ko‘p mahsulot, qisman to‘lov, Click/Payme/naqd, chek rasmi; yozuvlar o‘chirilmaydi — faqat sababi bilan bekor qilinadi", en: "Multi-item deliveries, partial payments, Click/Payme/cash, receipt photos; records are never deleted — only voided with a reason", ru: "Несколько товаров за раз, частичные оплаты, Click/Payme/наличные, фото чека; записи не удаляются — только отменяются с причиной" },
-        { uz: "Tarix filtrlari va o‘zgarishlar jurnali (audit), PIN-qulf, JSON zaxira/tiklash, demo rejim, 3 til", en: "History filters and change log (audit), PIN lock, JSON backup/restore, demo mode, 3 languages", ru: "Фильтры истории и журнал изменений (аудит), PIN-код, резервная копия JSON, демо-режим, 3 языка" }
-      ],
-      kpis: [
-        { v: "100%", l: { uz: "oflayn", en: "offline", ru: "офлайн" } },
-        { v: "UZ·RU·EN", l: { uz: "3 til", en: "3 languages", ru: "3 языка" } },
-        { v: "MVVM", l: { uz: "+ Repository", en: "+ Repository", ru: "+ Repository" } },
-        { v: "Unit + UI", l: { uz: "testlar", en: "tests", ru: "тесты" } }
-      ],
-      tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "DataStore", "Navigation", "MVVM"],
-      link: null },
-
     { featured: true, vibe: true, private: true, art: "building", status: "done", cats: ["web"],
       title: "ArchiVision BIM",
+      gallery: [
+        { src: "img/projects/av-exterior-day.jpg", sm: "img/projects/av-exterior-day-sm.jpg", kind: "render", caption: { uz: "Tashqi ko‘rinish · kunduz", en: "Exterior · day", ru: "Экстерьер · день" } },
+        { src: "img/projects/av-living.jpg", sm: "img/projects/av-living-sm.jpg", kind: "render", caption: { uz: "Yashash xonasi · kamin va lyustra", en: "Living room · fireplace and chandelier", ru: "Гостиная · камин и люстра" } },
+        { src: "img/projects/av-bedroom.jpg", sm: "img/projects/av-bedroom-sm.jpg", kind: "render", caption: { uz: "Asosiy yotoqxona", en: "Master bedroom", ru: "Главная спальня" } },
+        { src: "img/projects/av-kitchen.jpg", sm: "img/projects/av-kitchen-sm.jpg", kind: "render", caption: { uz: "Oshxona va ovqatlanish zonasi", en: "Kitchen and dining", ru: "Кухня и столовая" } },
+        { src: "img/projects/av-foyer.jpg", sm: "img/projects/av-foyer-sm.jpg", kind: "render", caption: { uz: "Kirish foyesi", en: "Entrance foyer", ru: "Входное фойе" } },
+        { src: "img/projects/av-exterior-night.jpg", sm: "img/projects/av-exterior-night-sm.jpg", kind: "render", caption: { uz: "Tashqi ko‘rinish · tun, LED yoritish", en: "Exterior · night, LED lighting", ru: "Экстерьер · ночь, LED-подсветка" } }
+      ],
       type: { uz: "CAD → 3D arxitektura platformasi · MVP", en: "CAD → 3D architecture platform · MVP", ru: "Платформа CAD → 3D · MVP" },
       desc: {
         uz: "DWG/DXF chizmalardan ko‘p qavatli binoning fotorealistik 3D modelini avtomatik yaratadigan full-stack platforma: savdo markazlari, ofislar va turar-joy binolari uchun.",
@@ -576,8 +635,36 @@ const PROFILE = {
       demo: "https://archivision-72hd.onrender.com/",
       link: null },
 
+    { featured: true, vibe: true, private: true, art: "phone", status: "done", cats: ["mobile"],
+      title: "SAVDO HISOB",
+      gallery: [
+        { src: "img/projects/savdo.jpg", sm: "img/projects/savdo-sm.jpg", kind: "poster", caption: { uz: "Bosh sahifa va mahsulot kelishi", en: "Dashboard and a delivery entry", ru: "Главная и приход товара" } }
+      ],
+      type: { uz: "Android ilova · v0.1.0 MVP · mijozga topshirilgan", en: "Android app · v0.1.0 MVP · delivered to a client", ru: "Android-приложение · v0.1.0 MVP · передано клиенту" },
+      desc: {
+        uz: "Kichik do‘konlar uchun ta’minotchilar bilan hisob-kitob ilovasi: mahsulot kelishi, to‘lovlar va qarzdorlikni qog‘oz daftar o‘rniga telefonda yuritadi. To‘liq oflayn ishlaydi, internet va server talab qilinmaydi.",
+        en: "A supplier ledger app for small shops: tracks deliveries, payments and debts on the phone instead of a paper notebook. Fully offline — no internet or server needed.",
+        ru: "Приложение для расчётов магазина с поставщиками: поставки, оплаты и долги в телефоне вместо бумажной тетради. Полностью офлайн — без интернета и сервера."
+      },
+      points: [
+        { uz: "Bosh sahifa: qolgan qarz, avans, eng katta qarzlar va so‘nggi operatsiyalar — hammasi bazadan hisoblanadi", en: "Dashboard: remaining debt, advances, largest debts and recent operations — all computed from the database", ru: "Главная: остаток долга, авансы, крупнейшие долги и последние операции — всё считается из базы" },
+        { uz: "Bir operatsiyada ko‘p mahsulot, qisman to‘lov, Click/Payme/naqd, chek rasmi; yozuvlar o‘chirilmaydi — faqat sababi bilan bekor qilinadi", en: "Multi-item deliveries, partial payments, Click/Payme/cash, receipt photos; records are never deleted — only voided with a reason", ru: "Несколько товаров за раз, частичные оплаты, Click/Payme/наличные, фото чека; записи не удаляются — только отменяются с причиной" },
+        { uz: "Tarix filtrlari va o‘zgarishlar jurnali (audit), PIN-qulf, JSON zaxira/tiklash, demo rejim, 3 til", en: "History filters and change log (audit), PIN lock, JSON backup/restore, demo mode, 3 languages", ru: "Фильтры истории и журнал изменений (аудит), PIN-код, резервная копия JSON, демо-режим, 3 языка" }
+      ],
+      kpis: [
+        { v: "100%", l: { uz: "oflayn", en: "offline", ru: "офлайн" } },
+        { v: "UZ·RU·EN", l: { uz: "3 til", en: "3 languages", ru: "3 языка" } },
+        { v: "MVVM", l: { uz: "+ Repository", en: "+ Repository", ru: "+ Repository" } },
+        { v: "Unit + UI", l: { uz: "testlar", en: "tests", ru: "тесты" } }
+      ],
+      tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "DataStore", "Navigation", "MVVM"],
+      link: null },
+
     { vibe: true, status: "wip", cats: ["security", "web"],
       title: "CloudGuard",
+      gallery: [
+        { src: "img/projects/cloudguard.jpg", sm: "img/projects/cloudguard-sm.jpg", kind: "poster", caption: { uz: "SOC boshqaruv paneli", en: "SOC dashboard", ru: "SOC-дашборд" } }
+      ],
       type: { uz: "Bulutli SOC platformasi", en: "Cloud SOC platform", ru: "Облачная SOC-платформа" },
       desc: {
         uz: "Bulutli muhit uchun Xavfsizlik operatsiyalari markazi: alertlar va insidentlar, detection qoidalari, MITRE ATT&CK xaritasi, audit loglari, IAM, tarmoq va bulut skaneri. 22 ta sahifa Playwright bilan avtomatik audit qilingan.",
@@ -589,6 +676,9 @@ const PROFILE = {
 
     { status: "done", cats: ["security"],
       title: "Capri Secure",
+      gallery: [
+        { src: "img/projects/capri.jpg", sm: "img/projects/capri-sm.jpg", kind: "poster", caption: { uz: "Statik audit va topilmalar", en: "Static audit and findings", ru: "Статический аудит и находки" } }
+      ],
       type: { uz: "Ilova xavfsizligi auditi", en: "Application security audit", ru: "Аудит безопасности приложения" },
       desc: {
         uz: "Windows uchun AI desktop ilovasining manba kodi bo‘yicha mustaqil statik xavfsizlik auditi: telemetriya, avto-yangilanish va ruxsatnomalar risklarini aniqlash, maxfiylikni kuchaytiruvchi patchlar, Windows Sandbox’da izolyatsiyalangan testlar.",
@@ -600,6 +690,9 @@ const PROFILE = {
 
     { vibe: true, status: "done", cats: ["mobile"],
       title: "Bulutli texnologiyalar",
+      gallery: [
+        { src: "img/projects/bulutli.jpg", sm: "img/projects/bulutli-sm.jpg", kind: "poster", caption: { uz: "Bosh sahifa va test markazi", en: "Home and test centre", ru: "Главная и тест-центр" } }
+      ],
       type: { uz: "Ta’limiy Android ilova + API", en: "Educational Android app + API", ru: "Учебное Android-приложение + API" },
       desc: {
         uz: "“Bulutli texnologiyalar” fani uchun oflayn ishlaydigan ilova: ma’ruzalar, laboratoriya ishlari, ASSYST uslubidagi test markazi, natijalar tarixi va admin panel. Backend’da JWT autentifikatsiya va 12 ta avtomatik test.",
@@ -611,6 +704,9 @@ const PROFILE = {
 
     { vibe: true, status: "done", cats: ["web", "mobile"],
       title: "Mening Yotoqxonam",
+      gallery: [
+        { src: "img/projects/yotoqxona.jpg", sm: "img/projects/yotoqxona-sm.jpg", kind: "poster", caption: { uz: "Yotoqxonalar va GPS davomat", en: "Dormitories and GPS attendance", ru: "Общежития и GPS-отметка" } }
+      ],
       type: { uz: "Talabalar turar joyi tizimi", en: "Student dormitory system", ru: "Система студенческого общежития" },
       desc: {
         uz: "Yotoqxonalar ro‘yxati, onlayn ariza topshirish va admin panelga ega veb-platforma hamda geolokatsiya orqali davomatni belgilaydigan Android ilova.",
@@ -622,6 +718,9 @@ const PROFILE = {
 
     { vibe: true, status: "done", cats: ["web"],
       title: "SkillTrace AI",
+      gallery: [
+        { src: "img/projects/skilltrace.jpg", sm: "img/projects/skilltrace-sm.jpg", kind: "screenshot", caption: { uz: "Bosh sahifa: MBTI, IQ, IELTS", en: "Home: MBTI, IQ, IELTS", ru: "Главная: MBTI, IQ, IELTS" } }
+      ],
       type: { uz: "Karyera va salohiyat tahlili", en: "Career & potential analysis", ru: "Анализ карьеры и потенциала" },
       desc: {
         uz: "MBTI asosida karyera yo‘nalishini tavsiya qiluvchi, IQ darajasini va IELTS/CEFR bo‘yicha ingliz tili darajasini baholovchi veb-ilova. REST API va unit testlar bilan.",
@@ -633,6 +732,9 @@ const PROFILE = {
 
     { vibe: true, status: "wip", cats: ["mobile", "web"],
       title: "Tez Yordam",
+      gallery: [
+        { src: "img/projects/tezyordam.jpg", sm: "img/projects/tezyordam-sm.jpg", kind: "poster", caption: { uz: "SOS ilova va dispetcher paneli", en: "SOS app and dispatcher panel", ru: "SOS-приложение и панель диспетчера" } }
+      ],
       type: { uz: "Favqulodda tibbiy yordam MVP", en: "Emergency medical response MVP", ru: "MVP экстренной медпомощи" },
       desc: {
         uz: "103 tez yordam uchun platforma: SOS chaqiruvi, geolokatsiya, bemor profili, birinchi yordam ko‘rsatmalari va oflayn navbat. Flutter mobil ilova, React dispetcher paneli va FastAPI backend.",
@@ -644,6 +746,9 @@ const PROFILE = {
 
     { status: "wip", cats: ["security"],
       title: "SOC Portfolio",
+      gallery: [
+        { src: "img/projects/soc.jpg", sm: "img/projects/soc-sm.jpg", kind: "poster", caption: { uz: "Log tahlili va Cyber Kill Chain", en: "Log analysis and Cyber Kill Chain", ru: "Анализ логов и Cyber Kill Chain" } }
+      ],
       type: { uz: "SOC o‘quv jurnali", en: "SOC learning log", ru: "Журнал обучения SOC" },
       desc: {
         uz: "Junior SOC Analyst yo‘lidagi konspekt va amaliyotlar: Linux buyruqlari va loglar tahlili, Cyber Kill Chain, veb-hujumlarni (SQLi, XSS) loglardan aniqlash, OverTheWire Bandit 0→15 writeup. Keyingisi — Network Forensics va OSINT.",
@@ -655,6 +760,9 @@ const PROFILE = {
 
     { status: "wip", cats: ["mobile"],
       title: "Talim",
+      gallery: [
+        { src: "img/projects/talim.jpg", sm: "img/projects/talim-sm.jpg", kind: "poster", caption: { uz: "Topshiriqlar va guruh reytingi", en: "Assignments and group leaderboard", ru: "Задания и рейтинг группы" } }
+      ],
       type: { uz: "O‘quv markazlari uchun ilova", en: "App for learning centers", ru: "Приложение для учебных центров" },
       desc: {
         uz: "O‘qituvchi va talaba ilovasi: topshiriqlar, deadline, baholash va guruh reytingi. FastAPI backend va Kotlin (MVVM, Clean Architecture) asosi tayyor.",
@@ -759,6 +867,9 @@ const UI = {
   nav: { home: ["Bosh sahifa", "Home", "Главная"], why: ["Nega men", "Why me", "Почему я"], vibe: ["Vibe coding", "Vibe coding", "Vibe coding"], projects: ["Loyihalar", "Projects", "Проекты"], about: ["Haqimda", "About", "Обо мне"], certificates: ["Sertifikatlar", "Certificates", "Сертификаты"], contact: ["Aloqa", "Contact", "Контакты"] },
   vibeEyebrow: ["Mening ish uslubim", "How I work", "Как я работаю"],
   downloadCv: ["CV yuklab olish", "Download CV", "Скачать CV"],
+  gallery: ["Galereya", "Gallery", "Галерея"],
+  latest: ["So‘nggi loyiha", "Latest project", "Последний проект"],
+  latestText: ["Jonli 3D demo va renderlar", "Live 3D demo and renders", "Живое 3D-демо и рендеры"],
   whyEyebrow: ["Ish beruvchilar uchun", "For employers", "Для работодателей"],
   whyTitle: ["Nega aynan men?", "Why hire me?", "Почему я?"],
   whySub: ["Va’dalar emas — tekshirsa bo‘ladigan natijalar.", "Not promises — results you can check.", "Не обещания — результаты, которые можно проверить."],
@@ -848,71 +959,6 @@ const ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const photoHTML = fb => PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : fb;
 const matches = (p, f) => f === "all" || (f === "vibe" ? !!p.vibe : p.status === f || (p.cats || []).includes(f));
 
-/* Katta loyihalar uchun maxsus rasmlar */
-const ART = {
-  phone: () => `
-    <svg class="art" viewBox="0 0 520 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="phG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5cff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
-      </defs>
-      <g class="float">
-        <rect x="185" y="18" width="150" height="270" rx="24" fill="#0d1022" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
-        <rect x="236" y="27" width="48" height="6" rx="3" fill="rgba(255,255,255,.18)"/>
-        <text x="200" y="58" fill="#fff" font-size="11" font-weight="800" font-family="Manrope">SAVDO HISOB</text>
-        <rect x="197" y="66" width="126" height="62" rx="12" fill="url(#phG)"/>
-        <text x="207" y="84" fill="rgba(255,255,255,.8)" font-size="8" font-family="Manrope">Qolgan qarz</text>
-        <text x="207" y="104" fill="#fff" font-size="15" font-weight="800" font-family="Manrope">12 450 000</text>
-        <text x="207" y="119" fill="rgba(255,255,255,.75)" font-size="7.5" font-family="Manrope">so‘m · DEMO rejim</text>
-        ${[0,1,2,3].map(i => `
-          <rect x="197" y="${138 + i * 34}" width="126" height="28" rx="8" fill="rgba(255,255,255,.06)"/>
-          <circle cx="211" cy="${152 + i * 34}" r="7" fill="${["#6d5cff","#14b8a6","#f59e0b","#ec4899"][i]}" opacity=".9"/>
-          <rect x="224" y="${146 + i * 34}" width="${[52,40,58,46][i]}" height="5" rx="2.5" fill="rgba(255,255,255,.55)"/>
-          <rect x="224" y="${155 + i * 34}" width="30" height="4" rx="2" fill="rgba(255,255,255,.22)"/>
-          <rect x="${284 - [0,6,2,8][i]}" y="${148 + i * 34}" width="${30 + [0,6,2,8][i]}" height="7" rx="3.5" fill="${i % 2 ? "#34d399" : "#fbbf24"}" opacity=".85"/>`).join("")}
-      </g>
-      <g class="float2">
-        <rect x="40" y="70" width="128" height="58" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
-        <text x="54" y="92" fill="rgba(255,255,255,.7)" font-size="9" font-family="JetBrains Mono">+ kelish</text>
-        <text x="54" y="114" fill="#fff" font-size="14" font-weight="800" font-family="Manrope">3 200 000</text>
-        <rect x="352" y="168" width="128" height="58" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
-        <text x="366" y="190" fill="rgba(255,255,255,.7)" font-size="9" font-family="JetBrains Mono">− to‘lov · Click</text>
-        <text x="366" y="212" fill="#34d399" font-size="14" font-weight="800" font-family="Manrope">1 500 000</text>
-        <rect x="362" y="64" width="98" height="34" rx="17" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
-        <text x="380" y="85" fill="#fff" font-size="10" font-weight="700" font-family="Manrope">🔒 PIN · offline</text>
-      </g>
-    </svg>`,
-  building: () => {
-    const floors = 7, w = 150, d = 70, fh = 26, ox = 260, oy = 250;
-    let g = "";
-    for (let i = 0; i < floors; i++) {
-      const y = oy - i * fh;
-      g += `<path d="M${ox - w / 2} ${y} L${ox} ${y + d / 2} L${ox} ${y + d / 2 - fh} L${ox - w / 2} ${y - fh} Z" fill="rgba(110,92,255,${.22 + i * .05})" stroke="rgba(170,160,255,.55)" stroke-width="1"/>`;
-      g += `<path d="M${ox} ${y + d / 2} L${ox + w / 2} ${y} L${ox + w / 2} ${y - fh} L${ox} ${y + d / 2 - fh} Z" fill="rgba(20,184,166,${.18 + i * .045})" stroke="rgba(120,230,220,.55)" stroke-width="1"/>`;
-      for (let k = 1; k < 5; k++) {
-        const t = k / 5, x1 = ox - w / 2 + t * w / 2, y1 = y + t * d / 2;
-        g += `<path d="M${x1} ${y1 - 6} L${x1 + 7} ${y1 - 2.5} L${x1 + 7} ${y1 - 15.5} L${x1} ${y1 - 19} Z" fill="rgba(255,240,180,${(i + k) % 3 ? .55 : .15})"/>`;
-        const x2 = ox + t * w / 2, y2 = y + d / 2 - t * d / 2;
-        g += `<path d="M${x2} ${y2 - 6} L${x2 + 7} ${y2 - 9.5} L${x2 + 7} ${y2 - 22.5} L${x2} ${y2 - 19} Z" fill="rgba(200,255,250,${(i + k) % 2 ? .45 : .12})"/>`;
-      }
-    }
-    const top = oy - floors * fh;
-    g += `<path d="M${ox - w / 2} ${top} L${ox} ${top + d / 2} L${ox + w / 2} ${top} L${ox} ${top - d / 2} Z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)"/>`;
-    return `
-    <svg class="art" viewBox="0 0 520 300" aria-hidden="true">
-      <g opacity=".5" stroke="rgba(120,200,255,.45)" stroke-width="1" fill="none" class="float2">
-        <rect x="30" y="40" width="120" height="90"/><path d="M30 85h70M100 40v90M100 100h50"/><path d="M60 130v-20a14 14 0 0 1 14-14" />
-        <text x="30" y="150" fill="rgba(120,200,255,.8)" stroke="none" font-size="10" font-family="JetBrains Mono">plan.dxf</text>
-      </g>
-      <path d="M160 92 C200 92 190 140 215 150" stroke="url(#arG)" stroke-width="2" fill="none" stroke-dasharray="5 5" class="dash"/>
-      <defs><linearGradient id="arG"><stop offset="0" stop-color="#3fd6f0"/><stop offset="1" stop-color="#a69bff"/></linearGradient></defs>
-      <ellipse cx="${ox}" cy="${oy + 4}" rx="${w / 2 + 40}" ry="${d / 2 + 12}" fill="rgba(110,92,255,.18)"/>
-      <g class="float">${g}</g>
-      <g class="sun"><circle cx="440" cy="60" r="16" fill="#fbbf24"/><circle cx="440" cy="60" r="28" fill="rgba(251,191,36,.18)"/></g>
-      <text x="400" y="260" fill="rgba(255,255,255,.7)" font-size="10" font-family="JetBrains Mono">model.glb</text>
-    </svg>`;
-  }
-};
-
 function renderHeader() {
   $("#logoAvatar").innerHTML = photoHTML(initials);
   $("#logoText").innerHTML = `${esc(PROFILE.brand)}<span class="dot">.</span>`;
@@ -957,50 +1003,150 @@ function typeTerminal() {
   step();
 }
 
+const MEDIA = { render: ["3D render", "3D render", "3D-рендер"], screenshot: ["Skrinshot", "Screenshot", "Скриншот"], poster: ["Lavha", "Concept art", "Концепт-арт"] };
+
+function projectLinks(p) {
+  const live = p.demo
+    ? `<a class="btn primary sm" href="${esc(p.demo)}" target="_blank" rel="noopener" title="${esc(u(UI.liveNote))}">▶ ${u(UI.liveDemo)} ${ext}</a>`
+    : "";
+  const repo = p.link
+    ? `<a class="link-pill" href="${esc(p.link.url)}" target="_blank" rel="noopener">${p.link.label === "GitHub" ? ICONS.gh : ""}${esc(p.link.label)} ${ext}</a>`
+    : p.private ? `<span class="note lock">${ICONS.lock}${u(UI.privateNote)}</span>`
+    : (p.status === "done" && !p.demo ? `<span class="note">${u(UI.noLink)}</span>` : "");
+  const note = p.demo ? `<span class="note">${u(UI.liveNote)}</span>` : "";
+  return live + repo + note;
+}
+
+function badgesHTML(p) {
+  return `<div class="badges"><span class="status ${p.status}">${u(UI.status[p.status])}</span>${p.vibe ? `<span class="vibe-chip">${ICONS.bolt}${u(UI.vibeChip)}</span>` : ""}</div>`;
+}
+
+/* Big showcase for the flagship projects: crossfading gallery + thumbnails + full details */
+function showcaseHTML(p, reverse) {
+  const g = p.gallery || [];
+  const first = g[0];
+  return `
+    <article class="showcase card reveal ${reverse ? "rev" : ""}" data-show="${p.i}">
+      <div class="sc-media">
+        <button type="button" class="sc-stage" data-gal="${p.i}" data-idx="0" aria-label="${esc(p.title)} — ${u(UI.gallery)}">
+          ${g.map((m, k) => `<img class="sc-img ${k === 0 ? "on" : ""}" src="${esc(k === 0 ? m.src : m.sm)}" data-full="${esc(m.src)}" alt="${esc(p.title)} — ${esc(t(m.caption))}" ${k === 0 ? "" : 'loading="lazy"'}>`).join("")}
+          <span class="sc-shade"></span>
+          <span class="flag">★ ${u(UI.biggest)}</span>
+          ${first ? `<span class="media-tag">${u(MEDIA[first.kind])}</span><span class="sc-cap">${esc(t(first.caption))}</span>` : ""}
+          <span class="sc-zoom" aria-hidden="true">⤢</span>
+        </button>
+        ${g.length > 1 ? `<div class="sc-thumbs">${g.map((m, k) => `<button type="button" class="sc-thumb ${k === 0 ? "on" : ""}" data-thumb="${k}" data-of="${p.i}" aria-label="${esc(t(m.caption))}"><img src="${esc(m.sm)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      </div>
+      <div class="sc-info">
+        <div class="p-meta"><span class="num">${pad(p.i + 1)}</span>·<span>${esc(t(p.type))}</span></div>
+        ${badgesHTML(p)}
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(t(p.desc))}</p>
+        ${p.points?.length ? `<ul>${p.points.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>` : ""}
+        ${p.kpis?.length ? `<div class="kpis">${p.kpis.map(k => `<div><b>${esc(t(k.v))}</b><span>${esc(t(k.l))}</span></div>`).join("")}</div>` : ""}
+        ${p.tags?.length ? `<div class="chips">${p.tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
+        <div class="proj-foot">${projectLinks(p)}</div>
+      </div>
+    </article>`;
+}
+
+/* Bento card with a cover image */
+function cardHTML(p, span) {
+  const m = p.gallery?.[0];
+  return `
+    <article class="pcard card glow reveal" style="--span:${span}">
+      <button type="button" class="pc-cover" data-gal="${p.i}" data-idx="0" aria-label="${esc(p.title)} — ${u(UI.gallery)}">
+        ${m ? `<img src="${esc(span >= 3 ? m.src : m.sm)}" alt="${esc(p.title)} — ${esc(t(m.caption))}" loading="lazy">` : ""}
+        ${m ? `<span class="media-tag">${u(MEDIA[m.kind])}</span>` : ""}
+        <span class="sc-zoom" aria-hidden="true">⤢</span>
+      </button>
+      <div class="pc-body">
+        <div class="p-meta"><span class="num">${pad(p.i + 1)}</span>·<span>${esc(t(p.type))}</span></div>
+        ${badgesHTML(p)}
+        <h3>${esc(p.title)}</h3>
+        <p class="clamp">${esc(t(p.desc))}</p>
+        ${p.tags?.length ? `<div class="chips">${p.tags.slice(0, 5).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
+        <div class="proj-foot">${projectLinks(p)}</div>
+      </div>
+    </article>`;
+}
+
+/* Rows alternate 3 and 2 cards on a 6-column grid; the last row stretches to fill */
+function bentoSpans(n) {
+  const spans = [];
+  let left = n, three = true;
+  while (left > 0) {
+    let k = three ? 3 : 2;
+    if (left < k || (left === 4 && three)) k = left === 4 ? 2 : left;
+    for (let i = 0; i < k; i++) spans.push(6 / k);
+    left -= k;
+    three = !three;
+  }
+  return spans;
+}
+
 function projectsHTML() {
   const P = PROFILE.projects;
   const filters = ["all", "vibe", "done", "wip", "mobile", "web", "security"].filter(f => P.some(p => matches(p, f)));
   const list = P.map((p, i) => ({ ...p, i })).filter(p => matches(p, projFilter));
-  const hues = [255, 175, 205, 285, 150, 330, 30, 190, 230, 120];
-  const cards = list.map(p => {
-    const h = hues[p.i % hues.length];
-    const mark = p.title.replace(/[^A-Za-zА-Яа-я0-9 ]/g, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-    const wide = !!p.featured;
-    const live = p.demo
-      ? `<a class="link-pill live" href="${esc(p.demo)}" target="_blank" rel="noopener" title="${esc(u(UI.liveNote))}">▶ ${u(UI.liveDemo)} ${ext}</a><span class="note">${u(UI.liveNote)}</span>`
-      : "";
-    const foot = live + (p.link
-      ? `<a class="link-pill" href="${esc(p.link.url)}" target="_blank" rel="noopener">${p.link.label === "GitHub" ? ICONS.gh : ""}${esc(p.link.label)} ${ext}</a>`
-      : p.private ? `<span class="note lock">${ICONS.lock}${u(UI.privateNote)}</span>`
-      : (p.status === "done" && !p.demo ? `<span class="note">${u(UI.noLink)}</span>` : ""));
-    return `
-      <article class="card proj glow ${wide ? "wide featured" : ""} reveal">
-        <div class="shot ${p.art ? "has-art" : ""}">
-          <div class="orb" style="background:radial-gradient(circle,hsl(${h} 90% 62%),hsl(${(h + 60) % 360} 90% 50%) 60%,transparent 70%)"></div>
-          <div class="chrome"><i></i><i></i><i></i></div>
-          ${wide ? `<div class="flag">★ ${u(UI.biggest)}</div>` : ""}
-          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
-            : p.art && ART[p.art] ? ART[p.art]() : `<div class="mark">${esc(mark)}</div>`}
-          ${p.tags?.length ? `<div class="stack-line">${esc(p.tags.slice(0, 4).join("  ·  "))}</div>` : ""}
-        </div>
-        <div class="proj-info">
-          <div class="p-meta"><span class="num">${pad(p.i + 1)}</span>·<span>${esc(t(p.type))}</span></div>
-          <div class="badges"><span class="status ${p.status}">${u(UI.status[p.status])}</span>${p.vibe ? `<span class="vibe-chip">${ICONS.bolt}${u(UI.vibeChip)}</span>` : ""}</div>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(t(p.desc))}</p>
-          ${p.points?.length ? `<ul>${p.points.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>` : ""}
-          ${p.kpis?.length ? `<div class="kpis">${p.kpis.map(k => `<div><b>${esc(t(k.v))}</b><span>${esc(t(k.l))}</span></div>`).join("")}</div>` : ""}
-          ${p.tags?.length ? `<div class="chips">${p.tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
-          <div class="proj-foot">${foot}</div>
-        </div>
-      </article>`;
-  }).join("");
+  const featured = list.filter(p => p.featured);
+  const rest = list.filter(p => !p.featured);
+  const spans = bentoSpans(rest.length);
   return `
     <div class="proj-head reveal">
       <div><div class="eyebrow">${u(UI.nav.projects)}</div><h2>${u(UI.projectsTitle)}</h2><p class="sub">${u(UI.projectsSub)}</p></div>
       <div class="tabs" role="tablist">${filters.map(f => `<button type="button" role="tab" class="tab ${f === projFilter ? "on" : ""}" data-cat="${f}">${u(UI.filters[f])}<span class="cnt">${P.filter(p => matches(p, f)).length}</span></button>`).join("")}</div>
     </div>
-    <div class="grid">${cards || `<div class="empty">${u(UI.noProjects)}</div>`}</div>`;
+    ${featured.map((p, k) => showcaseHTML(p, k % 2 === 1)).join("")}
+    ${rest.length ? `<div class="bento">${rest.map((p, k) => cardHTML(p, spans[k])).join("")}</div>` : ""}
+    ${list.length ? "" : `<div class="empty">${u(UI.noProjects)}</div>`}`;
+}
+
+/* ---------- Showcase slideshow ---------- */
+const showIdx = {};
+function setShow(pid, idx) {
+  const box = document.querySelector(`[data-show="${pid}"]`);
+  const g = PROFILE.projects[pid]?.gallery || [];
+  if (!box || !g.length) return;
+  idx = (idx + g.length) % g.length;
+  showIdx[pid] = idx;
+  box.querySelectorAll(".sc-img").forEach((im, k) => {
+    if (k === idx && im.getAttribute("src") !== im.dataset.full) im.src = im.dataset.full;
+    im.classList.toggle("on", k === idx);
+  });
+  box.querySelectorAll(".sc-thumb").forEach((th, k) => th.classList.toggle("on", k === idx));
+  box.querySelector(".sc-stage").dataset.idx = idx;
+  const cap = box.querySelector(".sc-cap"), tag = box.querySelector(".media-tag");
+  if (cap) cap.textContent = t(g[idx].caption);
+  if (tag) tag.textContent = u(MEDIA[g[idx].kind]);
+}
+setInterval(() => {
+  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("[data-show]").forEach(box => {
+    if (box.matches(":hover") || box.getBoundingClientRect().bottom < 0 || box.getBoundingClientRect().top > innerHeight) return;
+    const pid = +box.dataset.show;
+    if ((PROFILE.projects[pid]?.gallery || []).length > 1) setShow(pid, (showIdx[pid] || 0) + 1);
+  });
+}, 4500);
+
+/* ---------- Lightbox gallery ---------- */
+let lb = { list: [], idx: 0 };
+function openLightbox(list, idx) {
+  lb = { list, idx };
+  showLightbox();
+  $("#lightbox").classList.add("open");
+}
+function showLightbox() {
+  const item = lb.list[lb.idx];
+  $("#lbImg").src = item.src;
+  $("#lbImg").alt = item.caption || "";
+  $("#lbCap").textContent = item.caption ? `${item.caption}${lb.list.length > 1 ? `  ·  ${lb.idx + 1} / ${lb.list.length}` : ""}` : "";
+  $("#lightbox").classList.toggle("multi", lb.list.length > 1);
+}
+function stepLightbox(d) {
+  if (lb.list.length < 2) return;
+  lb.idx = (lb.idx + d + lb.list.length) % lb.list.length;
+  showLightbox();
 }
 
 function render() {
@@ -1027,7 +1173,13 @@ function render() {
         </div>
         <div class="meta"><b>${esc(PROFILE.name)}</b> · ${esc(t(PROFILE.role2))}</div>
       </div>
-      <div class="card ws glow reveal" id="ws">${workspaceHTML()}</div>
+      <div class="hero-side reveal">
+        <div class="card ws glow" id="ws">${workspaceHTML()}</div>
+        <a class="latest card glow" href="#projects">
+          <img src="img/projects/av-exterior-day-sm.jpg" alt="ArchiVision BIM" loading="lazy">
+          <span><small>${u(UI.latest)}</small><b>ArchiVision BIM</b><em>${u(UI.latestText)} →</em></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1187,7 +1339,14 @@ document.addEventListener("click", e => {
   else if (b.dataset.cat) { projFilter = b.dataset.cat; $("#projWrap").innerHTML = projectsHTML(); observeReveal(); }
   else if (b.dataset.topic) { topicIndex = +b.dataset.topic; document.querySelectorAll("[data-topic]").forEach(x => x.classList.toggle("on", +x.dataset.topic === topicIndex)); }
   else if (b.dataset.copy) copyText(b.dataset.copy);
-  else if (b.dataset.img) { $("#lbImg").src = b.dataset.img; $("#lightbox").classList.add("open"); }
+  else if (b.dataset.img) openLightbox([{ src: b.dataset.img, caption: "" }], 0);
+  else if (b.dataset.gal !== undefined) {
+    const pr = PROFILE.projects[+b.dataset.gal];
+    openLightbox((pr.gallery || []).map(m => ({ src: m.src, caption: `${pr.title} — ${t(m.caption)}` })), +(b.dataset.idx || 0));
+  }
+  else if (b.dataset.thumb !== undefined) setShow(+b.dataset.of, +b.dataset.thumb);
+  else if (b.id === "lbPrev") stepLightbox(-1);
+  else if (b.id === "lbNext") stepLightbox(1);
   else if (b.id === "lbClose") $("#lightbox").classList.remove("open");
   else if (b.id === "copyMsg") copyText(buildMessage().body);
   else if (b.id === "mailMsg") { const m = buildMessage(); location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(m.topic)}&body=${encodeURIComponent(m.body)}`; }
@@ -1197,7 +1356,20 @@ document.addEventListener("click", e => {
   if (b.closest("#nav")) $("#nav").classList.remove("open");
 });
 $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.currentTarget.classList.remove("open"); });
-addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (!$("#lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") $("#lightbox").classList.remove("open");
+  else if (e.key === "ArrowLeft") stepLightbox(-1);
+  else if (e.key === "ArrowRight") stepLightbox(1);
+});
+let lbTouch = null;
+$("#lightbox").addEventListener("touchstart", e => { lbTouch = e.touches[0].clientX; }, { passive: true });
+$("#lightbox").addEventListener("touchend", e => {
+  if (lbTouch === null) return;
+  const dx = e.changedTouches[0].clientX - lbTouch;
+  if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+  lbTouch = null;
+}, { passive: true });
 
 /* ---------- Kartalardagi yorug‘lik va sichqoncha nuri ---------- */
 addEventListener("pointermove", e => {
