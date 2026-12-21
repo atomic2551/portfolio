@@ -549,7 +549,7 @@ const PROFILE = {
     { icon: "shield", title: { uz: "Xavfsizlikni o‘ylab yozaman", en: "Security-minded", ru: "Думаю о безопасности" },
       desc: { uz: "Ilova kodini xavfsizlik bo‘yicha audit qilganman (Capri Secure); TCM Security, OPSWAT va boshqa 6 ta sertifikat.", en: "I’ve run a security audit of an app’s source code (Capri Secure); 6 certificates incl. TCM Security and OPSWAT.", ru: "Проводил аудит безопасности кода приложения (Capri Secure); 6 сертификатов, включая TCM Security и OPSWAT." } },
     { icon: "bolt", title: { uz: "Tez o‘rganaman va yetkazaman", en: "Learn fast, ship fast", ru: "Быстро учусь и делаю" },
-      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — bir yilda 10 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 10 projects in one year, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 10 проектов за год, с тестами и документацией." } }
+      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — bir yilda 11 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 11 projects in one year, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 11 проектов за год, с тестами и документацией." } }
   ],
   // Ish formati (o‘zingizga moslab o‘zgartiring)
   hire: [
@@ -634,6 +634,36 @@ const PROFILE = {
       tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "FastAPI", "ezdxf", "shapely", "trimesh", "Docker"],
       demo: "https://archivision-72hd.onrender.com/",
       link: null },
+
+    { featured: true, vibe: true, status: "wip", cats: ["web", "mobile"],
+      title: "Kernella",
+      gallery: [
+        { src: "img/projects/kernella.jpg", sm: "img/projects/kernella-sm.jpg", kind: "screenshot", caption: { uz: "Bosh sahifa, Mafia’da ovoz berish va guvohlik", en: "Home, a Mafia vote and a witness scene", ru: "Главная, голосование в Мафии и свидетель" } },
+        { src: "img/projects/kernella-scenes.jpg", sm: "img/projects/kernella-scenes-sm.jpg", kind: "screenshot", caption: { uz: "Mafia sahnalari: Manyak, Shifokor, Masxaraboz", en: "Mafia scenes: Maniac, Doctor, Jester", ru: "Сцены Мафии: Маньяк, Доктор, Шут" } },
+        { src: "img/projects/kernella-games.jpg", sm: "img/projects/kernella-games-sm.jpg", kind: "screenshot", caption: { uz: "Bellashuv, kun so‘zi va detektiv", en: "Duel, daily word and detective", ru: "Дуэль, слово дня и детектив" } },
+        { src: "img/projects/kernella-shop.jpg", sm: "img/projects/kernella-shop-sm.jpg", kind: "screenshot", caption: { uz: "Do‘kon: o‘yin buyumlari va bezaklar", en: "Shop: game items and decoration", ru: "Магазин: предметы и украшения" } }
+      ],
+      type: { uz: "Telegram o‘yinlar platformasi va shaxsiy AI yordamchi · @kernella_bot", en: "Telegram game platform & personal AI assistant · @kernella_bot", ru: "Игровая платформа в Telegram и личный AI-ассистент · @kernella_bot" },
+      desc: {
+        uz: "Telegram ichida ochiladigan 5 ta o‘yin va test tizimi, yonida esa faqat egasiga xizmat qiladigan AI yordamchi. O‘yinlar hamma uchun bepul va o‘rnatishsiz; suhbat, xotira va shaxsiy ma’lumotlarga esa boshqa hech kim kira olmaydi.",
+        en: "Five games and a quiz system that open right inside Telegram, plus an AI assistant that works for its owner only. The games are free for everyone with nothing to install; nobody else can reach the chats, memory or personal data.",
+        ru: "Пять игр и система тестов прямо в Telegram, а рядом — AI-ассистент, который работает только для владельца. Игры бесплатны для всех и без установки; к перепискам, памяти и личным данным никто другой доступа не имеет."
+      },
+      points: [
+        { uz: "Mafia: 5–20 o‘yinchi, 10 ta rol, tungi va kunduzgi bosqichlar, xona ichidagi chat; o‘lim, davolash va guvohlik animatsiyalari SVG va CSS bilan chizilgan", en: "Mafia: 5–20 players, 10 roles, night and day phases, in-room chat; death, rescue and witness scenes drawn and animated in SVG and CSS", ru: "Мафия: 5–20 игроков, 10 ролей, ночь и день, чат внутри комнаты; сцены гибели, спасения и свидетеля нарисованы и анимированы на SVG и CSS" },
+        { uz: "Bellashuv, kun so‘zi va detektiv: vaqt va to‘g‘ri javob faqat serverda; detektiv ishlarini dastur o‘zi tuzadi va yechim bittaligini tekshiradi", en: "Duel, daily word and detective: time and answer keys stay on the server; detective cases are generated and proven to have exactly one solution", ru: "Дуэль, слово дня и детектив: время и ответы хранятся только на сервере; дела детектива генерируются, единственность решения проверяется" },
+        { uz: "Test tizimi: .zip yoki .txt (ASSYST, HEMIS) fayldan test tuzadi, yakka yoki guruhda o‘tkazadi; namuna sifatida “Bulutli texnologiyalar” testi bor", en: "Quizzes: builds a test from a .zip or .txt file (ASSYST, HEMIS), solo or in a group; the “Cloud Technologies” test ships as a sample", ru: "Тесты: создаёт тест из .zip или .txt (ASSYST, HEMIS), индивидуально или в группе; в комплекте пример — «Облачные технологии»" },
+        { uz: "Shaxsiy AI yordamchi: ovoz, rasm va fayllar, vazifa va eslatmalar, tasdiqlangan xotira, veb-qidiruv; muhim amal egasining ruxsatisiz bajarilmaydi. Android ilovasi ham bor", en: "Personal AI assistant: voice, images and files, tasks and reminders, approved memory, web search; important actions need the owner’s approval. Android app included", ru: "Личный AI-ассистент: голос, изображения и файлы, задачи и напоминания, подтверждённая память, веб-поиск; важные действия только с разрешения владельца. Есть Android-приложение" },
+        { uz: "Do‘kon: o‘yinda yutilgan kumush va Telegram Stars uchun K-tanga; har bir harakat jurnalga yoziladi, takroriy to‘lovdan himoyalangan (savdo hozircha sinov rejimida)", en: "Shop: silver won in games and K-coins for Telegram Stars; every movement is in a ledger, payments are protected from double counting (sales are in test mode for now)", ru: "Магазин: серебро за победы и K-монеты за Telegram Stars; каждое движение в журнале, защита от повторного зачисления (продажи пока в тестовом режиме)" }
+      ],
+      kpis: [
+        { v: "5", l: { uz: "o‘yin", en: "games", ru: "игр" } },
+        { v: "20", l: { uz: "o‘yinchi bitta xonada", en: "players per room", ru: "игроков в комнате" } },
+        { v: "660+", l: { uz: "avtomatik test", en: "automated tests", ru: "автотестов" } },
+        { v: "CI/CD", l: { uz: "GitHub → Render", en: "GitHub → Render", ru: "GitHub → Render" } }
+      ],
+      tags: ["FastAPI", "React", "TypeScript", "Telegram Mini App", "PostgreSQL + pgvector", "Redis", "Gemini", "Flutter", "Docker", "GitHub Actions"],
+      link: { label: "@kernella_bot", url: "https://t.me/kernella_bot?start=play" } },
 
     { featured: true, vibe: true, private: true, art: "phone", status: "done", cats: ["mobile"],
       title: "SAVDO HISOB",
