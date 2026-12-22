@@ -308,7 +308,7 @@
   .list li { list-style: none; display: flex; gap: 12px; color: var(--muted); padding: 6px 0; font-size: 14.5px; }
   .list li::before { content: "›"; color: var(--cyan); font-weight: 800; flex: none; }
   .block { margin-top: 100px; }
-  .focus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+  .focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
   .focus .card { padding: 26px; }
   .focus .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--cyan); }
   .focus .ic svg { width: 20px; height: 20px; }
@@ -532,9 +532,9 @@ const PROFILE = {
   headline: { uz: "Vibe coding:", en: "Vibe coding:", ru: "Vibe coding:" },
   headlineAccent: { uz: "g‘oyadan tayyor mahsulotgacha.", en: "from idea to a shipped product.", ru: "от идеи до готового продукта." },
   intro: {
-    uz: "AI agentlar bilan birga ilovalar quraman: g‘oyani aniq ta’riflayman, arxitekturani boshqaraman, har bir qismini tekshirib, test qilib ishga tushiraman. Shu yo‘l bilan Android ilova, 3D veb-platforma va SOC tizimlarini yaratganman.",
-    en: "I build apps together with AI agents: I define the idea precisely, steer the architecture, then review, test and ship every piece. That’s how I’ve built an Android app, a 3D web platform and SOC systems.",
-    ru: "Создаю приложения вместе с AI-агентами: чётко формулирую идею, управляю архитектурой, проверяю, тестирую и запускаю каждую часть. Так я создал Android-приложение, 3D веб-платформу и SOC-системы."
+    uz: "2 yildan ortiq vibe coding tajribam bor. AI agentlar bilan birga ilovalar quraman: g‘oyani aniq ta’riflayman, arxitekturani boshqaraman, har bir qismini tekshirib, test qilib ishga tushiraman. Shu yo‘l bilan Android ilova, Telegram bot, 3D veb-platforma va SOC tizimlarini yaratganman.",
+    en: "I have 2+ years of vibe coding experience. I build apps together with AI agents: I define the idea precisely, steer the architecture, then review, test and ship every piece. That’s how I’ve built an Android app, a Telegram bot, a 3D web platform and SOC systems.",
+    ru: "Более 2 лет опыта в vibe coding. Создаю приложения вместе с AI-агентами: чётко формулирую идею, управляю архитектурой, проверяю, тестирую и запускаю каждую часть. Так я создал Android-приложение, Telegram-бота, 3D веб-платформу и SOC-системы."
   },
 
   availability: { uz: "Ishga tayyor · masofaviy yoki Qarshi", en: "Available · remote or Karshi", ru: "Готов к работе · удалённо или Карши" },
@@ -549,7 +549,7 @@ const PROFILE = {
     { icon: "shield", title: { uz: "Xavfsizlikni o‘ylab yozaman", en: "Security-minded", ru: "Думаю о безопасности" },
       desc: { uz: "Ilova kodini xavfsizlik bo‘yicha audit qilganman (Capri Secure); TCM Security, OPSWAT va boshqa 6 ta sertifikat.", en: "I’ve run a security audit of an app’s source code (Capri Secure); 6 certificates incl. TCM Security and OPSWAT.", ru: "Проводил аудит безопасности кода приложения (Capri Secure); 6 сертификатов, включая TCM Security и OPSWAT." } },
     { icon: "bolt", title: { uz: "Tez o‘rganaman va yetkazaman", en: "Learn fast, ship fast", ru: "Быстро учусь и делаю" },
-      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — bir yilda 11 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 11 projects in one year, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot — 11 проектов за год, с тестами и документацией." } }
+      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram botlar — 2 yildan ortiq tajriba va 11 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram bots — 2+ years of experience and 11 projects, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram-боты — более 2 лет опыта и 11 проектов, с тестами и документацией." } }
   ],
   // Ish formati (o‘zingizga moslab o‘zgartiring)
   hire: [
@@ -650,19 +650,19 @@ const PROFILE = {
         ru: "Пять игр и система тестов прямо в Telegram, а рядом — AI-ассистент, который работает только для владельца. Игры бесплатны для всех и без установки; к перепискам, памяти и личным данным никто другой доступа не имеет."
       },
       points: [
-        { uz: "Mafia: 5–20 o‘yinchi, 10 ta rol, tungi va kunduzgi bosqichlar, xona ichidagi chat; o‘lim, davolash va guvohlik animatsiyalari SVG va CSS bilan chizilgan", en: "Mafia: 5–20 players, 10 roles, night and day phases, in-room chat; death, rescue and witness scenes drawn and animated in SVG and CSS", ru: "Мафия: 5–20 игроков, 10 ролей, ночь и день, чат внутри комнаты; сцены гибели, спасения и свидетеля нарисованы и анимированы на SVG и CSS" },
+        { uz: "Mafia: 5–20 o‘yinchi, 18 ta rol, tungi va kunduzgi bosqichlar, xona ichidagi chat; o‘lim, davolash va guvohlik animatsiyalari SVG va CSS bilan chizilgan", en: "Mafia: 5–20 players, 18 roles, night and day phases, in-room chat; death, rescue and witness scenes drawn and animated in SVG and CSS", ru: "Мафия: 5–20 игроков, ролей: 18, ночь и день, чат внутри комнаты; сцены гибели, спасения и свидетеля нарисованы и анимированы на SVG и CSS" },
         { uz: "Bellashuv, kun so‘zi va detektiv: vaqt va to‘g‘ri javob faqat serverda; detektiv ishlarini dastur o‘zi tuzadi va yechim bittaligini tekshiradi", en: "Duel, daily word and detective: time and answer keys stay on the server; detective cases are generated and proven to have exactly one solution", ru: "Дуэль, слово дня и детектив: время и ответы хранятся только на сервере; дела детектива генерируются, единственность решения проверяется" },
-        { uz: "Test tizimi: .zip yoki .txt (ASSYST, HEMIS) fayldan test tuzadi, yakka yoki guruhda o‘tkazadi; namuna sifatida “Bulutli texnologiyalar” testi bor", en: "Quizzes: builds a test from a .zip or .txt file (ASSYST, HEMIS), solo or in a group; the “Cloud Technologies” test ships as a sample", ru: "Тесты: создаёт тест из .zip или .txt (ASSYST, HEMIS), индивидуально или в группе; в комплекте пример — «Облачные технологии»" },
+        { uz: "Test tizimi: Word (.docx), .zip yoki .txt (ASSYST, HEMIS) fayldan test tuzadi, yakka yoki guruhda o‘tkazadi; namuna sifatida “Bulutli texnologiyalar” testi bor", en: "Quizzes: builds a test from a Word (.docx), .zip or .txt file (ASSYST, HEMIS), solo or in a group; the “Cloud Technologies” test ships as a sample", ru: "Тесты: создаёт тест из Word (.docx), .zip или .txt (ASSYST, HEMIS), индивидуально или в группе; в комплекте пример — «Облачные технологии»" },
         { uz: "Shaxsiy AI yordamchi: ovoz, rasm va fayllar, vazifa va eslatmalar, tasdiqlangan xotira, veb-qidiruv; muhim amal egasining ruxsatisiz bajarilmaydi. Android ilovasi ham bor", en: "Personal AI assistant: voice, images and files, tasks and reminders, approved memory, web search; important actions need the owner’s approval. Android app included", ru: "Личный AI-ассистент: голос, изображения и файлы, задачи и напоминания, подтверждённая память, веб-поиск; важные действия только с разрешения владельца. Есть Android-приложение" },
-        { uz: "Do‘kon: o‘yinda yutilgan kumush va Telegram Stars uchun K-tanga; har bir harakat jurnalga yoziladi, takroriy to‘lovdan himoyalangan (savdo hozircha sinov rejimida)", en: "Shop: silver won in games and K-coins for Telegram Stars; every movement is in a ledger, payments are protected from double counting (sales are in test mode for now)", ru: "Магазин: серебро за победы и K-монеты за Telegram Stars; каждое движение в журнале, защита от повторного зачисления (продажи пока в тестовом режиме)" }
+        { uz: "Do‘kon: o‘yinda yutilgan kumush va K-tanga hamda Premium; to‘lov kartaga o‘tkazma orqali, har bir harakat jurnalga yoziladi, takroriy to‘lovdan himoyalangan", en: "Shop: silver won in games and K-coins plus Premium; paid by card transfer, every movement is in a ledger and payments are protected from double counting", ru: "Магазин: серебро за победы и K-монеты и Premium; оплата переводом на карту, каждое движение в журнале, защита от повторного зачисления" }
       ],
       kpis: [
         { v: "5", l: { uz: "o‘yin", en: "games", ru: "игр" } },
         { v: "20", l: { uz: "o‘yinchi bitta xonada", en: "players per room", ru: "игроков в комнате" } },
-        { v: "660+", l: { uz: "avtomatik test", en: "automated tests", ru: "автотестов" } },
+        { v: "750+", l: { uz: "avtomatik test", en: "automated tests", ru: "автотестов" } },
         { v: "CI/CD", l: { uz: "GitHub → Render", en: "GitHub → Render", ru: "GitHub → Render" } }
       ],
-      tags: ["FastAPI", "React", "TypeScript", "Telegram Mini App", "PostgreSQL + pgvector", "Redis", "Gemini", "Flutter", "Docker", "GitHub Actions"],
+      tags: ["Telegram Bot API", "Telegram Mini App", "Python", "FastAPI", "SQLAlchemy", "React", "TypeScript", "Vite", "PostgreSQL + pgvector", "Redis", "Gemini", "Flutter", "Docker", "GitHub Actions"],
       link: { label: "@kernella_bot", url: "https://t.me/kernella_bot?start=play" } },
 
     { featured: true, vibe: true, private: true, art: "phone", status: "done", cats: ["mobile"],
@@ -810,12 +810,13 @@ const PROFILE = {
       ru: "Превращаю идеи в настоящие продукты с помощью vibe coding."
     },
     bio: {
-      uz: "Qarshi davlat texnika universitetida Axborot tizimlari va texnologiyalari yo‘nalishi 4-kurs talabasiman. Asosiy ish uslubim — vibe coding: AI agentlar bilan hamkorlikda Android, veb va 3D ilovalarni noldan qurib, mijozga tayyor MVP holatida topshiraman. Shu bilan birga kiberxavfsizlik va SOC yo‘nalishini rivojlantiryapman — shuning uchun AI yozgan kodni ham xavfsizlik ko‘zi bilan tekshiraman.",
-      en: "I’m a 4th-year Information Systems and Technologies student at Karshi State Technical University. My main way of working is vibe coding: together with AI agents I build Android, web and 3D apps from scratch and deliver them to clients as ready MVPs. I’m also growing in cybersecurity and SOC — so I review AI-written code with a security eye too.",
-      ru: "Студент 4 курса направления «Информационные системы и технологии» Каршинского государственного технического университета. Мой основной стиль — vibe coding: вместе с AI-агентами с нуля создаю Android, веб и 3D-приложения и передаю клиентам готовый MVP. Параллельно развиваюсь в кибербезопасности и SOC — поэтому проверяю код от AI и с точки зрения безопасности."
+      uz: "Qarshi davlat texnika universitetida Axborot tizimlari va texnologiyalari yo‘nalishi 4-kurs talabasiman. Asosiy ish uslubim — vibe coding, bu sohada 2 yildan ortiq tajribam bor: AI agentlar bilan hamkorlikda Android, veb, 3D ilovalar va Telegram botlarni noldan qurib, mijozga tayyor MVP holatida topshiraman. Shu bilan birga kiberxavfsizlik va SOC yo‘nalishini rivojlantiryapman — shuning uchun AI yozgan kodni ham xavfsizlik ko‘zi bilan tekshiraman.",
+      en: "I’m a 4th-year Information Systems and Technologies student at Karshi State Technical University. My main way of working is vibe coding, with 2+ years of experience: together with AI agents I build Android, web and 3D apps and Telegram bots from scratch and deliver them to clients as ready MVPs. I’m also growing in cybersecurity and SOC — so I review AI-written code with a security eye too.",
+      ru: "Студент 4 курса направления «Информационные системы и технологии» Каршинского государственного технического университета. Мой основной стиль — vibe coding, опыт более 2 лет: вместе с AI-агентами с нуля создаю Android, веб и 3D-приложения, Telegram-ботов и передаю клиентам готовый MVP. Параллельно развиваюсь в кибербезопасности и SOC — поэтому проверяю код от AI и с точки зрения безопасности."
     },
     facts: [
       { label: { uz: "Ish uslubi", en: "Way of working", ru: "Стиль работы" }, value: { uz: "Vibe coding · AI agentlar bilan", en: "Vibe coding · with AI agents", ru: "Vibe coding · с AI-агентами" } },
+      { label: { uz: "Tajriba", en: "Experience", ru: "Опыт" }, value: { uz: "Vibe coding · 2 yildan ortiq", en: "Vibe coding · 2+ years", ru: "Vibe coding · более 2 лет" } },
       { label: { uz: "Ikkinchi yo‘nalish", en: "Second track", ru: "Второе направление" }, value: "SOC / Cybersecurity" },
       { label: { uz: "Ta’lim", en: "Education", ru: "Образование" }, value: { uz: "QDTU, 4-kurs · bitiruv 2027", en: "KSTU, 4th year · grad. 2027", ru: "КГТУ, 4 курс · выпуск 2027" } },
       { label: { uz: "Ingliz tili", en: "English", ru: "Английский" }, value: { uz: "B1–B2 · IELTS’ga tayyorgarlik", en: "B1–B2 · preparing for IELTS", ru: "B1–B2 · подготовка к IELTS" } },
@@ -823,12 +824,14 @@ const PROFILE = {
     can: [
       { uz: "AI agentlar bilan Android (Kotlin, Compose) ilovalarni noldan qurish", en: "Build Android apps (Kotlin, Compose) from scratch with AI agents", ru: "С нуля создавать Android-приложения (Kotlin, Compose) с AI-агентами" },
       { uz: "React + Three.js’da 3D veb-ilovalar va FastAPI / Spring Boot backend", en: "3D web apps in React + Three.js with FastAPI / Spring Boot backends", ru: "3D веб-приложения на React + Three.js с бэкендом FastAPI / Spring Boot" },
+      { uz: "Telegram botlar va Mini App’lar: o‘yin, test, to‘lov va AI yordamchi", en: "Telegram bots and Mini Apps: games, quizzes, payments and AI assistants", ru: "Telegram-боты и Mini App: игры, тесты, оплата и AI-ассистенты" },
       { uz: "Oflayn ishlaydigan ilovalar: Room / SQLite, zaxira va tiklash", en: "Offline-first apps: Room / SQLite, backup and restore", ru: "Офлайн-приложения: Room / SQLite, резервное копирование" },
       { uz: "AI yozgan kodni o‘qish, test yozish va xavfsizlik bo‘yicha tekshirish", en: "Review AI-written code, add tests and check it for security", ru: "Проверять код от AI, писать тесты и проверять безопасность" },
       { uz: "Linux, loglar tahlili va veb-hujumlarni aniqlash (SOC asoslari)", en: "Linux, log analysis and web attack detection (SOC basics)", ru: "Linux, анализ логов и выявление веб-атак (основы SOC)" }
     ],
     help: [
       { uz: "Biznesingiz uchun mobil yoki veb-ilova MVP’sini tez yaratishda", en: "Quickly building a mobile or web MVP for your business", ru: "Быстро создать MVP мобильного или веб-приложения для бизнеса" },
+      { uz: "Do‘kon, xizmat yoki jamoangiz uchun Telegram bot qilishda", en: "Making a Telegram bot for your shop, service or community", ru: "Сделать Telegram-бота для магазина, сервиса или сообщества" },
       { uz: "Qog‘oz daftar yoki Excel’dagi ishlarni ilovaga ko‘chirishda", en: "Moving paper-notebook or Excel workflows into an app", ru: "Перенести бумажный учёт или Excel в приложение" },
       { uz: "Murakkab g‘oyani (masalan, 3D vizualizatsiya) prototipga aylantirishda", en: "Turning a complex idea (e.g. 3D visualization) into a prototype", ru: "Превратить сложную идею (например, 3D-визуализацию) в прототип" },
       { uz: "SOC / Cybersecurity bo‘yicha amaliyot yoki junior lavozimda", en: "As an intern or junior in SOC / Cybersecurity", ru: "Стажёр или junior в SOC / Cybersecurity" }
@@ -838,24 +841,28 @@ const PROFILE = {
   focus: [
     { icon: "spark", title: { uz: "Vibe coding", en: "Vibe coding", ru: "Vibe coding" },
       desc: { uz: "AI agentlar bilan g‘oyadan tayyor MVP’gacha — tez, lekin nazorat ostida.", en: "From idea to a working MVP with AI agents — fast, but under control.", ru: "От идеи до готового MVP с AI-агентами — быстро, но под контролем." } },
+    { icon: "bot", title: { uz: "Telegram botlar", en: "Telegram bots", ru: "Telegram-боты" },
+      desc: { uz: "Bot va Mini App: o‘yinlar, testlar, to‘lov, AI yordamchi. Misol: @kernella_bot.", en: "Bots and Mini Apps: games, quizzes, payments, AI assistants. Example: @kernella_bot.", ru: "Боты и Mini App: игры, тесты, оплата, AI-ассистент. Пример: @kernella_bot." } },
     { icon: "phone", title: { uz: "Mobil ilovalar", en: "Mobile apps", ru: "Мобильные приложения" },
       desc: { uz: "Kotlin, Jetpack Compose va Flutter’da oflayn ishlaydigan ilovalar.", en: "Offline-first apps in Kotlin, Jetpack Compose and Flutter.", ru: "Офлайн-приложения на Kotlin, Jetpack Compose и Flutter." } },
     { icon: "cube", title: { uz: "Veb va 3D", en: "Web & 3D", ru: "Веб и 3D" },
       desc: { uz: "React, Three.js, Next.js va FastAPI / Spring Boot backend.", en: "React, Three.js, Next.js and FastAPI / Spring Boot backends.", ru: "React, Three.js, Next.js и бэкенд FastAPI / Spring Boot." } },
+    { icon: "db", title: { uz: "Backend va server", en: "Backend & deployment", ru: "Бэкенд и деплой" },
+      desc: { uz: "API, ma’lumotlar bazasi, Docker va CI/CD: kod testdan o‘tib, serverga o‘zi chiqadi.", en: "APIs, databases, Docker and CI/CD: code is tested and shipped to the server automatically.", ru: "API, базы данных, Docker и CI/CD: код проходит тесты и сам выходит на сервер." } },
     { icon: "shield", title: { uz: "Xavfsizlik va SOC", en: "Security & SOC", ru: "Безопасность и SOC" },
       desc: { uz: "Kod auditi, log tahlili, hujumlarni aniqlash, MITRE ATT&CK.", en: "Code audits, log analysis, attack detection, MITRE ATT&CK.", ru: "Аудит кода, анализ логов, выявление атак, MITRE ATT&CK." } }
   ],
 
   stack: [
-    { group: { uz: "Vibe coding / AI", en: "Vibe coding / AI", ru: "Vibe coding / AI" }, items: ["Claude Code", "OpenAI Codex", "AI agentlar", "Prompt engineering"] },
-    { group: { uz: "Mobil", en: "Mobile", ru: "Мобильная разработка" }, items: ["Kotlin", "Jetpack Compose", "Room", "DataStore", "Flutter"] },
-    { group: { uz: "Veb va 3D", en: "Web & 3D", ru: "Веб и 3D" }, items: ["React", "TypeScript", "Three.js", "React Three Fiber", "Next.js", "Tailwind"] },
-    { group: { uz: "Backend", en: "Backend", ru: "Бэкенд" }, items: ["Python", "FastAPI", "Java", "Spring Boot", "REST API", "JWT"] },
+    { group: { uz: "Vibe coding / AI", en: "Vibe coding / AI", ru: "Vibe coding / AI" }, items: ["Claude Code", "OpenAI Codex", "Gemini API", "AI agentlar", "Prompt engineering"] },
+    { group: { uz: "Telegram botlar", en: "Telegram bots", ru: "Telegram-боты" }, items: ["Telegram Bot API", "Mini Apps", "Webhook / polling", "Telegram Stars", "Inline tugmalar", "Quiz va guruh o‘yinlari"] },
+    { group: { uz: "Mobil", en: "Mobile", ru: "Мобильная разработка" }, items: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM", "Room", "DataStore", "Retrofit", "Flutter", "Dart"] },
+    { group: { uz: "Veb va 3D", en: "Web & 3D", ru: "Веб и 3D" }, items: ["React", "TypeScript", "Three.js", "React Three Fiber", "Next.js", "JavaScript", "Vite", "Tailwind"] },
+    { group: { uz: "Backend", en: "Backend", ru: "Бэкенд" }, items: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "Java", "Spring Boot", "REST API", "JWT"] },
     { group: { uz: "Kiberxavfsizlik / SOC", en: "Cybersecurity / SOC", ru: "Кибербезопасность / SOC" }, items: ["Linux", "Kali Linux", "Nmap", "Tarmoq asoslari", "Log tahlili", "MITRE ATT&CK", "TryHackMe", "OverTheWire"] },
-    { group: { uz: "Ma’lumotlar / SQL", en: "Data / SQL", ru: "Данные / SQL" }, items: ["SQL", "T-SQL", "PostgreSQL", "SQLite", "Supabase"] },
-    { group: { uz: "CAD va 3D geometriya", en: "CAD & 3D geometry", ru: "CAD и 3D-геометрия" }, items: ["ezdxf", "shapely", "trimesh", "glTF / GLB", "NumPy"] },
-    { group: { uz: "Vositalar", en: "Tools", ru: "Инструменты" }, items: ["Git", "GitHub Actions", "Docker", "PowerShell", "Playwright", "C# / .NET"] },
-    { group: { uz: "Dizayn", en: "Design", ru: "Дизайн" }, items: ["Figma", "AutoCAD (2D/3D)"] }
+    { group: { uz: "Ma’lumotlar / SQL", en: "Data / SQL", ru: "Данные / SQL" }, items: ["SQL", "T-SQL", "PostgreSQL", "pgvector", "Redis", "SQLite", "Supabase"] },
+    { group: { uz: "Dizayn, CAD va 3D geometriya", en: "Design, CAD & 3D geometry", ru: "Дизайн, CAD и 3D-геометрия" }, items: ["Figma", "AutoCAD (2D/3D)", "ezdxf", "shapely", "trimesh", "glTF / GLB", "NumPy"] },
+    { group: { uz: "Vositalar", en: "Tools", ru: "Инструменты" }, items: ["Git", "GitHub Actions", "Docker", "Render", "PowerShell", "Playwright", "pytest", "JUnit", "Vitest", "C# / .NET"] }
   ],
 
   education: {
@@ -913,6 +920,7 @@ const UI = {
   statVibe: ["vibe coded", "vibe coded", "vibe coded"],
   viewProjects: ["Loyihalarni ko‘rish", "View projects", "Смотреть проекты"],
   contactMe: ["Bog‘lanish", "Get in touch", "Связаться"],
+  statYears: ["yil vibe coding", "years of vibe coding", "года vibe coding"],
   statProjects: ["loyiha", "projects", "проектов"],
   statDone: ["yakunlangan", "completed", "завершено"],
   statCerts: ["sertifikat", "certificates", "сертификатов"],
@@ -962,6 +970,7 @@ const ICONS = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+  bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M1.5 12v3M22.5 12v3"/><circle cx="12" cy="3" r="1"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>',
   cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -1196,6 +1205,7 @@ function render() {
           ${PROFILE.cv ? `<a href="${esc(PROFILE.cv)}" class="btn ghost" download>${ICONS.download}${u(UI.downloadCv)}</a>` : ""}
         </div>
         <div class="stats">
+          <div class="stat"><b>2+</b><span>${u(UI.statYears)}</span></div>
           <div class="stat"><b data-count="${P.length}">0</b><span>${u(UI.statProjects)}</span></div>
           <div class="stat"><b data-count="${P.filter(p => p.vibe).length}">0</b><span>${u(UI.statVibe)}</span></div>
           <div class="stat"><b data-count="${P.filter(p => p.status === "done").length}">0</b><span>${u(UI.statDone)}</span></div>
