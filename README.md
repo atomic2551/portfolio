@@ -19,7 +19,9 @@ The site is an 8-storey building. Its plan is real: ArchiVision read it from a C
 
 **CV:** `cv/Rahmatjon_Boboqulov_CV.pdf` faylini shu nom bilan almashtiring.
 
-**3D bino:** kodi `src/tower/` da. O‘zgartirilsa, `npm install` va `npm run tower`, keyin `node build.mjs`.
+**3D bino va kran:** kodi `src/tower/` da. O‘zgartirilsa, `npm install` va `npm run tower`, keyin `node build.mjs`.
+
+**Yangi yil bezagi** (qor, chiroqlar, archa) har yili 18-dekabrdan 14-yanvargacha o‘zi yoqiladi. Sanalar `src/app.js` dagi `festive` qatorida.
 
 | Joy | Nima |
 |---|---|
@@ -30,4 +32,4 @@ The site is an 8-storey building. Its plan is real: ArchiVision read it from a C
 | `assets/` | tayyor rasm, video, ovoz |
 | `index.html`, `en/`, `ru/` | `build.mjs` yasaydi, qo‘lda tahrirlanmaydi |
 
-Avvalgi ko‘rinish `v1` tegida saqlangan.
+Avvalgi ko‘rinishlar teglarda saqlangan: `v1` eski dizayn, `v2` kran va animatsiyalardan oldingi bino.

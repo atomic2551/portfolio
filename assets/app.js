@@ -8,6 +8,14 @@ const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const watch = (e, fn, threshold = 0.4) => new IntersectionObserver((x) => fn(x.at(-1).isIntersecting), { threshold }).observe(e);
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
+/** counts an element's number up (or down) to v */
+function roll(e, v, show) { const from = e.rolled ?? 0, t0 = performance.now(); e.rolled = v; cancelAnimationFrame(e.frame); if (still) { e.textContent = show(v); return; } const step = (t) => { const k = Math.min(1, (t - t0) / 700), x = from + (v - from) * (1 - (1 - k) ** 3); e.textContent = show(k < 1 ? x : v); if (k < 1) e.frame = requestAnimationFrame(step); }; step(t0); }
+if (!still) {
+  const seen = new IntersectionObserver((x) => x.forEach((n) => { if (!n.isIntersecting) return; seen.unobserve(n.target); const e = n.target; e.classList.add("seen"); const m = e.dataset.n; if (m) { const text = e.dataset.t, sep = /\d[ \u202f](?=\d{3})/.test(text) ? " " : text.includes(",") ? "," : ""; roll(e, +m, (v) => text.replace(/\d(?:[\d ,]*\d)?/, Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g, sep))); } }), { threshold: 0.6 });
+  for (const e of $$(".nums b, .proofs b, .bars i")) { const text = e.textContent, m = /^\d(?:[\d ,]*\d)?(?=$| ?m²|%)/.exec(text.trim()); if (m && +m[0].replace(/\D/g, "") > 9) { e.dataset.t = text; e.dataset.n = m[0].replace(/\D/g, ""); } seen.observe(e); }
+  for (const e of $$(".stamp, .town, .certs li, .bars")) seen.observe(e);
+}
+
 // ---- time of day: the slider moves the sun, dusk switches the whole page to its night colours ----
 const sun = $("#sun"), clock = $("#clock"), themeBtn = $("#theme"); let tower = null;
 const isNight = (h) => h < 6.2 || h >= 19;
@@ -19,38 +27,50 @@ setTime(root.dataset.theme === "dark" ? 21 : 15.5);
 sun.addEventListener("input", () => { setTime(+sun.value); store.set("theme", root.dataset.theme); });
 themeBtn.addEventListener("click", () => { setTime(isNight(+sun.value) ? 15.5 : 21); store.set("theme", root.dataset.theme); });
 
-// ---- the tower ----
-const stage = $("#stage"), labels = $$("#floors a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
-function poster() { stage.querySelector("canvas").remove(); leads.remove(); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
+// ---- the tower: one 3D model that plays the hero and, further down, the story of how a project is built ----
+const stage = $("#stage"), story = $("#story"), storyStage = $("#story-stage"), labels = $$("#floors a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
+const day = new Date(), festive = (day.getMonth() === 11 && day.getDate() >= 18) || (day.getMonth() === 0 && day.getDate() <= 14); // New Year on the site
+function poster() { stage.querySelector("canvas")?.remove(); leads.remove(); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
 async function raise() {
   const canvas = $("#tower"); let make; try { [{ createTower: make }] = await Promise.all([import(`./tower.js?v=${D.ver}`), ...["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))]); } catch { return poster(); }
   const lines = labels.map(() => leads.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"))); let ends = [];
   const measure = () => { const s = stage.getBoundingClientRect(); ends = labels.map((a) => { const b = a.getBoundingClientRect(); return [b.left - s.left - 6, b.top - s.top + b.height / 2]; }); };
-  const now = $("#now"), show = (i) => { labels.forEach((a, k) => { a.classList.toggle("on", k === i); lines[k].setAttribute("class", k === i ? "on" : ""); }); if (i >= 0) { now.href = labels[i].hash; $("span", now).replaceWith($("span", labels[i]).cloneNode(true)); now.hidden = false; } };
+  const now = $("#now"), show = (i) => { labels.forEach((a, k) => { a.classList.toggle("on", k === i); lines[k].setAttribute("class", k === i ? "on" : ""); }); if (i >= 0) { now.href = labels[i].hash; now.dataset.floor = i; $("span", now).replaceWith($("span", labels[i]).cloneNode(true)); now.hidden = false; } };
   measure();
   try {
     tower = make({
-      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff"], font: "Onest, sans-serif", text: { ...D.sheet, sign: D.sign }, still, small: !wide.matches,
-      layout: (w) => { // on wide screens the model stands between the words and the list of floors
-        if (!wide.matches) return { x: 0.43, y: 0.455, span: 52, wide: 50 };
-        const from = $(".hero-text").getBoundingClientRect().right, room = $("#floors").getBoundingClientRect().left - 36 - from; return { x: (from + room * 0.55) / w, y: 0.46, span: 62, wide: (39 * w) / room };
+      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive,
+      layout: (w, h, part) => {
+        if (part === "story") return wide.matches ? { x: 0.36, y: 0.57, span: 64, wide: 92 } : { x: 0.5, y: 0.57, span: 62, wide: 56 };
+        if (!wide.matches) return { x: 0.44, y: 0.56, span: 62, wide: 54 };
+        const from = $(".hero-text").getBoundingClientRect().right, room = $("#floors").getBoundingClientRect().left - 36 - from; return { x: (from + room * 0.58) / w, y: 0.6, span: 63, wide: (41 * w) / room }; // between the words and the list of floors
       },
-      onSky: (h, s) => { const c = (x) => "#" + x.getHexString(); root.style.setProperty("--sky-a", c(s.top)); root.style.setProperty("--sky-b", c(s.bottom)); root.style.setProperty("--head", c(s.top)); },
+      onSky: (s, part) => { const c = (x) => "#" + x.getHexString(), at = part === "story" ? storyStage : root; at.style.setProperty("--sky-a", c(s.top)); at.style.setProperty("--sky-b", c(s.bottom)); if (at === root) root.style.setProperty("--head", c(s.top)); },
       onFrame: (at, built) => { leads.style.opacity = built < 1 ? 0 : 1; at.forEach(([x, y], i) => { const [lx, ly] = ends[i]; lines[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${Math.max(x, lx - 26).toFixed(1)} ${ly.toFixed(1)}H${lx.toFixed(1)}`); }); },
-      onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; },
-      onGo: (i) => { location.hash = labels[i].hash; },
+      onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; }, onGo: (i) => enter(i, labels[i].hash),
     });
   } catch (e) { console.warn("3D is not available here:", e); return poster(); }
-  tower.time(+sun.value, true); if (still) tower.open(7);
-  new ResizeObserver(() => { measure(); tower.resize(); }).observe(stage);
-  watch(stage, (on) => (on ? tower.resume() : tower.pause()), 0.02);
-  let y = scrollY; addEventListener("scroll", () => { if (!still && scrollY < innerHeight) tower.nudge(((y - scrollY) / innerHeight) * 0.55); y = scrollY; }, { passive: true });
+  tower.time(+sun.value, true); if (still) tower.open(7); else tower.stir(1.4);
+  // the canvas moves between its two places; they are never on the screen together
+  const at = new Map([[stage, false], [storyStage, false]]), place = () => { const host = at.get(stage) || still ? stage : at.get(storyStage) ? storyStage : null; if (host && canvas.parentNode !== host) { host.prepend(canvas); tower.part(host === stage ? "hero" : "story"); } if (at.get(stage) || at.get(storyStage)) tower.resume(); else tower.pause(); };
+  for (const box of at.keys()) { watch(box, (on) => { at.set(box, on); place(); }, 0.01); new ResizeObserver(() => { if (box === stage) measure(); if (canvas.parentNode === box) tower.resize(); }).observe(box); }
+  if (!still) { story.classList.add("on"); const steps = $$("li", story), mark = [0.35, 1.94, 2.86, 3.62, 5]; // place in the story when a step stands in the middle
+    const follow = () => { const from = wide.matches ? 64 : storyStage.getBoundingClientRect().bottom, mid = (from + innerHeight) / 2, c = steps.map((li) => { const r = li.firstElementChild.getBoundingClientRect(); return r.top + r.height / 2 - mid; }), i = c.findIndex((v) => v > 0); const v = i === 0 ? mark[0] * Math.max(0, 1 - c[0] / innerHeight) : i < 0 ? 5 : mark[i - 1] + (mark[i] - mark[i - 1]) * (-c[i - 1] / (c[i] - c[i - 1])); tower.story(v); steps.forEach((li, k) => li.classList.toggle("here", Math.abs(c[k]) === Math.min(...c.map(Math.abs)))); };
+    addEventListener("scroll", () => { if (at.get(storyStage)) follow(); }, { passive: true }); follow(); }
+  let y = scrollY; addEventListener("scroll", () => { if (!still && at.get(stage)) tower.nudge(((y - scrollY) / innerHeight) * 0.5); y = scrollY; }, { passive: true });
+  // a floor is entered by flying into its screen
+  const veil = $("#veil"); let flying = false;
+  async function enter(i, hash) {
+    if (flying) return; const to = $(hash); flying = true; const hero = $("#top"), near = scrollY < innerHeight * 0.6; hero.classList.toggle("diving", near && !still); const flew = near && (await tower.dive(i)); if (!flew) { flying = false; hero.classList.remove("diving"); location.hash = hash; return; }
+    veil.style.background = getComputedStyle(to).backgroundColor; veil.classList.add("on"); await wait(170); to.scrollIntoView({ behavior: "instant" }); history.pushState(null, "", hash); tower.land(); hero.classList.remove("diving"); await wait(60); veil.classList.remove("on"); flying = false;
+  }
   let last = "mouse", timer; addEventListener("pointerdown", (e) => { last = e.pointerType; if (e.target === canvas) touched = true; }, true);
   labels.forEach((a, i) => {
     a.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(timer); timer = setTimeout(() => { touched = true; tower.skip(); tower.open(i); }, 110); });
     a.addEventListener("pointerleave", () => clearTimeout(timer)); a.addEventListener("focus", () => { if (last !== "touch") { touched = true; tower.open(i); } });
-    a.addEventListener("click", (e) => { if (last === "touch" && tower.opened !== i) { e.preventDefault(); touched = true; tower.skip(); tower.open(i); } }); // first tap opens the floor, the second goes there
+    a.addEventListener("click", (e) => { e.preventDefault(); touched = true; if (last === "touch" && tower.opened !== i) { tower.skip(); tower.open(i); } else enter(i, a.hash); }); // on a phone the first tap opens the floor, the second goes there
   });
+  now.addEventListener("click", (e) => { e.preventDefault(); enter(+now.dataset.floor, now.hash); }); $(".hero .acts .main").addEventListener("click", (e) => { e.preventDefault(); touched = true; enter(7, "#archivision"); });
 }
 { const io = new IntersectionObserver((x) => { if (!x.at(-1).isIntersecting) return; io.disconnect(); (window.requestIdleCallback || setTimeout)(raise, { timeout: 600 }); }, { rootMargin: "200px" }); io.observe(stage); }
 
@@ -58,6 +78,7 @@ async function raise() {
 const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
 burger.addEventListener("click", () => menu(!nav.classList.contains("open"))); nav.addEventListener("click", () => menu(false)); addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
 const stops = $$("#lift a"), spots = $$("main > section[id]"), mark = (id) => { for (const a of [...stops, ...$$("a", nav)]) a.toggleAttribute("aria-current", a.hash === "#" + id); $("#lift").classList.toggle("in", id !== "top"); };
+{ const cabin = $("#lift .cabin"), rooms = stops.map((a) => $(a.hash)); let asked = false; const ride = () => { asked = false; const mid = innerHeight * 0.45, r = rooms.map((e) => e.getBoundingClientRect()); let k = -1; r.forEach((b, i) => { if (b.top <= mid) k = i; }); const f = k < 0 ? 0 : Math.min(1, (mid - r[k].top) / r[k].height); cabin.style.opacity = k < 0 ? 0 : 1; cabin.style.transform = `translateY(${Math.max(0, k + (k < rooms.length - 1 ? Math.max(0, f * 6 - 5) : 0)) * 42}px)`; }; addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(ride); } }, { passive: true }); ride(); }
 { const io = new IntersectionObserver((x) => x.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: "-45% 0px -54% 0px" }); spots.forEach((s) => io.observe(s)); }
 
 // ---- before / after line ----
@@ -70,9 +91,9 @@ for (const box of $$("[data-cmp]")) {
   for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { from = null; });
   box.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   grip.addEventListener("keydown", (e) => { const d = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4, Home: -100, End: 100 }[e.key]; if (d) { e.preventDefault(); used = true; set(x + d); } });
-  let shown = still; watch(box, (on) => { // moves once by itself to show that it can be dragged
-    if (!on || shown) return; shown = true; const x0 = x, t0 = performance.now(); const step = (t) => { const k = (t - t0) / 1900; if (used || k >= 1) return used || set(x0); set(x0 + Math.sin(k * Math.PI * 2) * 26 * (1 - k * 0.3)); requestAnimationFrame(step); }; requestAnimationFrame(step);
-  }, 0.55);
+  // first it is only the drawing; when it comes into view the lines draw themselves and the program "builds" over them
+  let shown = still; const end = +box.dataset.from; if (!still) set(100);
+  watch(box, async (on) => { if (!on || shown) return; shown = true; box.classList.add("draws"); await wait(1150); const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1700), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; if (used) return; set(100 - (100 - end) * e - Math.sin(e * Math.PI) * 22); if (k < 1) requestAnimationFrame(step); }; if (!used) requestAnimationFrame(step); }, 0.45);
 }
 
 // ---- ArchiVision: a tap on a room of the plan starts the walk there ----
@@ -149,15 +170,23 @@ function actor(box) {
   const box = $("[data-till]"), T = D.till, full = Object.fromEntries(T.stock.map((s) => [s[0], s[2]])), sp = (n) => Math.round(n).toLocaleString("en-US").replace(/,/g, "\u202f"), say = $("[role=status]", box), rows = Object.fromEntries($$("[data-item]", box).map((r) => [r.dataset.item, r])); let left, sales, cost;
   const price = Object.fromEntries(T.stock.map(([id, , , , p, loss]) => [id, p / (1 - loss / 100)])), missing = (need) => Object.entries(need).filter(([k, q]) => left[k] < q).map(([k]) => T.stock.find((s) => s[0] === k)[1]);
   const draw = () => {
-    for (const [k, v] of Object.entries({ sales, cost, profit: sales - cost })) $(`[data-sum=${k}]`, box).textContent = sp(v);
+    for (const [k, v] of Object.entries({ sales, cost, profit: sales - cost })) roll($(`[data-sum=${k}]`, box), v, sp);
     for (const [id, , , unit] of T.stock) { const r = rows[id], k = left[id] / full[id]; r.style.setProperty("--v", k); r.classList.toggle("low", k < 0.3); r.lastElementChild.textContent = left[id] <= 0 ? T.out : `${sp(left[id])} ${unit}`; }
     $$("[data-dish]", box).forEach((b, i) => b.setAttribute("aria-disabled", missing(T.dishes[i][2]).length > 0));
   };
+  /** the ingredients leave their shelf and land in the dish */
+  function fly(dish, items, sum) {
+    const to = dish.getBoundingClientRect(), tx = to.left + to.width / 2, ty = to.top + to.height * 0.38; items.forEach((id, i) => {
+      const icon = $("svg", rows[id]), r = icon.getBoundingClientRect(), c = icon.cloneNode(true); c.classList.add("flies"); Object.assign(c.style, { left: r.left + "px", top: r.top + "px" }); document.body.append(c); const dx = tx - r.left - 16, dy = ty - r.top - 16;
+      c.animate([{ transform: "none" }, { transform: `translate(${dx * 0.55}px,${dy * 0.5 - 70}px) scale(1.7)`, offset: 0.55 }, { transform: `translate(${dx}px,${dy}px) scale(.6)`, opacity: 0.4 }], { duration: 560, delay: i * 70, easing: "cubic-bezier(.4,0,.5,1)", fill: "both" }).finished.finally(() => c.remove());
+    });
+    dish.animate([{ transform: "none" }, { transform: "scale(1.07)" }, { transform: "none" }], { duration: 300, delay: 460 }); const tag = el("b", { className: "earned", textContent: sum }); dish.append(tag); tag.animate([{ transform: "translate(-50%,10px)", opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: "translate(-50%,-46px)", opacity: 0 }], { duration: 1100, delay: 320, easing: "ease-out", fill: "both" }).finished.finally(() => tag.remove());
+  }
   const reset = () => { left = { ...full }; sales = cost = 0; say.textContent = ""; draw(); };
   $$("[data-dish]", box).forEach((b, i) => b.addEventListener("click", () => {
     const [name, p, need, rest] = T.dishes[i], no = missing(need); if (no.length) { say.textContent = T.short + no.join(", ").toLowerCase(); return; }
     const before = Object.keys(need).filter((k) => left[k] / full[k] >= 0.3); for (const [k, q] of Object.entries(need)) { left[k] -= q; cost += q * price[k]; } sales += p; cost += rest; const low = before.filter((k) => left[k] / full[k] < 0.3).map((k) => T.stock.find((s) => s[0] === k)[1]);
-    say.textContent = low.length ? `${low.join(", ")}: ${T.low}` : `${name}: +${sp(p)}`; draw();
+    say.textContent = low.length ? `${low.join(", ")}: ${T.low}` : `${name}: +${sp(p)}`; draw(); if (!still) fly(b, Object.keys(need), "+" + sp(p));
   }));
   $("[data-reset]", box).addEventListener("click", reset); reset();
 }
@@ -168,6 +197,7 @@ function actor(box) {
   const lay = () => { const [id, name, s] = deck[at]; use.setAttribute("href", `${D.up}assets/kernella/people.svg#${id}`); title.textContent = name; side.textContent = s; };
   const turn = (open) => { card.setAttribute("aria-pressed", open); text.textContent = open ? `${deck[at][1]}. ${deck[at][3]}` : ""; };
   card.addEventListener("click", () => turn(card.getAttribute("aria-pressed") !== "true"));
+  if (!still) { card.addEventListener("pointermove", (e) => { const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5; card.style.setProperty("--rx", `${-y * 16}deg`); card.style.setProperty("--ry", `${x * 20}deg`); card.style.setProperty("--gx", `${x * 100 + 50}%`); card.style.setProperty("--gy", `${y * 100 + 50}%`); }); card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); }); }
   $("[data-another]", box).addEventListener("click", async () => { if (card.getAttribute("aria-pressed") === "true") { turn(false); await wait(still ? 0 : 380); } if (++at >= deck.length) { deck = shuffle(D.roles); at = 0; } lay(); turn(true); }); lay();
 }
 
@@ -179,7 +209,7 @@ function actor(box) {
   form.addEventListener("submit", (e) => { e.preventDefault(); window.open(`${form.action}?text=${encodeURIComponent(msg.value)}`, "_blank", "noopener"); });
   copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(msg.value); } catch { msg.select(); document.execCommand("copy"); } const t = copy.textContent; copy.textContent = copy.dataset.done; await wait(1600); copy.textContent = t; });
   const v = $(".door video"), wave = (name) => { if (still) return; if (!v.src) v.src = v.dataset.src; const [a, len] = D.say.clips.me[name]; v.currentTime = a + 0.02; v.play().catch(() => {}); clearTimeout(wave.t); wave.t = setTimeout(() => v.pause(), len * 1000 - 100); };
-  let greeted = false; watch($(".door"), (on) => { if (on && !greeted) { greeted = true; wave("hello"); } }, 0.5); $(".door").addEventListener("click", () => wave(Math.random() < 0.5 ? "thumb" : "hello"));
+  let greeted = false; watch($(".door"), async (on) => { if (!on || greeted) return; greeted = true; $(".door").classList.add("open"); await wait(still ? 0 : 750); wave("hello"); }, 0.5); $(".door").addEventListener("click", () => wave(Math.random() < 0.5 ? "thumb" : "hello"));
 }
 
 // ---- full-size pictures ----

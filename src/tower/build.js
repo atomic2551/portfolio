@@ -23,6 +23,13 @@ export class Mesher {
     if (!skip.includes("b")) this.quad([x0, a, z1], [x1, a, z1], [x1, a, z0], [x0, a, z0], [0, -1, 0], lo * 0.9);
     return this;
   }
+  /** square bar between two points [x, y, z]; lattice work is made of these */
+  strut(a, b, w = 0.12, s = 1) {
+    const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); }, h = w / 2;
+    const n = unit(b.map((v, i) => v - a[i])), u = unit(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(n, u);
+    for (const m of [u, v, u.map((x) => -x), v.map((x) => -x)]) { const t = cross(n, m), at = (p, k) => p.map((x, i) => x + m[i] * h + t[i] * h * k); this.quad(at(a, -1), at(a, 1), at(b, 1), at(b, -1), m, s); }
+    return this;
+  }
   /** upright prism over a plan polygon */
   prism(poly, a, b, { top = 1, side = 1, bottom = 0.8 } = {}) {
     const n = poly.length;

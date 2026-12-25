@@ -54,6 +54,7 @@ export const ui = {
   cv: ["CV yuklab olish", "Download CV", "Скачать CV"],
   write: ["Telegram’da yozish", "Write on Telegram", "Написать в Telegram"],
   available: ["Ishga tayyor: masofaviy yoki Qarshi", "Available for work: remote or Karshi", "Готов к работе: удалённо или Карши"],
+  stamp: ["Ishga tayyor", "Ready to work", "Готов к работе"],
   towerNote: [
     "Bu bino haqiqiy reja bo‘yicha qurilgan: uni CAD chizmadan ArchiVision dasturim o‘qigan. Qavatni oching, ichida loyiham bor.",
     "The building follows a real floor plan, read from a CAD drawing by my program ArchiVision. Open a floor to find a project inside.",

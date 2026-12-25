@@ -40,6 +40,15 @@ export function planDrawing(names) {
   return `<svg viewBox="0 0 ${n(X1 - X0)} ${n(Y1 - Y0)}" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="${grid}" stroke="#dcebec" stroke-width=".03"/><path d="${thin + dim}" fill="none" stroke="#0b7a87" stroke-width=".06"/><path d="${solid}" fill="#0b2530"/><g fill="#0b2530" text-anchor="middle" font-family="Onest,sans-serif">${label}<text x="${X(14.6)}" y="${Y(-2.35)}" font-size=".72" fill="#0b7a87">27 400</text><text transform="translate(${X(-1.55)} ${Y(9.3)})rotate(-90)" font-size=".72" fill="#0b7a87">18 600</text></g></svg>`;
 }
 
+/** the same plan as thin lines on nothing: a watermark behind every storey of the page */
+export function planLines() {
+  let d = ""; const rect = (x0, y0, x1, y1) => { d += `M${X(x0)} ${Y(y1)}h${n(x1 - x0)}v${n(y1 - y0)}h${n(x0 - x1)}z`; };
+  for (const [x0, y0, x1, y1, t] of plan.floor) { const h = t / 2, along = x0 !== x1; along ? rect(x0 - (t >= 0.3 ? h : 0), y0 - h, x1 + (t >= 0.3 ? h : 0), y0 + h) : rect(x0 - h, y0, x0 + h, y1); }
+  for (const [x0, y0, x1, y1] of plan.balconies) rect(x0, y0, x1, y1); const [sx, sy, sw, sd] = plan.stairs[0]; for (let i = 0; i <= 14; i++) d += `M${X(sx - sw / 2)} ${Y(sy - sd / 2 + (sd * i) / 14)}h${sw}`;
+  for (const [cx, cy, ang, , w] of plan.doors) d += Math.abs(ang) < 0.1 ? `M${X(cx - w / 2)} ${Y(cy)}v${-w}A${w} ${w} 0 0 1 ${X(cx + w / 2)} ${Y(cy)}` : `M${X(cx)} ${Y(cy - w / 2)}h${w}A${w} ${w} 0 0 0 ${X(cx)} ${Y(cy + w / 2)}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(X1 - X0)} ${n(Y1 - Y0)}"><path d="${d}" fill="none" stroke="#fff" stroke-width=".07"/></svg>`;
+}
+
 // ---- the paper notebook: the same sample accounts as on the app's screen ----
 const hand = (s, x, y, size = 50, o = "") => `<text x="${x}" y="${y}" font-size="${size}" ${o}>${s}</text>`;
 export const notebook = `<svg viewBox="0 0 1080 2400" preserveAspectRatio="xMidYMin slice" aria-hidden="true" style="background:#fdfbf0"><g stroke="#b9d3e6" stroke-width="3">${Array.from({ length: 28 }, (_, i) => `<path d="M0 ${250 + i * 78}h1080"/>`).join("")}</g><path d="M150 0v2400" stroke="#e58a8a" stroke-width="4"/><g fill="#d9d3c0">${[180, 700, 1220, 1740, 2160].map((y) => `<circle cx="62" cy="${y}" r="30"/>`).join("")}</g>
