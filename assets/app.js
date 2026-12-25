@@ -52,12 +52,12 @@ async function raise() {
   } catch (e) { console.warn("3D is not available here:", e); return poster(); }
   tower.time(+sun.value, true); if (still) tower.open(7); else tower.stir(1.4);
   // the canvas moves between its two places; they are never on the screen together
-  const at = new Map([[stage, false], [storyStage, false]]), place = () => { const host = at.get(stage) || still ? stage : at.get(storyStage) ? storyStage : null; if (host && canvas.parentNode !== host) { host.prepend(canvas); tower.part(host === stage ? "hero" : "story"); } if (at.get(stage) || at.get(storyStage)) tower.resume(); else tower.pause(); };
+  let follow = () => {}; const at = new Map([[stage, false], [storyStage, false]]), place = () => { const host = at.get(stage) || still ? stage : at.get(storyStage) ? storyStage : null; if (host && canvas.parentNode !== host) { host.prepend(canvas); tower.part(host === stage ? "hero" : "story"); } if (at.get(stage) || at.get(storyStage)) { tower.resume(); follow(); } else tower.pause(); };
   for (const box of at.keys()) { watch(box, (on) => { at.set(box, on); place(); }, 0.01); new ResizeObserver(() => { if (box === stage) measure(); if (canvas.parentNode === box) tower.resize(); }).observe(box); }
   if (!still) { story.classList.add("on"); const steps = $$("li", story), mark = [0.35, 1.94, 2.86, 3.62, 5]; // place in the story when a step stands in the middle
-    const follow = () => { const from = wide.matches ? 64 : storyStage.getBoundingClientRect().bottom, mid = (from + innerHeight) / 2, c = steps.map((li) => { const r = li.firstElementChild.getBoundingClientRect(); return r.top + r.height / 2 - mid; }), i = c.findIndex((v) => v > 0); const v = i === 0 ? mark[0] * Math.max(0, 1 - c[0] / innerHeight) : i < 0 ? 5 : mark[i - 1] + (mark[i] - mark[i - 1]) * (-c[i - 1] / (c[i] - c[i - 1])); tower.story(v); steps.forEach((li, k) => li.classList.toggle("here", Math.abs(c[k]) === Math.min(...c.map(Math.abs)))); };
-    addEventListener("scroll", () => { if (at.get(storyStage)) follow(); }, { passive: true }); follow(); }
-  let y = scrollY; addEventListener("scroll", () => { if (!still && at.get(stage)) tower.nudge(((y - scrollY) / innerHeight) * 0.5); y = scrollY; }, { passive: true });
+    follow = () => { if (!at.get(storyStage)) return; const from = wide.matches ? 64 : storyStage.getBoundingClientRect().bottom, mid = (from + innerHeight) / 2, c = steps.map((li) => { const r = li.firstElementChild.getBoundingClientRect(); return r.top + r.height / 2 - mid; }), i = c.findIndex((v) => v > 0); const v = i === 0 ? mark[0] * Math.max(0, 1 - c[0] / innerHeight) : i < 0 ? 5 : mark[i - 1] + (mark[i] - mark[i - 1]) * (-c[i - 1] / (c[i] - c[i - 1])); tower.story(v); steps.forEach((li, k) => li.classList.toggle("here", Math.abs(c[k]) === Math.min(...c.map(Math.abs)))); };
+    addEventListener("scroll", () => follow(), { passive: true }); }
+  let leaned = 0; if (!still) addEventListener("scroll", () => { const a = -Math.min(1, scrollY / innerHeight) * 0.5; if (a !== leaned) tower.nudge(a - leaned); leaned = a; }, { passive: true }); // turns a little as the page leaves the hero, and back
   // a floor is entered by flying into its screen
   const veil = $("#veil"); let flying = false;
   async function enter(i, hash) {
