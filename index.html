@@ -552,7 +552,7 @@ const PROFILE = {
     { icon: "shield", title: { uz: "Xavfsizlikni o‘ylab yozaman", en: "Security-minded", ru: "Думаю о безопасности" },
       desc: { uz: "Ilova kodini xavfsizlik bo‘yicha audit qilganman (Capri Secure); TCM Security, OPSWAT va boshqa 6 ta sertifikat.", en: "I’ve run a security audit of an app’s source code (Capri Secure); 6 certificates incl. TCM Security and OPSWAT.", ru: "Проводил аудит безопасности кода приложения (Capri Secure); 6 сертификатов, включая TCM Security и OPSWAT." } },
     { icon: "bolt", title: { uz: "Tez o‘rganaman va yetkazaman", en: "Learn fast, ship fast", ru: "Быстро учусь и делаю" },
-      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram botlar — 2 yildan ortiq tajriba va 12 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram bots — 2+ years of experience and 12 projects, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram-боты — более 2 лет опыта и 12 проектов, с тестами и документацией." } }
+      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram botlar — 2 yildan ortiq tajriba va 13 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram bots — 2+ years of experience and 13 projects, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram-боты — более 2 лет опыта и 13 проектов, с тестами и документацией." } }
   ],
   // Ish formati (o‘zingizga moslab o‘zgartiring)
   hire: [
@@ -637,6 +637,31 @@ const PROFILE = {
       ],
       tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "FastAPI", "ezdxf", "shapely", "trimesh", "Docker"],
       demo: "https://archivision-72hd.onrender.com/",
+      link: null },
+
+    { featured: true, isNew: true, vibe: true, private: true, status: "wip", cats: ["mobile"],
+      title: "Sayroq",
+      gallery: [
+        { src: "img/projects/sayroq.jpg", sm: "img/projects/sayroq-sm.jpg", kind: "screenshot", caption: { uz: "Darslar, qoida tushuntirishi va til tanlash", en: "Lessons, a rule explained and the choice of language", ru: "Уроки, объяснение правила и выбор языка" } },
+        { src: "img/projects/sayroq-chess.jpg", sm: "img/projects/sayroq-chess-sm.jpg", kind: "screenshot", caption: { uz: "Shaxmat: darslar, Rahmatjon bilan o‘yin va jumboqlar", en: "Chess: lessons, a game against Rahmatjon and puzzles", ru: "Шахматы: уроки, партия с Рахматжоном и задачи" } },
+        { src: "img/projects/sayroq-play.jpg", sm: "img/projects/sayroq-play-sm.jpg", kind: "screenshot", caption: { uz: "Kunlik vazifalar, mashq va o‘z avatari", en: "Daily quests, practice and your own avatar", ru: "Задания дня, практика и свой аватар" } },
+        { src: "img/projects/sayroq-cast.jpg", sm: "img/projects/sayroq-cast-sm.jpg", kind: "poster", caption: { uz: "Ilovaning 11 ta personaji", en: "The app’s 11 characters", ru: "11 персонажей приложения" } }
+      ],
+      type: { uz: "Til va shaxmat o‘rgatadigan mobil ilova", en: "Mobile app for learning languages and chess", ru: "Мобильное приложение для изучения языков и шахмат" },
+      desc: { uz: "Chet tilini oraliq tilsiz, to‘g‘ridan-to‘g‘ri o‘zbekchadan o‘rgatadi: ingliz, rus, koreys, nemis va turk tillari, yoniga shaxmat. O‘z ovozi va fe’li bor personajlar o‘zbekcha gapirib yo‘l ko‘rsatadi. Darslar, hikoyalar va ovozlar internetsiz ishlaydi.", en: "Teaches languages straight from Uzbek, with no other language in between: English, Russian, Korean, German and Turkish, plus chess. Characters with voices of their own guide you in Uzbek. Lessons, stories and audio work offline.", ru: "Учит языкам прямо с узбекского, без языка-посредника: английский, русский, корейский, немецкий и турецкий, а ещё шахматы. Персонажи со своими голосами подсказывают по-узбекски. Уроки, истории и озвучка работают без интернета." },
+      points: [
+        { uz: "Gap tuzilishi chizmada ko‘rinadi: o‘zbekcha har bir bo‘lak chet tilidagi mosiga chiziq bilan ulanadi, xato ham shunga qarab tushuntiriladi", en: "Sentence structure as a diagram: every Uzbek part is linked to its match in the other language, and mistakes are explained from it", ru: "Строение фразы на схеме: каждая узбекская часть соединена с соответствием, ошибки объясняются по ней же" },
+        { uz: "Shaxmat noldan motgacha: darslar, 154 ta jumboq, 6 darajali raqib va o‘yinni Stockfish bilan tahlil qilish", en: "Chess from zero to checkmate: lessons, 154 puzzles, a six-level opponent and game review with Stockfish", ru: "Шахматы с нуля до мата: уроки, 154 задачи, соперник шести уровней и разбор партий со Stockfish" },
+        { uz: "Personajlar nutqi oldindan yoziladi, nutq tanigich bilan tekshiriladi va lab harakatiga moslanadi", en: "Character speech is recorded ahead, checked by speech recognition and matched to lip movement", ru: "Речь персонажей записывается заранее, проверяется распознаванием и совмещается с движением губ" },
+        { uz: "Kunlik vazifalar, so‘zlarni o‘z vaqtida takrorlash, oylik nishonlar, do‘stlar va o‘zi yasaladigan avatar", en: "Daily quests, timed word review, monthly badges, friends and a build-your-own avatar", ru: "Задания дня, своевременное повторение слов, значки месяца, друзья и собственный аватар" }
+      ],
+      kpis: [
+        { v: "5", l: { uz: "til + shaxmat", en: "languages + chess", ru: "языков + шахматы" } },
+        { v: "11", l: { uz: "personaj", en: "characters", ru: "персонажей" } },
+        { v: "154", l: { uz: "shaxmat jumbog‘i", en: "chess puzzles", ru: "шахматные задачи" } },
+        { v: "Offline", l: { uz: "darslar va ovozlar", en: "lessons and audio", ru: "уроки и озвучка" } }
+      ],
+      tags: ["React 19", "TypeScript", "Vite", "Capacitor", "Android", "Node.js", "Stockfish", "SVG"],
       link: null },
 
     { featured: true, isNew: true, vibe: true, private: true, status: "done", cats: ["web"],
@@ -937,7 +962,7 @@ const UI = {
   downloadCv: ["CV yuklab olish", "Download CV", "Скачать CV"],
   gallery: ["Galereya", "Gallery", "Галерея"],
   latest: ["So‘nggi loyiha", "Latest project", "Последний проект"],
-  latestText: ["Kafe uchun ombor nazorati", "Stock control for cafés", "Складской учёт для кафе"],
+  latestText: ["Til va shaxmat o‘rgatadigan ilova", "An app for languages and chess", "Приложение: языки и шахматы"],
   whyEyebrow: ["Ish beruvchilar uchun", "For employers", "Для работодателей"],
   whyTitle: ["Nega aynan men?", "Why hire me?", "Почему я?"],
   whySub: ["Va’dalar emas — tekshirsa bo‘ladigan natijalar.", "Not promises — results you can check.", "Не обещания — результаты, которые можно проверить."],
@@ -1248,8 +1273,8 @@ function render() {
       <div class="hero-side reveal">
         <div class="card ws glow" id="ws">${workspaceHTML()}</div>
         <a class="latest card glow" href="#projects">
-          <img src="img/projects/nazoratchi-kassa-sm.jpg" alt="Nazoratchi" loading="lazy">
-          <span><small>${u(UI.latest)}</small><b>Nazoratchi</b><em>${u(UI.latestText)} →</em></span>
+          <img src="img/projects/sayroq-sm.jpg" alt="Sayroq" loading="lazy">
+          <span><small>${u(UI.latest)}</small><b>Sayroq</b><em>${u(UI.latestText)} →</em></span>
         </a>
       </div>
     </div>
