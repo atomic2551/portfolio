@@ -393,6 +393,9 @@
   .pcard .chips { margin-top: 12px; }
   .pcard .proj-foot { margin-top: auto; padding-top: 16px; }
 
+  nav.links a { white-space: nowrap; }
+  @media (min-width: 861px) and (max-width: 1360px) { .clock { display: none; } .bar { gap: 12px; } nav.links a { padding: 7px 9px; font-size: 13.5px; } }
+  @media (min-width: 861px) and (max-width: 1080px) { .logo .txt { display: none; } nav.links a { padding: 7px 6px; font-size: 13px; } }
   /* ---------- Hero: latest project card ---------- */
   .hero-side { display: grid; gap: 14px; }
   .latest { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; transition: transform .25s, border-color .25s; }
@@ -542,14 +545,14 @@ const PROFILE = {
   // "Nega aynan men?" — ish beruvchi uchun dalillar bilan
   why: [
     { icon: "check", title: { uz: "Mijozga topshirilgan mahsulot", en: "Delivered to a real client", ru: "Сдано реальному клиенту" },
-      desc: { uz: "SAVDO HISOB — do‘kon uchun oflayn Android ilova. MVP tayyorlanib, mijozga namoyish qilingan va keyingi bosqichlar rejalashtirilgan.", en: "SAVDO HISOB — an offline Android app for a shop. The MVP was built, demoed to the client and its next stages are planned.", ru: "SAVDO HISOB — офлайн Android-приложение для магазина. MVP готов, показан клиенту, следующие этапы запланированы." } },
+      desc: { uz: "SAVDO HISOB — do‘kon uchun oflayn Android ilova. MVP mijozga namoyish qilingan, hozir 1.1.0 versiyasi: to‘lov eslatmalari va PDF akt-sverka bilan.", en: "SAVDO HISOB — an offline Android app for a shop. The MVP was demoed to the client; it is now at version 1.1.0 with due-date reminders and PDF statements.", ru: "SAVDO HISOB — офлайн Android-приложение для магазина. MVP показан клиенту, сейчас версия 1.1.0: напоминания об оплате и PDF-акт сверки." } },
     { icon: "cube", title: { uz: "Jonli 3D platforma", en: "A live 3D platform", ru: "Живая 3D-платформа" },
       desc: { uz: "ArchiVision BIM internetda ishlayapti: CAD chizmadan 8 qavatli, to‘liq jihozlangan 3D bino. Hoziroq ochib ko‘rish mumkin.", en: "ArchiVision BIM runs online: a fully furnished 8-story 3D building generated from a CAD drawing. You can open it right now.", ru: "ArchiVision BIM работает онлайн: полностью обставленное 8-этажное 3D-здание из CAD-чертежа. Можно открыть прямо сейчас." },
       link: { label: { uz: "Jonli demoni ochish", en: "Open the live demo", ru: "Открыть демо" }, url: "https://archivision-72hd.onrender.com/" } },
     { icon: "shield", title: { uz: "Xavfsizlikni o‘ylab yozaman", en: "Security-minded", ru: "Думаю о безопасности" },
       desc: { uz: "Ilova kodini xavfsizlik bo‘yicha audit qilganman (Capri Secure); TCM Security, OPSWAT va boshqa 6 ta sertifikat.", en: "I’ve run a security audit of an app’s source code (Capri Secure); 6 certificates incl. TCM Security and OPSWAT.", ru: "Проводил аудит безопасности кода приложения (Capri Secure); 6 сертификатов, включая TCM Security и OPSWAT." } },
     { icon: "bolt", title: { uz: "Tez o‘rganaman va yetkazaman", en: "Learn fast, ship fast", ru: "Быстро учусь и делаю" },
-      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram botlar — 2 yildan ortiq tajriba va 11 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram bots — 2+ years of experience and 11 projects, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram-боты — более 2 лет опыта и 11 проектов, с тестами и документацией." } }
+      desc: { uz: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram botlar — 2 yildan ortiq tajriba va 12 ta loyiha. Testlar va hujjatlar bilan.", en: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram bots — 2+ years of experience and 12 projects, with tests and docs.", ru: "Kotlin, Flutter, React + Three.js, FastAPI, Spring Boot, Telegram-боты — более 2 лет опыта и 12 проектов, с тестами и документацией." } }
   ],
   // Ish formati (o‘zingizga moslab o‘zgartiring)
   hire: [
@@ -609,9 +612,9 @@ const PROFILE = {
       gallery: [
         { src: "img/projects/av-exterior-day.jpg", sm: "img/projects/av-exterior-day-sm.jpg", kind: "render", caption: { uz: "Tashqi ko‘rinish · kunduz", en: "Exterior · day", ru: "Экстерьер · день" } },
         { src: "img/projects/av-living.jpg", sm: "img/projects/av-living-sm.jpg", kind: "render", caption: { uz: "Yashash xonasi · kamin va lyustra", en: "Living room · fireplace and chandelier", ru: "Гостиная · камин и люстра" } },
-        { src: "img/projects/av-bedroom.jpg", sm: "img/projects/av-bedroom-sm.jpg", kind: "render", caption: { uz: "Asosiy yotoqxona", en: "Master bedroom", ru: "Главная спальня" } },
         { src: "img/projects/av-kitchen.jpg", sm: "img/projects/av-kitchen-sm.jpg", kind: "render", caption: { uz: "Oshxona va ovqatlanish zonasi", en: "Kitchen and dining", ru: "Кухня и столовая" } },
-        { src: "img/projects/av-foyer.jpg", sm: "img/projects/av-foyer-sm.jpg", kind: "render", caption: { uz: "Kirish foyesi", en: "Entrance foyer", ru: "Входное фойе" } },
+        { src: "img/projects/av-bedroom.jpg", sm: "img/projects/av-bedroom-sm.jpg", kind: "render", caption: { uz: "Asosiy yotoqxona", en: "Master bedroom", ru: "Главная спальня" } },
+        { src: "img/projects/av-living2.jpg", sm: "img/projects/av-living2-sm.jpg", kind: "render", caption: { uz: "2 xonali kvartira · yashash xonasi", en: "Two-room flat · living room", ru: "Двухкомнатная квартира · гостиная" } },
         { src: "img/projects/av-exterior-night.jpg", sm: "img/projects/av-exterior-night-sm.jpg", kind: "render", caption: { uz: "Tashqi ko‘rinish · tun, LED yoritish", en: "Exterior · night, LED lighting", ru: "Экстерьер · ночь, LED-подсветка" } }
       ],
       type: { uz: "CAD → 3D arxitektura platformasi · MVP", en: "CAD → 3D architecture platform · MVP", ru: "Платформа CAD → 3D · MVP" },
@@ -621,18 +624,46 @@ const PROFILE = {
         ru: "Full-stack платформа, автоматически превращающая чертежи DWG/DXF в фотореалистичные многоэтажные 3D-здания — для ТЦ, офисов и жилых домов."
       },
       points: [
-        { uz: "DXF tahlili: devorlar, eshik-derazalar, o‘lchov birliklari; xonalarni avtomatik aniqlash (maydon, hajm, o‘lchamlar)", en: "DXF analysis: walls, doors/windows, units; automatic room detection (area, volume, dimensions)", ru: "Анализ DXF: стены, двери/окна, единицы; автоматическое определение комнат (площадь, объём, размеры)" },
-        { uz: "Qavatlar, devorlar, zinalar va oynalar bilan 3D generatsiya va .glb eksport; bo‘sh va mebelli xona rejimlari", en: "3D generation with floors, walls, stairs and glazing, .glb export; empty and furnished room modes", ru: "3D-генерация с этажами, стенами, лестницами и остеклением, экспорт .glb; пустые и меблированные комнаты" },
-        { uz: "Brauzerda 3D ko‘ruvchi: 1- va 3-shaxs walkthrough, lift, o‘lchash lentasi, quyosh soyasi simulyatsiyasi; JWT va loyiha ulashish", en: "In-browser 3D viewer: 1st/3rd-person walkthrough, elevator, tape measure, sunlight shadow simulation; JWT and project sharing", ru: "3D-просмотр в браузере: прогулка от 1-го/3-го лица, лифт, рулетка, симуляция солнца и теней; JWT и общий доступ" }
+        { uz: "Chizmani o‘qish: DWG va DXF, bitta varaqdagi bir nechta reja, ingliz, rus, o‘zbek va ispan qatlam nomlari; devor, eshik, deraza, zina va xonalar avtomatik topiladi", en: "Reads drawings: DWG and DXF, several plans on one sheet, English, Russian, Uzbek and Spanish layer names; walls, doors, windows, stairs and rooms are found automatically", ru: "Чтение чертежей: DWG и DXF, несколько планов на листе, слои на английском, русском, узбекском и испанском; стены, двери, окна, лестницы и комнаты находятся автоматически" },
+        { uz: "Rejadan ko‘p qavatli 3D bino: yerto‘la, zina va lift bilan; xonalar vazifasiga qarab o‘zi jihozlanadi, .glb eksport", en: "Turns the plan into a multi-storey 3D building with basement, stairs and lift; rooms are furnished by their purpose, .glb export", ru: "Из плана — многоэтажное 3D-здание с подвалом, лестницами и лифтом; комнаты обставляются по назначению, экспорт .glb" },
+        { uz: "Haqiqiy yorug‘lik: quyosh va chiroqlar nuri xona yuzalaridan qaytishi videokartada hisoblanadi, soya va akslar yumshoq", en: "Real light: sun and lamp light bouncing off room surfaces is traced on the graphics card, with soft shadows and reflections", ru: "Реальный свет: отражение солнца и ламп от поверхностей комнаты рассчитывается на видеокарте, мягкие тени и отражения" },
+        { uz: "Brauzerda sayr: 1- va 3-shaxs, ekskursiya, lift, to‘liq ekran; telefon, planshet va kompyuter uchun 4 daraja grafika", en: "Walk in the browser: 1st and 3rd person, guided tour, lift, fullscreen; four graphics levels for phone, tablet and desktop", ru: "Прогулка в браузере: от 1-го и 3-го лица, экскурсия, лифт, полный экран; 4 уровня графики для телефона, планшета и компьютера" }
       ],
       kpis: [
-        { v: "DXF → GLB", l: { uz: "avtomatik 3D", en: "automatic 3D", ru: "авто 3D" } },
-        { v: "3D", l: { uz: "walkthrough", en: "walkthrough", ru: "прогулка" } },
-        { v: "Sun + shadow", l: { uz: "quyosh simulyatsiyasi", en: "sunlight simulation", ru: "симуляция солнца" } },
-        { v: "pytest", l: { uz: "API testlari", en: "API tests", ru: "тесты API" } }
+        { v: "DWG · DXF", l: { uz: "chizmadan 3D", en: "drawing to 3D", ru: "чертёж в 3D" } },
+        { v: "GI", l: { uz: "haqiqiy yorug‘lik", en: "real bounced light", ru: "отражённый свет" } },
+        { v: "4", l: { uz: "grafika darajasi", en: "graphics levels", ru: "уровня графики" } },
+        { v: "CI", l: { uz: "avtomatik testlar", en: "automated tests", ru: "автотесты" } }
       ],
       tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "FastAPI", "ezdxf", "shapely", "trimesh", "Docker"],
       demo: "https://archivision-72hd.onrender.com/",
+      link: null },
+
+    { featured: true, isNew: true, vibe: true, private: true, status: "done", cats: ["web"],
+      title: "Nazoratchi",
+      gallery: [
+        { src: "img/projects/nazoratchi-kassa.jpg", sm: "img/projects/nazoratchi-kassa-sm.jpg", kind: "screenshot", caption: { uz: "Kassa: savat va masalliqqa qarab nechta chiqishi", en: "Till: the cart and how many of each dish the stock allows", ru: "Касса: корзина и на сколько блюд хватит продуктов" } },
+        { src: "img/projects/nazoratchi-bugun.jpg", sm: "img/projects/nazoratchi-bugun-sm.jpg", kind: "screenshot", caption: { uz: "Bugun: nima kam qoldi, nima ko‘p sarflanyapti", en: "Today: what is running low and what is used most", ru: "Сегодня: что заканчивается и что расходуется больше всего" } },
+        { src: "img/projects/nazoratchi-ombor.jpg", sm: "img/projects/nazoratchi-ombor-sm.jpg", kind: "screenshot", caption: { uz: "Ombor: qoldiq necha kunga yetadi", en: "Stock: how many days it will last", ru: "Склад: на сколько дней хватит остатка" } },
+        { src: "img/projects/nazoratchi-daromad.jpg", sm: "img/projects/nazoratchi-daromad-sm.jpg", kind: "screenshot", caption: { uz: "Daromad: savdo va qolgan foyda", en: "Income: sales and remaining profit", ru: "Доход: продажи и оставшаяся прибыль" } },
+        { src: "img/projects/nazoratchi-xarid.jpg", sm: "img/projects/nazoratchi-xarid-sm.jpg", kind: "screenshot", caption: { uz: "Xarid ro‘yxati o‘zi tuziladi", en: "The shopping list builds itself", ru: "Список закупок составляется сам" } },
+        { src: "img/projects/nazoratchi-menyu.jpg", sm: "img/projects/nazoratchi-menyu-sm.jpg", kind: "screenshot", caption: { uz: "Menyu va retseptlar: tannarx ko‘rinadi", en: "Menu and recipes with cost price", ru: "Меню и рецепты с себестоимостью" } }
+      ],
+      type: { uz: "Fast food va kafelar uchun ombor nazorati · v1.0", en: "Stock control for fast food and cafés · v1.0", ru: "Складской учёт для фастфуда и кафе · v1.0" },
+      desc: { uz: "Har bir taomga qancha masalliq ketishini bir marta yozasiz, keyin har bir sotuvda ombor o‘zi kamayadi. Dastur nima kam qolganini, nima ko‘p sarflanayotganini va pul qayerda qotib turganini ko‘rsatadi. Internetsiz, bitta kompyuterda ishlaydi.", en: "Write down once what goes into each dish, and every sale takes it out of stock by itself. The program shows what is running low, what is used most and where money is stuck. Works offline on one computer.", ru: "Один раз записываете, сколько продуктов идёт на блюдо, — и каждая продажа сама списывает их со склада. Программа показывает, что заканчивается, что расходуется больше всего и где заморожены деньги. Работает без интернета на одном компьютере." },
+      points: [
+        { uz: "Kassa: taom rasmiga bosib sotiladi, masalliqlar shu zahoti ayiriladi; yetmasa, qaysi biri yetmagani aytiladi", en: "Till: tap a dish to sell it and its ingredients leave stock at once; if something is short, it says what", ru: "Касса: нажали на блюдо — продукты сразу списаны; если чего-то не хватает, программа скажет чего" },
+        { uz: "Prognoz: 14 kunlik sarfga qarab qoldiq necha kunga yetishi va tayyor xarid ro‘yxati", en: "Forecast: days of stock left from 14 days of use, and a ready shopping list", ru: "Прогноз: на сколько дней хватит остатка по расходу за 14 дней и готовый список закупок" },
+        { uz: "Daromad jadvali: naqd va karta, tannarx, yo‘qotish va qolgan foyda; Excel uchun yuklash", en: "Income table: cash and card, ingredient cost, losses and remaining profit; export for Excel", ru: "Таблица доходов: наличные и карта, себестоимость, потери и прибыль; выгрузка для Excel" },
+        { uz: "Nazorat: inventarizatsiya, o‘chirib bo‘lmaydigan ombor daftari, kassir, omborchi va rahbar uchun PIN, har kuni zaxira nusxa", en: "Control: stocktaking, a stock ledger nobody can erase, PINs for cashier, storekeeper and manager, daily backup", ru: "Контроль: инвентаризация, журнал склада, который нельзя стереть, PIN для кассира, кладовщика и руководителя, ежедневная копия" }
+      ],
+      kpis: [
+        { v: "100%", l: { uz: "oflayn", en: "offline", ru: "офлайн" } },
+        { v: "0", l: { uz: "tashqi paket", en: "dependencies", ru: "внешних пакетов" } },
+        { v: "46", l: { uz: "avtomatik test", en: "automated tests", ru: "автотестов" } },
+        { v: "72", l: { uz: "tayyor rasm", en: "built-in pictures", ru: "готовых картинок" } }
+      ],
+      tags: ["Node.js 22", "SQLite", "JavaScript", "ES modules", "REST API", "SVG"],
       link: null },
 
     { featured: true, vibe: true, status: "wip", cats: ["web", "mobile"],
@@ -668,18 +699,20 @@ const PROFILE = {
     { featured: true, vibe: true, private: true, art: "phone", status: "done", cats: ["mobile"],
       title: "SAVDO HISOB",
       gallery: [
-        { src: "img/projects/savdo.jpg", sm: "img/projects/savdo-sm.jpg", kind: "poster", caption: { uz: "Bosh sahifa va mahsulot kelishi", en: "Dashboard and a delivery entry", ru: "Главная и приход товара" } }
+        { src: "img/projects/savdo.jpg", sm: "img/projects/savdo-sm.jpg", kind: "screenshot", caption: { uz: "Bosh sahifa, to‘lov muddatlari va ta’minotchi (demo)", en: "Home, due dates and a supplier (demo data)", ru: "Главная, сроки оплаты и поставщик (демо)" } },
+        { src: "img/projects/savdo-2.jpg", sm: "img/projects/savdo-2-sm.jpg", kind: "screenshot", caption: { uz: "Ta’minotchilar va operatsiyalar tarixi (demo)", en: "Suppliers and operations history (demo data)", ru: "Поставщики и история операций (демо)" } }
       ],
-      type: { uz: "Android ilova · v0.1.0 MVP · mijozga topshirilgan", en: "Android app · v0.1.0 MVP · delivered to a client", ru: "Android-приложение · v0.1.0 MVP · передано клиенту" },
+      type: { uz: "Android ilova · v1.1.0 · mijoz uchun", en: "Android app · v1.1.0 · built for a client", ru: "Android-приложение · v1.1.0 · для клиента" },
       desc: {
         uz: "Kichik do‘konlar uchun ta’minotchilar bilan hisob-kitob ilovasi: mahsulot kelishi, to‘lovlar va qarzdorlikni qog‘oz daftar o‘rniga telefonda yuritadi. To‘liq oflayn ishlaydi, internet va server talab qilinmaydi.",
         en: "A supplier ledger app for small shops: tracks deliveries, payments and debts on the phone instead of a paper notebook. Fully offline — no internet or server needed.",
         ru: "Приложение для расчётов магазина с поставщиками: поставки, оплаты и долги в телефоне вместо бумажной тетради. Полностью офлайн — без интернета и сервера."
       },
       points: [
-        { uz: "Bosh sahifa: qolgan qarz, avans, eng katta qarzlar va so‘nggi operatsiyalar — hammasi bazadan hisoblanadi", en: "Dashboard: remaining debt, advances, largest debts and recent operations — all computed from the database", ru: "Главная: остаток долга, авансы, крупнейшие долги и последние операции — всё считается из базы" },
-        { uz: "Bir operatsiyada ko‘p mahsulot, qisman to‘lov, Click/Payme/naqd, chek rasmi; yozuvlar o‘chirilmaydi — faqat sababi bilan bekor qilinadi", en: "Multi-item deliveries, partial payments, Click/Payme/cash, receipt photos; records are never deleted — only voided with a reason", ru: "Несколько товаров за раз, частичные оплаты, Click/Payme/наличные, фото чека; записи не удаляются — только отменяются с причиной" },
-        { uz: "Tarix filtrlari va o‘zgarishlar jurnali (audit), PIN-qulf, JSON zaxira/tiklash, demo rejim, 3 til", en: "History filters and change log (audit), PIN lock, JSON backup/restore, demo mode, 3 languages", ru: "Фильтры истории и журнал изменений (аудит), PIN-код, резервная копия JSON, демо-режим, 3 языка" }
+        { uz: "To‘lov muddatlari: bosh sahifada ko‘rinadi, har kuni ertalab eslatma keladi — muddati o‘tgan va 3 kun ichida keladigan qarzlar", en: "Due dates on the home screen and a reminder every morning: overdue debts and those due within 3 days", ru: "Сроки оплаты на главной и напоминание каждое утро: просроченные долги и те, что наступят в течение 3 дней" },
+        { uz: "Ta’minotchi bilan akt-sverka: har satrda qoldiq va imzo joyi bor PDF yoki Telegram/SMS uchun matn", en: "Reconciliation statement for a supplier: a PDF with running balance and signature lines, or text for Telegram/SMS", ru: "Акт сверки с поставщиком: PDF с остатком в каждой строке и местом для подписи или текст для Telegram/SMS" },
+        { uz: "Bir kelishda ko‘p mahsulot, qisman to‘lov, Click/Payme/naqd, kameradan chek rasmi; yozuv o‘chirilmaydi, sababi bilan bekor qilinadi", en: "Multi-item deliveries, partial payments, Click/Payme/cash, receipt photos from the camera; records are voided with a reason, never deleted", ru: "Несколько товаров за раз, частичная оплата, Click/Payme/наличные, фото чека с камеры; записи не удаляются, а отменяются с причиной" },
+        { uz: "PIN-qulf, kunlik avtomatik zaxira, tarix filtrlari va o‘zgarishlar jurnali, demo rejim, 3 til", en: "PIN lock, automatic daily backup, history filters and change log, demo mode, 3 languages", ru: "PIN-код, ежедневная автокопия, фильтры истории и журнал изменений, демо-режим, 3 языка" }
       ],
       kpis: [
         { v: "100%", l: { uz: "oflayn", en: "offline", ru: "офлайн" } },
@@ -735,15 +768,13 @@ const PROFILE = {
     { vibe: true, status: "done", cats: ["web", "mobile"],
       title: "Mening Yotoqxonam",
       gallery: [
-        { src: "img/projects/yotoqxona.jpg", sm: "img/projects/yotoqxona-sm.jpg", kind: "poster", caption: { uz: "Yotoqxonalar va GPS davomat", en: "Dormitories and GPS attendance", ru: "Общежития и GPS-отметка" } }
+        { src: "img/projects/yotoqxona.jpg", sm: "img/projects/yotoqxona-sm.jpg", kind: "screenshot", caption: { uz: "Yotoqxona va bo‘sh xonalari (demo)", en: "A dormitory and its free rooms (demo data)", ru: "Общежитие и свободные комнаты (демо)" } },
+        { src: "img/projects/yotoqxona-list.jpg", sm: "img/projects/yotoqxona-list-sm.jpg", kind: "screenshot", caption: { uz: "Yotoqxonalar ro‘yxati (demo)", en: "Dormitory list (demo data)", ru: "Список общежитий (демо)" } },
+        { src: "img/projects/yotoqxona-admin.jpg", sm: "img/projects/yotoqxona-admin-sm.jpg", kind: "screenshot", caption: { uz: "Admin: arizalar, yashovchilar va bandlik (demo)", en: "Admin: applications, residents and occupancy (demo data)", ru: "Админ: заявки, жильцы и занятость (демо)" } }
       ],
-      type: { uz: "Talabalar turar joyi tizimi", en: "Student dormitory system", ru: "Система студенческого общежития" },
-      desc: {
-        uz: "Yotoqxonalar ro‘yxati, onlayn ariza topshirish va admin panelga ega veb-platforma hamda geolokatsiya orqali davomatni belgilaydigan Android ilova.",
-        en: "A web platform with a dormitory list, online applications and an admin panel, plus an Android app that marks attendance via geolocation.",
-        ru: "Веб-платформа со списком общежитий, онлайн-заявками и админ-панелью, а также Android-приложение для отметки посещаемости по геолокации."
-      },
-      tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Kotlin", "Compose"],
+      type: { uz: "Yotoqxona: ariza, joylashtirish va davomat", en: "Dormitory: applications, rooms and attendance", ru: "Общежитие: заявки, заселение и посещаемость" },
+      desc: { uz: "Talaba saytda xona ko‘rib ariza beradi, admin tasdiqlab xonaga joylashtiradi va davomat hisobotini Excel uchun yuklaydi. Android ilova kechki davomatni joylashuv bo‘yicha belgilaydi. Kim nimani ko‘rishi, xona bandligi va masofa bazaning o‘zida tekshiriladi.", en: "Students browse rooms and apply online; admins approve, assign rooms and export attendance for Excel. The Android app records evening attendance by location. Permissions, room capacity and distance are checked in the database itself.", ru: "Студент смотрит комнаты и подаёт заявку, админ подтверждает, заселяет и выгружает посещаемость для Excel. Android-приложение отмечает вечернюю посещаемость по геолокации. Права, занятость комнат и расстояние проверяются в самой базе." },
+      tags: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL RLS", "Kotlin", "Playwright"],
       link: { label: "GitHub", url: GH + "/Mening-Yotoqxonam" } },
 
     { vibe: true, status: "done", cats: ["web"],
@@ -906,12 +937,13 @@ const UI = {
   downloadCv: ["CV yuklab olish", "Download CV", "Скачать CV"],
   gallery: ["Galereya", "Gallery", "Галерея"],
   latest: ["So‘nggi loyiha", "Latest project", "Последний проект"],
-  latestText: ["Jonli 3D demo va renderlar", "Live 3D demo and renders", "Живое 3D-демо и рендеры"],
+  latestText: ["Kafe uchun ombor nazorati", "Stock control for cafés", "Складской учёт для кафе"],
   whyEyebrow: ["Ish beruvchilar uchun", "For employers", "Для работодателей"],
   whyTitle: ["Nega aynan men?", "Why hire me?", "Почему я?"],
   whySub: ["Va’dalar emas — tekshirsa bo‘ladigan natijalar.", "Not promises — results you can check.", "Не обещания — результаты, которые можно проверить."],
   hireTitle: ["Ish formati", "How we can work", "Формат работы"],
   aiTools: ["AI vositalar va amaliyotlar", "AI tools & practices", "AI-инструменты и практики"],
+  newest: ["Yangi loyiha", "New project", "Новый проект"],
   biggest: ["Eng katta loyiha", "Flagship project", "Ключевой проект"],
   vibeChip: ["Vibe coded", "Vibe coded", "Vibe coded"],
   liveDemo: ["Jonli demo", "Live demo", "Живое демо"],
@@ -1070,7 +1102,7 @@ function showcaseHTML(p, reverse) {
         <button type="button" class="sc-stage" data-gal="${p.i}" data-idx="0" aria-label="${esc(p.title)} — ${u(UI.gallery)}">
           ${g.map((m, k) => `<img class="sc-img ${k === 0 ? "on" : ""}" src="${esc(k === 0 ? m.src : m.sm)}" data-full="${esc(m.src)}" alt="${esc(p.title)} — ${esc(t(m.caption))}" ${k === 0 ? "" : 'loading="lazy"'}>`).join("")}
           <span class="sc-shade"></span>
-          <span class="flag">★ ${u(UI.biggest)}</span>
+          <span class="flag">★ ${u(p.isNew ? UI.newest : UI.biggest)}</span>
           ${first ? `<span class="media-tag">${u(MEDIA[first.kind])}</span><span class="sc-cap">${esc(t(first.caption))}</span>` : ""}
           <span class="sc-zoom" aria-hidden="true">⤢</span>
         </button>
@@ -1216,8 +1248,8 @@ function render() {
       <div class="hero-side reveal">
         <div class="card ws glow" id="ws">${workspaceHTML()}</div>
         <a class="latest card glow" href="#projects">
-          <img src="img/projects/av-exterior-day-sm.jpg" alt="ArchiVision BIM" loading="lazy">
-          <span><small>${u(UI.latest)}</small><b>ArchiVision BIM</b><em>${u(UI.latestText)} →</em></span>
+          <img src="img/projects/nazoratchi-kassa-sm.jpg" alt="Nazoratchi" loading="lazy">
+          <span><small>${u(UI.latest)}</small><b>Nazoratchi</b><em>${u(UI.latestText)} →</em></span>
         </a>
       </div>
     </div>
