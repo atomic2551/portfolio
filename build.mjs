@@ -1,0 +1,174 @@
+// Builds index.html (Uzbek), en/index.html and ru/index.html from src/content.mjs. No packages needed: node build.mjs
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { about, contact, facts, footer, how, more, person, projects, ui } from "./src/content.mjs";
+import { covers, icons, mark, notebook, pieces, planDrawing, roomBox } from "./src/drawings.mjs";
+
+const LANGS = ["uz", "en", "ru"], read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const css = read("./src/style.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/ ?([{};,>]) ?/g, "$1").replace(/;}/g, "}").trim();
+fs.mkdirSync("assets", { recursive: true });
+fs.copyFileSync("src/app.js", "assets/app.js");
+const stamp = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex").slice(0, 8);
+const ver = { app: stamp("assets/app.js"), tower: stamp("assets/tower.js") };
+const sizes = JSON.parse(read("./src/sizes.json")); // picture name -> [width, height] of the largest file, and its widths
+
+function page(lang) {
+  const L = LANGS.indexOf(lang), t = (v) => (Array.isArray(v) ? v[L] : v), T = (v) => esc(t(v)), up = L ? "../" : "", home = L ? lang + "/" : "";
+  const pic = (name, alt, { w = "100vw", cls = "", lazy = true, extra = "" } = {}) => {
+    const s = sizes[name]; if (!s) throw new Error("No picture: " + name);
+    const set = s.widths.map((x) => `${up}assets/img/${name}-${x}.webp ${x}w`).join(", ");
+    return `<img src="${up}assets/img/${name}-${s.widths[0]}.webp" srcset="${set}" sizes="${w}" width="${s.size[0]}" height="${s.size[1]}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ""}${lazy ? ' loading="lazy" decoding="async"' : ""}${extra}>`;
+  };
+  const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;
+  const out = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "");
+  const level = (n) => `${n > 1 ? "+" : ""}${((n - 1) * 3.6).toFixed(3)}`, floorName = (n) => t(ui.floor).replace("{n}", n);
+  const state = (s) => `<span class="state ${s}">${T(ui[s])}</span>`;
+  const tg = `https://t.me/${person.telegram}`, cv = up + person.cv, name = T(person.name);
+  const nav = [["#archivision", ui.nav.work], ["#how", ui.nav.how], ["#about", ui.nav.about], ["#contact", ui.nav.contact]];
+  const stops = [...projects.map((p) => [p.floor, p.id, p.name, p.short]), [3, "more", t(more.name), more.short], [2, "about", t(about.name), about.short], [1, "contact", t(contact.name), contact.short]];
+
+  const head = `<header class="head"><div class="head-in">
+<a class="logo" href="#top"><img src="${up}assets/img/photo-160.webp" width="36" height="36" alt=""><span class="full">${name}</span><span class="brief">Rahmatjon</span></a>
+<nav class="nav" id="nav" aria-label="${T(ui.menu)}">${nav.map(([h, s]) => `<a href="${h}">${T(s)}</a>`).join("")}</nav>
+<div class="langs" role="group" aria-label="${T(ui.language)}">${LANGS.map((x, i) => `<a href="${i === L ? "#top" : up + (i ? x + "/" : "") || "./"}" lang="${x}" hreflang="${x}"${i === L ? ' aria-current="true"' : ""}>${x.toUpperCase()}</a>`).join("")}</div>
+<button class="icon-btn" id="theme" type="button" aria-label="${T(ui.toNight)}" data-night="${T(ui.toNight)}" data-day="${T(ui.toDay)}"><svg class="ic sun-i" viewBox="0 0 24 24" aria-hidden="true">${icons.moon}</svg><svg class="ic moon-i" viewBox="0 0 24 24" aria-hidden="true">${icons.sun}</svg></button>
+<a class="btn main" href="${cv}" download>${T(ui.cv)}</a>
+<button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${T(ui.menu)}">${ic("menu")}</button>
+</div></header>`;
+
+  const hero = `<section class="hero" id="top">
+<div class="hero-text wrap">
+<p class="me"><img src="${up}assets/img/photo-160.webp" width="60" height="60" alt="${name}"><span><b>${name}</b>${T(ui.role)}</span></p>
+<h1>${T(ui.headline)}</h1>
+<p class="lead">${T(ui.lead)}</p>
+<p class="acts"><a class="btn main" href="#archivision">${T(ui.seeWork)}</a><a class="btn line" href="${cv}" download>${ic("down")}${T(ui.cv)}</a><a class="btn quiet" href="${tg}" target="_blank" rel="noopener">${T(ui.write)}</a></p>
+<p class="avail"><i></i>${T(ui.available)}</p>
+</div>
+<div class="stage" id="stage"><noscript><img src="${up}assets/img/tower-day.webp" alt="${T(ui.towerLabel)}"></noscript>
+<canvas id="tower" role="img" aria-label="${T(ui.towerLabel)}"></canvas><svg class="leads" id="leads" aria-hidden="true"></svg>
+<ol class="floors" id="floors" aria-label="${T(ui.floors)}">${stops.map(([n, id, nm, s]) => `<li><a href="#${id}" data-floor="${n - 1}"><b>${n}</b><span>${esc(nm)}<small>${T(s)}</small></span></a></li>`).join("")}</ol>
+<a class="now" id="now" href="#archivision" hidden><span></span>${ic("down")}<span class="vh">${T(ui.openFloor)}</span></a>
+</div>
+<div class="hero-foot wrap"><p>${T(ui.towerNote)}</p>
+<label class="sun" for="sun"><span>${T(ui.sun)}</span><input id="sun" type="range" min="0" max="23.9" step="0.1" value="15.5"><output id="clock" for="sun">15:30</output></label></div>
+</section>`;
+
+  const factsHtml = `<section class="facts wrap" id="facts"><h2>${T(facts.title)}</h2>
+<div class="shtamp"><div class="who">${pic("photo", t(person.name), { w: "(min-width:900px) 300px, 112px" })}<p><b>${name}</b>${T(ui.role)}</p></div>
+<dl>${facts.rows.map(([k, v]) => `<div><dt>${T(k)}</dt><dd>${T(v)}</dd></div>`).join("")}</dl>
+<div class="do"><a class="btn main" href="${cv}" download>${ic("down")}${T(ui.cv)}</a><a href="${tg}" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/${person.github}" target="_blank" rel="noopener">GitHub</a><a href="${person.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${person.email}">${person.email}</a></div></div>
+<h3 class="vh">${T(facts.proofTitle)}</h3>
+<ul class="proofs">${facts.proofs.map((p) => `<li><a href="${p.to}"><b>${T(p.big)}</b><span>${T(p.text)}</span></a></li>`).join("")}</ul></section>`;
+
+  const max = Math.max(...how.tests.map((x) => x[1]));
+  const howHtml = `<section class="how" id="how"><div class="wrap"><h2>${T(how.title)}</h2><p class="lead">${T(how.lead)}</p>
+<ol class="steps">${how.steps.map(([h, me, ai], i) => `<li>${pic("step-" + (i + 1), "", { w: "(min-width:900px) 230px, 116px" })}<h3>${T(h)}</h3><p><b>${T(how.me)}:</b> ${T(me)}</p><p class="ai"><b>${T(how.ai)}:</b> ${T(ai)}</p></li>`).join("")}</ol>
+<div class="tests"><div><h3>${T(how.testsTitle)}</h3><ul class="bars">${how.tests.map(([n, v]) => `<li><span>${n}</span><i style="--v:${(v / max).toFixed(3)}">${v}</i></li>`).join("")}</ul><p class="note">${T(how.testsNote)}</p></div>
+<div><h3>${T(how.toolsTitle)}</h3><ul class="tools">${how.tools.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div></section>`;
+
+  // ---- the five projects that can be tried ----
+  const compare = (after, before, a, b, drag, start = 50, inside = "") => `<div class="cmp" data-cmp style="--x:${start}%">${after}<div class="a">${before}</div>${inside}<span class="cap l">${T(a)}</span><span class="cap r">${T(b)}</span><div class="grip" role="slider" tabindex="0" aria-label="${T(drag)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${start}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons.drag}</svg></div></div>`;
+  const live = {
+    archivision: (p) => {
+      const names = p.rooms.map(t), rooms = names.map((n, i) => { const [x, y, w, h] = roomBox(i); return `<button class="room" type="button" data-room="${i}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><span class="vh">${esc(n)}</span></button>`; }).join("");
+      return `<div class="arch" data-walk>${compare(pic("plan", t(p.play.model), { w: "(min-width:900px) 720px, 96vw" }), planDrawing(names), p.play.drawing, p.play.model, p.play.drag, 46, rooms)}
+<div class="side"><figure class="walk"><video muted playsinline preload="none" poster="${up}assets/video/walk.webp" data-src="${up}assets/video/walk-720.mp4" data-small="${up}assets/video/walk-480.mp4"></video><figcaption><button class="round" type="button" aria-label="${T(p.play.go)}" data-go="${T(p.play.go)}" data-stop="${T(p.play.stop)}"><svg class="ic play-i" viewBox="0 0 24 24" aria-hidden="true">${icons.play}</svg><svg class="ic stop-i" viewBox="0 0 24 24" aria-hidden="true">${icons.pause}</svg></button><span data-now>${T(p.play.walk)}</span></figcaption></figure>
+<div class="chips">${[2, 3, 4, 6, 7, 0].map((i) => `<button type="button" data-room="${i}">${esc(names[i])}</button>`).join("")}</div></div></div>`;
+    },
+    sayroq: (p) => `<h3>${T(p.play.title)}</h3><div class="say" data-say><div class="faces" role="tablist" aria-label="${T(p.play.title)}">${[...p.langs, { id: "me", name: p.play.chess }].map((x, i) => `<button type="button" role="tab" id="tab-${x.id}" aria-controls="desk" aria-selected="${!i}" data-lang="${x.id}"><img src="${up}assets/sayroq/${x.id}.webp" width="60" height="60" alt="" loading="lazy">${T(x.name)}</button>`).join("")}</div>
+<div class="say-in"><div class="actor"><img src="${up}assets/sayroq/en.webp" width="480" height="520" alt="" loading="lazy"><video muted playsinline loop preload="none"></video><video muted playsinline preload="none"></video><p class="bubble" hidden></p></div><div class="desk" id="desk" role="tabpanel" aria-labelledby="tab-en"><p class="soft">${T(p.play.ask)}</p><div class="lesson"><p class="row uz"><span class="tile k1">Menga</span><span class="tile k2">yordam</span><span class="tile k3">kerak</span></p><p class="row"><span class="tile k1">I</span><span class="tile k3">need</span><span class="tile k2">help.</span></p></div><p class="soft">${T(p.play.means)}</p></div></div></div>`,
+    nazoratchi: (p) => {
+      const art = (id) => `<svg aria-hidden="true"><use href="${up}assets/nazoratchi/food.svg#${id}"/></svg>`, sp = (n) => n.toLocaleString("en-US").replace(/,/g, " ");
+      return `<h3>${T(p.play.title)}</h3><div class="till" data-till><div class="cash">${["sales", "cost", "profit"].map((k) => `<div>${T(p.play[k])}, ${T(p.play.sum)}<b data-sum="${k}">0</b></div>`).join("")}</div>
+<div class="dishes">${p.dishes.map(([id, n, price], i) => `<button type="button" data-dish="${i}">${art(id)}${T(n)}<small>${sp(price)} ${T(p.play.sum)}</small></button>`).join("")}</div>
+<ul class="stock" aria-label="${T(p.play.stock)}">${p.stock.map(([id, n, q, u]) => `<li data-item="${id}">${art(id)}<span>${T(n)}</span><span class="bar"><i></i></span><span>${q} ${T(p.units[u])}</span></li>`).join("")}</ul>
+<div class="till-foot"><p role="status"></p><small>${T(p.play.note)}</small><button class="btn quiet" type="button" data-reset>${T(ui.again)}</button></div></div>`;
+    },
+    kernella: (p) => {
+      const art = (id) => `<svg aria-hidden="true"><use href="${up}assets/kernella/people.svg#${id}"/></svg>`;
+      return `<div class="deal" data-deal><div class="dusk"><button class="card" type="button" aria-pressed="false" aria-label="${T(p.play.open)}"><span><span class="face back">${mark(72)}${T(p.play.open)}</span><span class="face front">${art(p.roles[0].id)}<span><b>${T(p.roles[0].name)}</b><br><span>${T(p.play.sides[p.roles[0].side])}</span></span></span></span></button>${read("./src/town.svg")}</div>
+<div class="fate"><h3>${T(p.play.title)}</h3><p role="status">${T(p.play.hint)}</p><button class="btn line" type="button" data-another>${T(p.play.another)}</button></div></div>
+<figure><div class="crowd" aria-hidden="true">${p.people.map(art).join("")}</div><figcaption class="under">${T(p.play.people)}</figcaption></figure>`;
+    },
+    savdo: (p) => `<div class="phones">${compare(pic("sv-home", t(p.play.app), { w: "340px" }), notebook, p.play.paper, p.play.app, p.play.drag, 55)}<div><div class="others"><div class="ph">${pic("sv-prof", t(p.gallery[0].slice(1)), { w: "290px" })}</div><div class="ph">${pic("sv-hist", t(p.gallery[1].slice(1)), { w: "290px" })}</div></div><p class="note">${T(p.play.note)}</p></div></div>`,
+  };
+  const shots = (list, group) => `<div class="shots">${list.map((g) => `<button type="button" data-shot="${up}assets/img/${g[0]}-${sizes[g[0]].widths.at(-1)}.webp" data-group="${group}" data-text="${esc(g[L + 1])}">${pic(g[0], g[L + 1], { w: "300px" })}</button>`).join("")}</div>`;
+  const floors = projects.map((p) => `<section class="floor" id="${p.id}" style="--paint:var(--${p.id})"><div class="wrap">
+<div class="fh"><div><p class="lvl"><b>${floorName(p.floor)}</b><span>${level(p.floor)}</span>${state(p.status)}<span>${T(ui.vibe)}</span></p><h2 style="margin-top:14px">${p.name}</h2><p class="claim">${T(p.claim)}</p></div>
+<div><p>${T(p.text)}</p><p class="links">${p.links.map(([u, s, n], i) => `<a class="btn ${i ? "quiet" : "main"}" href="${u}"${out(u)}>${T(s)}</a>${n ? `<small>${T(n)}</small>` : ""}`).join("") || `<small>${T(ui.privateCode)}</small>`}</p></div></div>
+<div class="live">${live[p.id](p)}</div>
+<ul class="nums">${p.numbers.map(([b, s]) => `<li><b>${b}</b><span>${T(s)}</span></li>`).join("")}</ul>
+<div class="more-in"><details><summary>${T(ui.details)}</summary><ul class="points">${p.points.map((x) => `<li>${T(x)}</li>`).join("")}</ul><p class="tags"><b>${T(ui.stack)}:</b> ${esc(p.tags.join(", "))}</p></details>${shots(p.gallery, p.id)}</div>
+</div></section>`).join("\n");
+
+  const moreHtml = `<section class="rest" id="more"><div class="wrap"><p class="lvl"><b>${floorName(more.floor)}</b><span>${level(more.floor)}</span></p><h2 style="margin-top:14px">${T(more.title)}</h2><p class="claim">${T(more.text)}</p>
+<ul class="works">${more.items.map((x) => { const svg = x.img.startsWith("svg:") && covers[x.img.slice(4)], g = x.gallery; const cover = svg || pic(x.img, x.name, { w: "(min-width:1080px) 290px, (min-width:620px) 46vw, 92vw" }); return `<li>${g.length ? `<button class="pic" type="button" data-shot="${up}assets/img/${g[0][0]}-${sizes[g[0][0]].widths.at(-1)}.webp" data-group="${esc(x.name)}" data-text="${esc(g[0][L + 1])}">${cover}</button>${g.slice(1).map((s) => `<button hidden data-shot="${up}assets/img/${s[0]}-${sizes[s[0]].widths.at(-1)}.webp" data-group="${esc(x.name)}" data-text="${esc(s[L + 1])}"></button>`).join("")}` : `<div class="pic">${cover}</div>`}<h3>${esc(x.name)}</h3>${state(x.status)}<p>${T(x.text)}</p><p class="soft">${esc(x.tags.join(", "))}</p>${x.link ? `<p class="links"><a href="${x.link}" target="_blank" rel="noopener">${T(more.code)}<span class="vh">: ${esc(x.name)}</span></a></p>` : ""}</li>`; }).join("")}</ul></div></section>`;
+
+  const aboutHtml = `<section class="about" id="about"><div class="wrap"><p class="lvl"><b>${floorName(about.floor)}</b><span>${level(about.floor)}</span></p><h2 style="margin-top:14px">${T(about.title)}</h2>
+<div class="bio"><div>${about.bio.map((x) => `<p>${T(x)}</p>`).join("")}</div><div><h3>${T(about.helpTitle)}</h3><ul class="help">${about.help.map((x) => `<li>${T(x)}</li>`).join("")}</ul></div></div>
+<h3>${T(about.stackTitle)}</h3><dl class="stack">${about.stack.map(([k, v, w]) => `<div><dt>${T(k)}</dt><dd>${esc(v)}</dd><dd>${esc(w)}</dd></div>`).join("")}</dl>
+<div class="two"><div><h3>${T(about.eduTitle)}</h3><ul class="plain">${about.edu.map((x, i) => `<li>${i ? T(x) : `<b>${T(x)}</b>`}</li>`).join("")}</ul></div><div><h3>${T(about.nowTitle)}</h3><ul class="plain">${about.now.map((x) => `<li>${T(x)}</li>`).join("")}</ul></div></div>
+<h3>${T(about.certTitle)}</h3><ul class="certs">${about.certs.map((c) => `<li>${c.img ? `<button class="fr" type="button" data-shot="${up}assets/img/cert-${c.img}-${sizes["cert-" + c.img].widths.at(-1)}.webp" data-group="certs" data-text="${esc(t(c.title) + ", " + c.org)}">${pic("cert-" + c.img, t(c.title), { w: "200px" })}</button>` : `<div class="fr">${esc(c.org)}</div>`}<b>${T(c.title)}</b><small>${esc([c.org, c.date, t(c.note)].filter(Boolean).join(", "))}</small></li>`).join("")}</ul></div></section>`;
+
+  const ways = [["telegram", "@" + person.telegram, tg], ["phone", person.phone, "tel:" + person.phone.replace(/ /g, "")], ["email", person.email, "mailto:" + person.email], ["linkedin", "rahmatjon-boboqulov", person.linkedin], ["github", person.github, "https://github.com/" + person.github]];
+  const contactHtml = `<section class="contact" id="contact"><div class="wrap door-row"><div class="door"><img src="${up}assets/sayroq/me.webp" width="480" height="520" alt="${T(person.name)}" loading="lazy"><video muted playsinline preload="none" data-src="${up}assets/sayroq/me-acts.mp4"></video><p class="bubble">${T(contact.hello)}</p></div>
+<div><p class="lvl"><b>${floorName(contact.floor)}</b><span>${level(contact.floor)}</span></p><h2 style="margin-top:14px">${T(contact.title)}</h2><p class="claim">${T(contact.text)}</p>
+<form class="write" id="write" action="${tg}" target="_blank"><p id="topic-l"><b>${T(contact.topic)}</b></p><div class="chips" role="group" aria-labelledby="topic-l">${contact.topics.map(([n, m], i) => `<button type="button" data-msg="${T(m)}" aria-pressed="${!i}"${i ? "" : ' class="on"'}>${T(n)}</button>`).join("")}</div>
+<label for="msg">${T(contact.message)}</label><textarea id="msg" name="text" rows="3">${T(contact.topics[0][1])}</textarea>
+<p class="acts" style="margin-top:0"><button class="btn main" type="submit">${ic("send")}${T(contact.send)}</button><a class="btn line" id="mail" href="mailto:${person.email}">${T(contact.mail)}</a><button class="btn quiet" type="button" id="copy" data-done="${T(contact.copied)}">${T(contact.copy)}</button></p></form>
+<div class="ways">${ways.map(([k, v, u]) => `<a href="${u}"${out(u)}><span>${T(contact.labels[k])}</span><b>${esc(v)}</b></a>`).join("")}</div></div></div></section>
+<footer class="foot"><div class="wrap"><p>${T(footer.made)}</p><span><a href="https://github.com/${person.github}/portfolio" target="_blank" rel="noopener">${T(footer.source)}</a></span><a href="#top">${T(footer.top)}</a></div></footer>`;
+
+  const data = { up, lang, ver: ver.tower, name: t(person.name), sign: "RAHMATJON", sheet: { name: t(person.name), sheet: t(ui.sheet), year: "2026", no: floorName(8) }, screens: ["me", "photo", "yotoqxona", "savdo", "kernella", "nazoratchi-kassa", "sayroq", "av-living"].map((n) => (n === "me" ? `${up}assets/sayroq/me.webp` : `${up}assets/img/${n}-${sizes[n].widths.at(-1)}.webp`)), rooms: projects[0].rooms.map(t),
+    say: { ...Object.fromEntries(Object.entries(projects[1].play).map(([k, v]) => [k, t(v)])), langs: projects[1].langs.map((x) => ({ ...x, name: t(x.name), note: t(x.note) })), clips: JSON.parse(read("./src/clips.json")) }, pieces,
+    till: { stock: projects[2].stock.map(([id, n, q, u, p, l]) => [id, t(n), q, t(projects[2].units[u]), p, l]), dishes: projects[2].dishes.map(([id, n, p, r, h]) => [t(n), p, r, h]), low: t(projects[2].play.low), out: t(projects[2].play.out), short: t(projects[2].play.short) },
+    roles: projects[3].roles.map((r) => [r.id, t(r.name), t(projects[3].play.sides[r.side]), t(r.text)]), ui: { close: t(ui.close), prev: t(ui.prev), next: t(ui.next), hint: ui.langHint } };
+  const url = person.site + home, title = T(ui.title), desc = T(ui.description);
+  const ld = { "@context": "https://schema.org", "@type": "Person", name: person.name[1], alternateName: person.name[0], url: person.site, image: person.site + "assets/img/photo-480.webp", jobTitle: ui.role[1], email: "mailto:" + person.email, address: { "@type": "PostalAddress", addressLocality: "Karshi", addressCountry: "UZ" }, alumniOf: about.edu[0][1], knowsLanguage: ["uz", "en"], knowsAbout: ["Vibe coding", "React", "TypeScript", "Three.js", "Python", "FastAPI", "Kotlin", "Telegram bots", "SOC"], sameAs: [`https://github.com/${person.github}`, person.linkedin, tg] };
+  return `<!doctype html>
+<html lang="${lang}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+${LANGS.map((x, i) => `<link rel="alternate" hreflang="${x}" href="${person.site}${i ? x + "/" : ""}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${person.site}">
+<meta property="og:type" content="profile"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${person.site}assets/og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${["uz_UZ", "en_US", "ru_RU"][L]}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}assets/icon-180.png"><meta name="theme-color" content="#0b7683">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap&text=${encodeURIComponent([...new Set(notebook.replace(/<[^>]+>/g, ""))].join("").replace(/\s/g, ""))}">
+<script>(function(d){var s,h=new Date().getHours();try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s||(h<7||h>18?"dark":"light")})(document.documentElement)</script>
+<style>${css}</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<a class="skip" href="#archivision">${T(ui.skip)}</a>
+${head}
+<main>
+${hero}
+${factsHtml}
+${howHtml}
+${floors}
+${moreHtml}
+${aboutHtml}
+${contactHtml}
+</main>
+<nav class="lift" id="lift" aria-label="${T(ui.floors)}">${stops.map(([n, id, nm]) => `<a href="#${id}">${n}<span>${esc(nm)}</span></a>`).join("")}</nav>
+<dialog id="box"><div class="bar"><span></span><button class="icon-btn" type="button" data-x aria-label="${T(ui.close)}">${ic("x")}</button></div><div class="pane"><img alt=""></div><div class="foot-l"><button class="icon-btn" type="button" data-prev aria-label="${T(ui.prev)}">${ic("left")}</button><p></p><button class="icon-btn" type="button" data-next aria-label="${T(ui.next)}">${ic("right")}</button></div></dialog>
+<div class="tip" id="tip" hidden></div>
+<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+<script type="module" src="${up}assets/app.js?v=${ver.app}"></script>
+</body>
+</html>
+`;
+}
+
+for (const lang of LANGS) {
+  const dir = lang === "uz" ? "." : lang; fs.mkdirSync(dir, { recursive: true });
+  const html = page(lang); if (/undefined|\[object/.test(html)) throw new Error(`${lang}: a text is missing: …${html.slice(html.search(/undefined|\[object/) - 80).slice(0, 160)}`);
+  fs.writeFileSync(`${dir}/index.html`, html); console.log(lang, (html.length / 1024).toFixed(0) + " KB");
+}

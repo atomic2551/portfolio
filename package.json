@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "tower": "esbuild src/tower/tower.js --bundle --format=esm --minify --target=es2020 --outfile=assets/tower.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5",
+    "three": "^0.169.0"
+  }
+}

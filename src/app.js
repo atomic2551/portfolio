@@ -1,0 +1,199 @@
+// Behaviour of the page. The page reads fine without it; this file adds the 3D tower and the things to try.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), thrifty = navigator.connection?.saveData;
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/** Calls back when an element comes into view or leaves it. */
+const watch = (e, fn, threshold = 0.4) => new IntersectionObserver((x) => fn(x.at(-1).isIntersecting), { threshold }).observe(e);
+const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// ---- time of day: the slider moves the sun, dusk switches the whole page to its night colours ----
+const sun = $("#sun"), clock = $("#clock"), themeBtn = $("#theme"); let tower = null;
+const isNight = (h) => h < 6.2 || h >= 19;
+function setTime(h) {
+  sun.value = h; const m = Math.round(h * 60), night = isNight(h); clock.textContent = `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; sun.setAttribute("aria-valuetext", clock.textContent);
+  root.dataset.theme = night ? "dark" : "light"; themeBtn.setAttribute("aria-label", night ? themeBtn.dataset.day : themeBtn.dataset.night); tower?.time(h);
+}
+setTime(root.dataset.theme === "dark" ? 21 : 15.5);
+sun.addEventListener("input", () => { setTime(+sun.value); store.set("theme", root.dataset.theme); });
+themeBtn.addEventListener("click", () => { setTime(isNight(+sun.value) ? 15.5 : 21); store.set("theme", root.dataset.theme); });
+
+// ---- the tower ----
+const stage = $("#stage"), labels = $$("#floors a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
+function poster() { stage.querySelector("canvas").remove(); leads.remove(); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
+async function raise() {
+  const canvas = $("#tower"); let make; try { [{ createTower: make }] = await Promise.all([import(`./tower.js?v=${D.ver}`), ...["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))]); } catch { return poster(); }
+  const lines = labels.map(() => leads.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"))); let ends = [];
+  const measure = () => { const s = stage.getBoundingClientRect(); ends = labels.map((a) => { const b = a.getBoundingClientRect(); return [b.left - s.left - 6, b.top - s.top + b.height / 2]; }); };
+  const now = $("#now"), show = (i) => { labels.forEach((a, k) => { a.classList.toggle("on", k === i); lines[k].setAttribute("class", k === i ? "on" : ""); }); if (i >= 0) { now.href = labels[i].hash; $("span", now).replaceWith($("span", labels[i]).cloneNode(true)); now.hidden = false; } };
+  measure();
+  try {
+    tower = make({
+      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff"], font: "Onest, sans-serif", text: { ...D.sheet, sign: D.sign }, still, small: !wide.matches,
+      layout: (w) => { // on wide screens the model stands between the words and the list of floors
+        if (!wide.matches) return { x: 0.43, y: 0.455, span: 52, wide: 50 };
+        const from = $(".hero-text").getBoundingClientRect().right, room = $("#floors").getBoundingClientRect().left - 36 - from; return { x: (from + room * 0.55) / w, y: 0.46, span: 62, wide: (39 * w) / room };
+      },
+      onSky: (h, s) => { const c = (x) => "#" + x.getHexString(); root.style.setProperty("--sky-a", c(s.top)); root.style.setProperty("--sky-b", c(s.bottom)); root.style.setProperty("--head", c(s.top)); },
+      onFrame: (at, built) => { leads.style.opacity = built < 1 ? 0 : 1; at.forEach(([x, y], i) => { const [lx, ly] = ends[i]; lines[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${Math.max(x, lx - 26).toFixed(1)} ${ly.toFixed(1)}H${lx.toFixed(1)}`); }); },
+      onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; },
+      onGo: (i) => { location.hash = labels[i].hash; },
+    });
+  } catch (e) { console.warn("3D is not available here:", e); return poster(); }
+  tower.time(+sun.value, true); if (still) tower.open(7);
+  new ResizeObserver(() => { measure(); tower.resize(); }).observe(stage);
+  watch(stage, (on) => (on ? tower.resume() : tower.pause()), 0.02);
+  let y = scrollY; addEventListener("scroll", () => { if (!still && scrollY < innerHeight) tower.nudge(((y - scrollY) / innerHeight) * 0.55); y = scrollY; }, { passive: true });
+  let last = "mouse", timer; addEventListener("pointerdown", (e) => { last = e.pointerType; if (e.target === canvas) touched = true; }, true);
+  labels.forEach((a, i) => {
+    a.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(timer); timer = setTimeout(() => { touched = true; tower.skip(); tower.open(i); }, 110); });
+    a.addEventListener("pointerleave", () => clearTimeout(timer)); a.addEventListener("focus", () => { if (last !== "touch") { touched = true; tower.open(i); } });
+    a.addEventListener("click", (e) => { if (last === "touch" && tower.opened !== i) { e.preventDefault(); touched = true; tower.skip(); tower.open(i); } }); // first tap opens the floor, the second goes there
+  });
+}
+{ const io = new IntersectionObserver((x) => { if (!x.at(-1).isIntersecting) return; io.disconnect(); (window.requestIdleCallback || setTimeout)(raise, { timeout: 600 }); }, { rootMargin: "200px" }); io.observe(stage); }
+
+// ---- header, menu, the lift ----
+const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
+burger.addEventListener("click", () => menu(!nav.classList.contains("open"))); nav.addEventListener("click", () => menu(false)); addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
+const stops = $$("#lift a"), spots = $$("main > section[id]"), mark = (id) => { for (const a of [...stops, ...$$("a", nav)]) a.toggleAttribute("aria-current", a.hash === "#" + id); $("#lift").classList.toggle("in", id !== "top"); };
+{ const io = new IntersectionObserver((x) => x.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: "-45% 0px -54% 0px" }); spots.forEach((s) => io.observe(s)); }
+
+// ---- before / after line ----
+for (const box of $$("[data-cmp]")) {
+  const grip = $(".grip", box); let x = parseFloat(box.style.getPropertyValue("--x")), from = null, moved = false, used = false;
+  const set = (v) => { x = Math.min(100, Math.max(0, v)); box.style.setProperty("--x", x + "%"); grip.setAttribute("aria-valuenow", Math.round(x)); };
+  const at = (e) => { const b = box.getBoundingClientRect(); return ((e.clientX - b.left - box.clientLeft) / box.clientWidth) * 100; };
+  box.addEventListener("pointerdown", (e) => { from = e.clientX; moved = false; used = true; if (grip.contains(e.target)) { moved = true; box.setPointerCapture(e.pointerId); } });
+  box.addEventListener("pointermove", (e) => { if (from === null) return; if (!moved && Math.abs(e.clientX - from) > 5) { moved = true; box.setPointerCapture(e.pointerId); } if (moved) set(at(e)); });
+  for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { from = null; });
+  box.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  grip.addEventListener("keydown", (e) => { const d = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4, Home: -100, End: 100 }[e.key]; if (d) { e.preventDefault(); used = true; set(x + d); } });
+  let shown = still; watch(box, (on) => { // moves once by itself to show that it can be dragged
+    if (!on || shown) return; shown = true; const x0 = x, t0 = performance.now(); const step = (t) => { const k = (t - t0) / 1900; if (used || k >= 1) return used || set(x0); set(x0 + Math.sin(k * Math.PI * 2) * 26 * (1 - k * 0.3)); requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }, 0.55);
+}
+
+// ---- ArchiVision: a tap on a room of the plan starts the walk there ----
+{
+  const box = $("[data-walk]"), v = $("video", box), fig = $(".walk", box), btn = $(".round", box), now = $("[data-now]", box), spotsOf = $$("[data-room]", box), STEP = 3.52; let stopped = false, seen = -1;
+  const load = () => { if (!v.src) { v.src = !wide.matches || thrifty ? v.dataset.small : v.dataset.src; v.loop = true; } };
+  const play = () => { load(); v.play().catch(() => {}); };
+  const go = (i) => { load(); stopped = false; v.currentTime = i * STEP + 0.04; play(); };
+  const tell = () => { const i = Math.min(D.rooms.length - 1, Math.floor(v.currentTime / STEP)); if (i === seen) return; seen = i; now.textContent = D.rooms[i]; spotsOf.forEach((b) => b.classList.toggle("on", +b.dataset.room === i)); };
+  const face = () => { fig.classList.toggle("playing", !v.paused); btn.setAttribute("aria-label", v.paused ? btn.dataset.go : btn.dataset.stop); };
+  spotsOf.forEach((b) => b.addEventListener("click", () => { go(+b.dataset.room); if (!wide.matches) fig.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }); }));
+  btn.addEventListener("click", () => { if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } });
+  v.addEventListener("timeupdate", tell); v.addEventListener("seeked", tell); v.addEventListener("play", face); v.addEventListener("pause", face);
+  watch(fig, (on) => { if (!on) v.pause(); else if (!stopped && (v.src || (wide.matches && !still && !thrifty))) play(); });
+}
+
+// ---- Sayroq: the actor on stage ----
+/** Two films lie on top of each other: a quiet loop and the gestures. */
+function actor(box) {
+  const img = $("img", box), [calm, acts] = $$("video", box), bubble = $(".bubble", box); let id = null, stop = null, seen = false;
+  acts.addEventListener("timeupdate", () => { if (stop !== null && acts.currentTime >= stop) rest(); }); acts.addEventListener("ended", () => rest());
+  const rest = () => { stop = null; acts.pause(); acts.classList.remove("on"); bubble.hidden = true; };
+  calm.addEventListener("playing", () => calm.classList.add("on")); watch(box, (on) => { seen = on; if (on && id && !still) calm.play().catch(() => {}); else calm.pause(); }, 0.2);
+  return {
+    cast(who) { if (who === id) return; id = who; rest(); calm.classList.remove("on"); img.src = `${D.up}assets/sayroq/${who}.webp`; calm.src = `${D.up}assets/sayroq/${who}-idle.mp4`; acts.src = `${D.up}assets/sayroq/${who}-acts.mp4`; acts.preload = "auto"; if (seen && !still) calm.play().catch(() => {}); },
+    async act(name, words) { const [from, len] = D.say.clips[id][name], who = id; acts.currentTime = from + 0.02; if (words) { bubble.textContent = words; bubble.hidden = false; } if (still) return wait(len * 1000).then(rest); await acts.play().catch(() => {}); acts.classList.add("on"); stop = from + len - 0.08; await wait(len * 1000 - 120); return who === id; },
+  };
+}
+{
+  const box = $("[data-say]"), W = D.say, desk = $("#desk"), hero = actor($(".actor", box)), tabs = $$("[data-lang]", box); let sound = null, turn = 0;
+  const speak = async (l) => { const me = turn, text = l.words.map((w) => w[0]).join(" ") + l.end; sound?.pause(); sound = new Audio(`${D.up}assets/sayroq/${l.id}.mp3`); sound.play().catch(() => {}); await hero.act("talk", text); if (me === turn) hero.act("cheer", text); };
+  const tie = (svg, a, b, k) => { const s = svg.getBoundingClientRect(), p = a.getBoundingClientRect(), q = b.getBoundingClientRect(), x0 = p.left + p.width / 2 - s.left, y0 = p.bottom - s.top + 3, x1 = q.left + q.width / 2 - s.left, y1 = q.top - s.top - 3, m = (y0 + y1) / 2; const l = document.createElementNS("http://www.w3.org/2000/svg", "path"); l.setAttribute("d", `M${x0} ${y0}C${x0} ${m} ${x1} ${m} ${x1} ${y1}`); l.setAttribute("pathLength", 1); l.setAttribute("stroke", ["", "#e39a14", "#35a052", "#2f7fd6"][k]); svg.append(l); };
+  function lesson(l) {
+    const uz = ["Menga", "yordam", "kerak"].map((w, i) => el("span", { className: `tile k${i + 1}`, textContent: w })), slots = l.words.map(() => el("span", { className: "slot" })), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "ties"); svg.setAttribute("aria-hidden", "true");
+    const verdict = el("p", { className: "verdict", role: "status" }), again = el("button", { type: "button", className: "btn main", textContent: W.nextLang }), listen = el("button", { type: "button", className: "btn quiet", textContent: W.listen }), acts = el("p", { className: "acts", hidden: true }, again, listen); acts.style.margin = 0; let n = 0; const left = [];
+    let mix = shuffle(l.words); if (mix.every((w, i) => w === l.words[i])) mix = [mix[1], mix[2], mix[0]];
+    const pool = el("p", { className: "row pool" }, ...mix.map((w) => { const b = el("button", { type: "button", className: "tile" }, w[0]); if (w[2]) b.append(el("small", { textContent: w[2] })); b.addEventListener("click", () => pick(w, b)); return b; }));
+    function pick(w, b) {
+      if (!l.free && w !== l.words[n]) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); verdict.textContent = W.wrong; hero.act("oops"); return; }
+      const t = el("span", { className: `tile k${w[1]}` }, w[0] + (n === 2 ? l.end : "")); if (w[2]) t.append(el("small", { textContent: w[2] })); slots[n].replaceWith(t); b.disabled = true; left.push([w, t]); n++; verdict.textContent = "";
+      requestAnimationFrame(() => { svg.replaceChildren(); left.forEach(([x, y]) => tie(svg, uz[x[1] - 1], y, x[1])); });
+      if (n === l.words.length) { verdict.textContent = `${W.right} ${l.note}`; pool.hidden = true; acts.hidden = false; speak(l); again.focus({ preventScroll: true }); }
+    }
+    again.addEventListener("click", () => choose(tabs[(tabs.findIndex((b) => b.dataset.lang === l.id) + 1) % tabs.length].dataset.lang)); listen.addEventListener("click", () => speak(l));
+    desk.replaceChildren(el("p", { className: "soft", textContent: `${W.means}. ${W.ask}.` }), el("div", { className: "lesson" }, el("p", { className: "row uz" }, ...uz), el("p", { className: "row" }, ...slots), svg), pool, verdict, acts);
+  }
+  // ---- chess with the teacher ----
+  const PUZZLES = [["8/5pp1/3P1Pr1/8/2P2PPk/4K3/6R1/1Q6", "b1h1"], ["8/8/1p4p1/k3Np2/2Q2P2/4P3/P5P1/3K4", "e5c6"], ["4k1r1/1p2P3/p2R1K2/1b4Bp/1P6/R5PP/P1r5/8", "d6d8"]]; let puzzle = 0;
+  const sq = (f, r) => "abcdefgh"[f] + (r + 1), white = (p) => p && p === p.toUpperCase();
+  /** where a white piece can go; own king's safety is not checked, the puzzles do not need it */
+  function moves(b, s) {
+    const f = "abcdefgh".indexOf(s[0]), r = +s[1] - 1, p = b[s], to = [], add = (x, y) => { if (x < 0 || x > 7 || y < 0 || y > 7 || white(b[sq(x, y)])) return false; to.push(sq(x, y)); return !b[sq(x, y)]; };
+    const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], X4 = [[1, 1], [1, -1], [-1, 1], [-1, -1]], ray = (d) => d.forEach(([x, y]) => { for (let i = 1; add(f + x * i, r + y * i); i++); });
+    if (p === "N") [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([x, y]) => add(f + x, r + y)); if (p === "K") [...D4, ...X4].forEach(([x, y]) => add(f + x, r + y));
+    if ("RQ".includes(p)) ray(D4); if ("BQ".includes(p)) ray(X4);
+    if (p === "P") { if (!b[sq(f, r + 1)]) { to.push(sq(f, r + 1)); if (r === 1 && !b[sq(f, 3)]) to.push(sq(f, 3)); } for (const x of [f - 1, f + 1]) if (x >= 0 && x < 8 && b[sq(x, r + 1)] && !white(b[sq(x, r + 1)])) to.push(sq(x, r + 1)); }
+    return to;
+  }
+  function chess() {
+    const [fen, answer] = PUZZLES[puzzle], b = {}; fen.split("/").forEach((row, i) => { let f = 0; for (const c of row) if (+c) f += +c; else b[sq(f++, 7 - i)] = c; });
+    const verdict = el("p", { className: "verdict", role: "status" }), next = el("button", { type: "button", className: "btn main", textContent: W.nextPuzzle, hidden: true }), board = el("div", { className: "board", role: "group", ariaLabel: W.chessTitle }); let from = null, done = false; const cell = {};
+    const draw = () => { const can = from ? moves(b, from) : []; for (const s in cell) { const c = cell[s], p = b[s]; c.innerHTML = p ? D.pieces[p] : ""; c.className = ((s.charCodeAt(0) + +s[1]) % 2 ? "" : "dk") + (s === from ? " pick" : "") + (can.includes(s) ? " can" : "") + (done && answer.includes(s) ? " good" : ""); c.setAttribute("aria-label", s + (p ? " " + p : "")); c.tabIndex = !done && (white(p) || can.includes(s)) ? 0 : -1; } };
+    for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) { const s = sq(f, r), c = (cell[s] = el("button", { type: "button" })); c.addEventListener("click", () => { if (done) return; if (white(b[s])) { from = s === from ? null : s; return draw(); } if (!from || !moves(b, from).includes(s)) return; if (from + s === answer) { b[s] = b[from]; delete b[from]; done = true; from = null; verdict.textContent = `${W.mate}!`; next.hidden = false; hero.act("clap"); } else { from = null; verdict.textContent = `${W.notMate}.`; hero.act("oops"); } draw(); }); board.append(c); }
+    next.addEventListener("click", () => { puzzle = (puzzle + 1) % PUZZLES.length; chess(); hero.act("think"); }); draw();
+    desk.replaceChildren(el("p", {}, el("b", { textContent: W.chessTitle }), el("br"), el("span", { className: "soft", textContent: W.chessAsk })), board, el("p", { className: "acts" }, verdict, next)); desk.lastChild.style.margin = 0;
+  }
+  function choose(id) { turn++; sound?.pause(); tabs.forEach((b) => { const on = b.dataset.lang === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }); desk.setAttribute("aria-labelledby", "tab-" + id); hero.cast(id); if (id === "me") { chess(); hero.act("hello"); } else lesson(W.langs.find((l) => l.id === id)); }
+  tabs.forEach((b, i) => { b.addEventListener("click", () => choose(b.dataset.lang)); b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = tabs[(i + d + tabs.length) % tabs.length]; choose(t.dataset.lang); t.focus(); } }); });
+  const io = new IntersectionObserver((x) => { if (x.at(-1).isIntersecting) { io.disconnect(); choose("en"); } }, { rootMargin: "300px" }); io.observe(box);
+}
+
+// ---- Nazoratchi: every sale takes its ingredients out of stock ----
+{
+  const box = $("[data-till]"), T = D.till, full = Object.fromEntries(T.stock.map((s) => [s[0], s[2]])), sp = (n) => Math.round(n).toLocaleString("en-US").replace(/,/g, "\u202f"), say = $("[role=status]", box), rows = Object.fromEntries($$("[data-item]", box).map((r) => [r.dataset.item, r])); let left, sales, cost;
+  const price = Object.fromEntries(T.stock.map(([id, , , , p, loss]) => [id, p / (1 - loss / 100)])), missing = (need) => Object.entries(need).filter(([k, q]) => left[k] < q).map(([k]) => T.stock.find((s) => s[0] === k)[1]);
+  const draw = () => {
+    for (const [k, v] of Object.entries({ sales, cost, profit: sales - cost })) $(`[data-sum=${k}]`, box).textContent = sp(v);
+    for (const [id, , , unit] of T.stock) { const r = rows[id], k = left[id] / full[id]; r.style.setProperty("--v", k); r.classList.toggle("low", k < 0.3); r.lastElementChild.textContent = left[id] <= 0 ? T.out : `${sp(left[id])} ${unit}`; }
+    $$("[data-dish]", box).forEach((b, i) => b.setAttribute("aria-disabled", missing(T.dishes[i][2]).length > 0));
+  };
+  const reset = () => { left = { ...full }; sales = cost = 0; say.textContent = ""; draw(); };
+  $$("[data-dish]", box).forEach((b, i) => b.addEventListener("click", () => {
+    const [name, p, need, rest] = T.dishes[i], no = missing(need); if (no.length) { say.textContent = T.short + no.join(", ").toLowerCase(); return; }
+    const before = Object.keys(need).filter((k) => left[k] / full[k] >= 0.3); for (const [k, q] of Object.entries(need)) { left[k] -= q; cost += q * price[k]; } sales += p; cost += rest; const low = before.filter((k) => left[k] / full[k] < 0.3).map((k) => T.stock.find((s) => s[0] === k)[1]);
+    say.textContent = low.length ? `${low.join(", ")}: ${T.low}` : `${name}: +${sp(p)}`; draw();
+  }));
+  $("[data-reset]", box).addEventListener("click", reset); reset();
+}
+
+// ---- Kernella: a role card ----
+{
+  const box = $("[data-deal]"), card = $(".card", box), text = $("[role=status]", box), use = $(".front use", card), title = $(".front b", card), side = $(".front span span", card); let deck = shuffle(D.roles), at = 0;
+  const lay = () => { const [id, name, s] = deck[at]; use.setAttribute("href", `${D.up}assets/kernella/people.svg#${id}`); title.textContent = name; side.textContent = s; };
+  const turn = (open) => { card.setAttribute("aria-pressed", open); text.textContent = open ? `${deck[at][1]}. ${deck[at][3]}` : ""; };
+  card.addEventListener("click", () => turn(card.getAttribute("aria-pressed") !== "true"));
+  $("[data-another]", box).addEventListener("click", async () => { if (card.getAttribute("aria-pressed") === "true") { turn(false); await wait(still ? 0 : 380); } if (++at >= deck.length) { deck = shuffle(D.roles); at = 0; } lay(); turn(true); }); lay();
+}
+
+// ---- contact: the message is written here and sent from the visitor's own Telegram or mail ----
+{
+  const form = $("#write"), msg = $("#msg"), mail = $("#mail"), copy = $("#copy"), address = mail.getAttribute("href"), chips = $$(".chips button", form);
+  const sync = () => { mail.href = `${address}?body=${encodeURIComponent(msg.value)}`; }; msg.addEventListener("input", sync); sync();
+  chips.forEach((b) => b.addEventListener("click", () => { chips.forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", c === b); }); msg.value = b.dataset.msg; sync(); }));
+  form.addEventListener("submit", (e) => { e.preventDefault(); window.open(`${form.action}?text=${encodeURIComponent(msg.value)}`, "_blank", "noopener"); });
+  copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(msg.value); } catch { msg.select(); document.execCommand("copy"); } const t = copy.textContent; copy.textContent = copy.dataset.done; await wait(1600); copy.textContent = t; });
+  const v = $(".door video"), wave = (name) => { if (still) return; if (!v.src) v.src = v.dataset.src; const [a, len] = D.say.clips.me[name]; v.currentTime = a + 0.02; v.play().catch(() => {}); clearTimeout(wave.t); wave.t = setTimeout(() => v.pause(), len * 1000 - 100); };
+  let greeted = false; watch($(".door"), (on) => { if (on && !greeted) { greeted = true; wave("hello"); } }, 0.5); $(".door").addEventListener("click", () => wave(Math.random() < 0.5 ? "thumb" : "hello"));
+}
+
+// ---- full-size pictures ----
+{
+  const box = $("#box"), img = $("img", box), text = $(".foot-l p", box), count = $(".bar span", box); let list = [], i = 0, x0 = null;
+  const show = (n) => { i = (n + list.length) % list.length; img.src = list[i].dataset.shot; img.alt = text.textContent = list[i].dataset.text; count.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : ""; $$("[data-prev],[data-next]", box).forEach((b) => { b.style.visibility = list.length > 1 ? "" : "hidden"; }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-shot]"); if (!b) return; list = $$("[data-shot]").filter((x) => x.dataset.group === b.dataset.group); show(list.indexOf(b)); box.showModal(); });
+  $("[data-x]", box).addEventListener("click", () => box.close()); $("[data-prev]", box).addEventListener("click", () => show(i - 1)); $("[data-next]", box).addEventListener("click", () => show(i + 1)); $(".pane", box).addEventListener("click", (e) => { if (e.target !== img) box.close(); });
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); }); box.addEventListener("pointerdown", (e) => { x0 = e.clientX; }); box.addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 50 && list.length > 1) show(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+}
+
+// ---- visitors whose browser speaks another of our languages get one quiet hint ----
+{
+  const want = (navigator.languages || []).map((l) => l.slice(0, 2)).find((l) => ["uz", "en", "ru"].includes(l)), tip = $("#tip");
+  if (want && want !== D.lang && !store.get("lang")) { const a = $(`.langs a[lang=${want}]`), x = el("button", { type: "button", className: "icon-btn", ariaLabel: D.ui.close, textContent: "✕" }); x.addEventListener("click", () => { tip.hidden = true; store.set("lang", D.lang); }); tip.lang = want; tip.append(el("a", { href: a.href, textContent: D.ui.hint[["uz", "en", "ru"].indexOf(want)] }), x); tip.hidden = false; }
+  $$(".langs a, #tip a").forEach((a) => a.addEventListener("click", () => store.set("lang", a.lang || want)));
+}

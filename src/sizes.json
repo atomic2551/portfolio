@@ -1,0 +1,412 @@
+{
+"av-bedroom": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"av-exterior-day": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"av-exterior-night": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"av-kitchen": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"av-living": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"av-living2": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"bulutli-app": {
+"size": [
+1000,
+625
+],
+"widths": [
+640,
+1000
+]
+},
+"cert-itstudy-kiberxavfsizlik": {
+"size": [
+1042,
+730
+],
+"widths": [
+480,
+1042
+]
+},
+"cert-mohirdev-kali-linux": {
+"size": [
+1100,
+777
+],
+"widths": [
+480,
+1100
+]
+},
+"cert-tcm-ai-100": {
+"size": [
+764,
+583
+],
+"widths": [
+480,
+764
+]
+},
+"cert-tcm-linux-100": {
+"size": [
+971,
+753
+],
+"widths": [
+480,
+971
+]
+},
+"kernella": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"kernella-games": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"kernella-scenes": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"kernella-shop": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-bugun": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-daromad": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-kassa": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-menyu": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-ombor": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"nazoratchi-xarid": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"photo": {
+"size": [
+480,
+480
+],
+"widths": [
+160,
+480
+]
+},
+"plan": {
+"size": [
+1600,
+1137
+],
+"widths": [
+820,
+1600
+]
+},
+"savdo": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"savdo-2": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"sayroq": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"sayroq-cast": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"sayroq-chess": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"sayroq-play": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"skilltrace": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"step-1": {
+"size": [
+560,
+560
+],
+"widths": [
+240,
+560
+]
+},
+"step-2": {
+"size": [
+560,
+560
+],
+"widths": [
+240,
+560
+]
+},
+"step-3": {
+"size": [
+560,
+560
+],
+"widths": [
+240,
+560
+]
+},
+"step-4": {
+"size": [
+560,
+560
+],
+"widths": [
+240,
+560
+]
+},
+"step-5": {
+"size": [
+560,
+560
+],
+"widths": [
+240,
+560
+]
+},
+"sv-hist": {
+"size": [
+720,
+1600
+],
+"widths": [
+360,
+720
+]
+},
+"sv-home": {
+"size": [
+720,
+1600
+],
+"widths": [
+360,
+720
+]
+},
+"sv-prof": {
+"size": [
+720,
+1600
+],
+"widths": [
+360,
+720
+]
+},
+"yotoqxona": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"yotoqxona-admin": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"yotoqxona-list": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+}
+}

@@ -1,0 +1,190 @@
+// The hero: ArchiVision's real 8-storey plan as an architectural model. Every storey is a drawer with one project in it.
+// Nothing is drawn while nothing moves, so the page costs no battery once the model stands still.
+import {
+  Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, DynamicDrawUsage, Group, HemisphereLight, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, BufferGeometry, Float32BufferAttribute,
+  Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, Scene, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
+} from "three";
+import { BOUNDARY, DESK, floorMap, glass, grow, HIGH, LEVELS, Mesher, MID, plan, S, SHEET, sheetMap, signMap, SLAB, storey } from "./build.js";
+
+const INK = [0.035, 0.1, 0.15], rad = (d) => (d * Math.PI) / 180;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); }, out = (t) => 1 - (1 - clamp(t)) ** 3;
+const SIDES = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+const PULL = 12.5, FOV = 24, HOME = { az: rad(25), el: rad(23) };
+
+// The day, hour by hour: sky (top, bottom), sun colour and strength, sky light, sheet and its lines, how lit the windows are.
+const DAY = [
+  [0, "#0d1546", "#22347f", "#8ea6ff", 0.55, "#6c84e2", 1.1, "#8b9fdc", "#e4e9ff", 1],
+  [5, "#141f5c", "#33489a", "#9db0ff", 0.55, "#6680dc", 1.0, "#8b9fdc", "#e4e9ff", 1],
+  [6.4, "#23507e", "#b0644f", "#ffb48a", 1.7, "#a9c4e6", 1.35, "#efe3e0", "#3f7d96", 0.55],
+  [8, "#076270", "#0d7a86", "#ffe9cf", 2.75, "#d3e6f2", 1.4, "#ffffff", "#0f7f8c", 0],
+  [12, "#07616e", "#0d7985", "#fffaf4", 2.9, "#d6e8f3", 1.5, "#ffffff", "#0f7f8c", 0],
+  [16, "#075f6c", "#0d7a86", "#fff1de", 3, "#cfe2f2", 1.4, "#ffffff", "#0f7f8c", 0],
+  [18, "#14607c", "#b45f38", "#ffb070", 2.3, "#b4cfe4", 1.3, "#fbe9de", "#2f7f93", 0.35],
+  [19.2, "#232f7c", "#954572", "#ff9c8a", 0.9, "#8b98e0", 1.1, "#a9a4d8", "#f0ecff", 0.9],
+  [20.5, "#0f1950", "#263a8c", "#93a9ff", 0.55, "#7088e6", 1.15, "#8b9fdc", "#e4e9ff", 1],
+  [24, "#0d1546", "#22347f", "#8ea6ff", 0.55, "#6c84e2", 1.1, "#8b9fdc", "#e4e9ff", 1],
+];
+const hex = (a, b, t) => new Color(a).lerp(new Color(b), t);
+export function skyAt(h) {
+  let i = 0; while (i < DAY.length - 2 && h >= DAY[i + 1][0]) i++;
+  const a = DAY[i], b = DAY[i + 1], t = ease((h - a[0]) / (b[0] - a[0]));
+  return { top: hex(a[1], b[1], t), bottom: hex(a[2], b[2], t), sun: hex(a[3], b[3], t), sunI: mix(a[4], b[4], t), sky: hex(a[5], b[5], t), skyI: mix(a[6], b[6], t), sheet: hex(a[7], b[7], t), line: hex(a[8], b[8], t), night: mix(a[9], b[9], t) };
+}
+
+export function createTower({ canvas, screens, paints, rooms, font, text, still = false, small = false, layout, onFrame, onSky, onHover, onOpen, onGo }) {
+  const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+  gl.outputColorSpace = SRGBColorSpace; gl.debug.checkShaderErrors = false; gl.shadowMap.enabled = true; gl.shadowMap.type = PCFSoftShadowMap; gl.setClearAlpha(0);
+  const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy()), scene = new Scene(), cam = new PerspectiveCamera(FOV, 1, 20, 400), world = new Group();
+  world.position.set(-MID[0], 0, MID[1]); scene.add(world);
+
+  // ---- light ----
+  const sun = new DirectionalLight(0xffffff, 3), sky = new HemisphereLight(0xffffff, 0xffffff, 1.5), lamp = new PointLight(0xffd08a, 0, 40, 1);
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 1024 : 2048); sun.shadow.radius = 3; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
+  Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 36, bottom: -30, near: 10, far: 170 }); scene.add(sun, sun.target, sky); sun.target.position.y = 8;
+
+  // ---- materials ----
+  const card = new MeshLambertMaterial({ vertexColors: true }), frame = new MeshLambertMaterial({ vertexColors: true }), rail = new MeshLambertMaterial({ color: "#bfe4e8", transparent: true, opacity: 0.45, side: DoubleSide, depthWrite: false });
+  const saffron = new MeshLambertMaterial({ color: "#ffb43a", emissive: "#ffb43a", emissiveIntensity: 0.15 }), leaf = new MeshLambertMaterial({ color: "#ffffff" }), sheetMat = new MeshLambertMaterial({ color: "#fff" });
+  const mesh = (g, m, cast = true, get = true) => { const o = new Mesh(g, m); o.castShadow = cast; o.receiveShadow = get; return o; };
+
+  // ---- site: the drawing, a plinth, trees and people ----
+  const k = small ? 24 : 36, sheet = mesh(new PlaneGeometry(...SHEET), sheetMat, false), lines = new Mesh(sheet.geometry, new MeshBasicMaterial({ map: sheetMap(k, aniso, font, text), transparent: true, depthWrite: false }));
+  sheet.rotation.x = lines.rotation.x = -Math.PI / 2; sheet.position.set(DESK[0], -0.32, -DESK[1]); lines.position.set(DESK[0], -0.3, -DESK[1]); lines.renderOrder = 1; world.add(sheet, lines);
+  const edge = mesh(new Mesher().box(DESK[0] - SHEET[0] / 2, DESK[1] - SHEET[1] / 2, DESK[0] + SHEET[0] / 2, DESK[1] + SHEET[1] / 2, -0.9, -0.33, { skip: "t" }).geometry(), sheetMat, false); world.add(edge);
+  const site = new Group(); world.add(site);
+  const base = new Mesher().prism(grow(BOUNDARY, 0.9), -0.3, -0.02, { side: 0.95 }); base.box(12.9, -3.4, 17.6, -0.9, -0.3, -0.16); base.box(13.3, -2.6, 17.2, -0.9, -0.16, -0.04); site.add(mesh(base.geometry(), card));
+  const trees = [[-5, -2.4, 1.05], [-6.6, 5, 0.9], [-5.6, 14.4, 1.15], [-6.4, 21, 0.95], [2.6, -6.4, 0.95], [8.2, -6.8, 0.75], [21.4, -6.6, 0.85], [26.6, -5.6, 1.05], [33, 1.6, 1.05], [36.4, 8, 0.9], [33.8, 14.8, 1.15], [38, 20.6, 1], [29.6, 22.4, 1.05], [19.5, 23.4, 1.1], [9.5, 23.6, 0.9], [1.4, 22.8, 1.05]];
+  const crowns = new InstancedMesh(new IcosahedronGeometry(1.75, small ? 2 : 3), leaf, trees.length), trunks = new InstancedMesh(new CylinderGeometry(0.12, 0.16, 2.6, 6), leaf, trees.length), M = new Matrix4();
+  trees.forEach(([x, y, s], i) => { crowns.setMatrixAt(i, M.makeScale(s, s * 1.12, s).setPosition(x, 2.35 + s * 1.5, -y)); trunks.setMatrixAt(i, M.makeScale(1, 1, 1).setPosition(x, 1, -y)); });
+  const folk = [[14.4, -5.6], [15.1, -5.9], [20.4, -4.4], [5.2, -4.6], [30.4, 8.2], [30.9, 8.9], [-2.6, 7.4]], bodies = new InstancedMesh(new ConeGeometry(0.27, 1.5, 7), leaf, folk.length), heads = new InstancedMesh(new IcosahedronGeometry(0.19, 1), leaf, folk.length);
+  folk.forEach(([x, y], i) => { bodies.setMatrixAt(i, M.makeTranslation(x, 0.45, -y)); heads.setMatrixAt(i, M.makeTranslation(x, 1.32, -y)); });
+  for (const o of [crowns, trunks, bodies, heads]) { o.castShadow = o.receiveShadow = true; site.add(o); }
+
+  // ---- storeys ----
+  const loader = new TextureLoader(), maps = {}, geo = {}, floors = [];
+  for (const [key, walls] of [["ground", plan.ground], ["floor", plan.floor]]) { const s = storey(walls, INK); geo[key] = { solid: s.solid.geometry(), frames: s.frames.geometry(), panes: s.panes }; maps[key] = floorMap(walls, small ? 26 : 40, aniso); }
+  const slabPoly = grow(BOUNDARY, 0.16), slabGeo = new Mesher().prism(slabPoly, -SLAB, 0).geometry(), topGeo = new Mesher().prism(grow(BOUNDARY, -0.02), 0.005, 0.01).geometry();
+  const deck = new Mesher(), glassRail = new Mesher(), hand = new Mesher();
+  for (const [x0, y0, x1, y1] of plan.balconies) {
+    deck.box(x0, y0, x1, y1 - 0.02, -0.22, -0.02); const h = 1.05, t = 0.04;
+    glassRail.box(x0, y0, x1, y0 + t, 0, h).box(x0, y0, x0 + t, y1, 0, h).box(x1 - t, y0, x1, y1, 0, h); hand.box(x0, y0, x1, y0 + 0.09, h, h + 0.07).box(x0, y0, x0 + 0.09, y1, h, h + 0.07).box(x1 - 0.09, y0, x1, y1, h, h + 0.07);
+  }
+  const deckGeo = deck.geometry(), railGeo = glassRail.geometry(), handGeo = hand.geometry(), [lx, ly, lw, ld] = plan.lift, cabin = new Mesher().box(lx - lw / 2 + 0.3, ly - ld / 2 + 0.3, lx + lw / 2 - 0.3, ly + ld / 2 - 0.3, 0.02, 2.5).geometry();
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < LEVELS; i++) {
+    const g = new Group(), kind = i ? "floor" : "ground", q = geo[kind], edgeMat = new MeshLambertMaterial({ vertexColors: true, emissive: "#ffb43a", emissiveIntensity: 0 });
+    const paneGeo = glass(q.panes); paneGeo.getAttribute("color").setUsage(DynamicDrawUsage);
+    const panes = new Mesh(paneGeo, new MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.86, side: DoubleSide })); panes.renderOrder = 2;
+    g.add(mesh(slabGeo, edgeMat), mesh(topGeo, new MeshLambertMaterial({ map: maps[kind], color: paints[i] }), false), mesh(q.solid, card), mesh(q.frames, frame, false), panes, mesh(cabin, saffron, false));
+    if (i) g.add(mesh(deckGeo, edgeMat), mesh(railGeo, rail, false, false), mesh(handGeo, frame, false));
+    // project screen, let down from the edge of the open drawer (or standing on it, near the ground)
+    const hang = i * S > 9.4, W = 15.4, H = W / 1.6, screen = new Group(), pic = new Mesh(new PlaneGeometry(W, H), new MeshBasicMaterial({ color: "#dfeeee" })), back = mesh(new Mesher().box(-W / 2 - 0.22, 0.02, W / 2 + 0.22, 0.2, -0.22, H + 0.22).geometry(), saffron);
+    pic.position.set(0, H / 2, 0.02); screen.add(pic, back); screen.visible = false; g.add(screen);
+    world.add(g); floors.push({ g, edgeMat, panes, q, screen, pic, hang, H, dir: SIDES[0], x: 0, v: 0, glow: 0, lit: q.panes.map(() => rnd() < 0.72), warm: q.panes.map(() => rnd()) });
+  }
+  /** turns a storey's drawer and its screen towards the side of the building that faces the viewer */
+  function aim(f, angle) {
+    const n = ((Math.round(angle / (Math.PI / 2)) % 4) + 4) % 4, [x, z] = (f.dir = SIDES[n]), half = [z ? 0 : 13.7, x ? 0 : 9.3], gap = f.hang ? 0.5 : -17.6 * (z ? 1 : 1.45) ;
+    f.screen.rotation.y = n * (Math.PI / 2); f.screen.position.set(MID[0] + x * (half[0] + gap), f.hang ? -SLAB - f.H - 0.5 : 0.25, -MID[1] + z * (half[1] + gap));
+  }
+  floors.forEach((f) => aim(f, 0));
+  // ---- roof with the sign ----
+  const roof = new Group(), r = new Mesher(), rim = grow(BOUNDARY, 0.16); r.prism(rim, -SLAB, 0.02);
+  rim.forEach(([x0, y0], i) => { const [x1, y1] = rim[(i + 1) % rim.length]; r.box(Math.min(x0, x1) - (x0 === x1 ? 0.14 : 0), Math.min(y0, y1) - (y0 === y1 ? 0.14 : 0), Math.max(x0, x1) + (x0 === x1 ? 0.14 : 0), Math.max(y0, y1) + (y0 === y1 ? 0.14 : 0), -SLAB, 0.85); });
+  r.box(12.4, 12.4, 18.2, 17.9, 0, 2.7).box(12.2, 12.2, 18.4, 18.1, 2.7, 2.95); r.box(3, 13.6, 5.4, 15.4, 0, 1.3).box(6.4, 13.6, 8.8, 15.4, 0, 1.3).box(22, 13.4, 24.6, 15.2, 0, 1.2);
+  roof.add(mesh(r.geometry(), card)); const word = signMap(text.sign, font, aniso), SW = 21, SH = (SW * 160) / 1024, signMat = new MeshBasicMaterial({ map: word, transparent: true, alphaTest: 0.35, side: DoubleSide });
+  const sign = new Group(), letters = new Mesh(new PlaneGeometry(SW, SH), signMat), posts = new Mesher(); letters.position.set(0, SH / 2 + 0.9, 0); for (let x = -9; x <= 9; x += 3) posts.box(x - 0.06, 0.08, x + 0.06, 0.2, 0, SH + 0.7).box(x - 0.05, 0.2, x + 0.05, 1.7, 0, 0.1);
+  posts.box(-9.8, 0.1, 9.8, 0.18, 1.15, 1.25).box(-9.8, 0.1, 9.8, 0.18, SH + 0.45, SH + 0.55); sign.add(letters, mesh(posts.geometry(), card)); sign.position.set(MID[0], 0, -1.4); roof.add(sign); letters.castShadow = true; world.add(roof);
+  // entrance: canopy and doors in the accent colour
+  const door = new Mesher().box(12.7, -2.2, 17.8, 0.1, 2.85, 3.05).box(14.16, 0.02, 15.2, 0.1, 0, 2.55).box(15.3, 0.02, 16.36, 0.1, 0, 2.55); const entry = mesh(door.geometry(), saffron); floors[0].g.add(entry);
+  // plan lines that draw themselves before the storeys rise
+  const seg = []; for (const [x0, y0, x1, y1, t] of plan.floor) { const h = t / 2, a = x0 === x1 ? [[x0 - h, y0, x1 - h, y1], [x0 + h, y0, x1 + h, y1]] : [[x0, y0 - h, x1, y1 - h], [x0, y0 + h, x1, y1 + h]]; for (const [p, q, u, w] of a) for (let i = 0; i < 12; i++) seg.push(mix(p, u, i / 12), 0.02, -mix(q, w, i / 12), mix(p, u, (i + 1) / 12), 0.02, -mix(q, w, (i + 1) / 12)); }
+  const drawn = new LineSegments(new BufferGeometry().setAttribute("position", new Float32BufferAttribute(seg, 3)), new LineBasicMaterial({ color: "#0f7f8c" })); world.add(drawn);
+
+  // ---- state ----
+  let az = HOME.az, el = HOME.el, azT = az, elT = el, spin = 0, opened = -1, hovered = -1, hour = 15.5, hourT = 15.5, start = 0, built = still ? 1 : 0, last = 0, raf = 0, live = false, ready = false, seen = true, lightDirty = true, W = 1, H = 1, box = { x: 0.5, y: 0.5, span: 46, wide: 40 };
+  const INTRO = 3.1, tmp = new Vector3(), dayGlass = new Color("#2f7f8d"), dayGlass2 = new Color("#6db9c1"), warmA = new Color("#ffd88a"), warmB = new Color("#ffb35c"), darkGlass = new Color("#141f57"), col = new Color();
+
+  function paintLight() {
+    const s = skyAt(hour); onSky?.(hour, s); sun.color.copy(s.sun); sun.intensity = s.sunI; sky.color.copy(s.sky); sky.intensity = s.skyI; sky.groundColor.copy(s.sheet).lerp(s.sky, 0.55).multiplyScalar(0.62);
+    const day = hour > 5.6 && hour < 19.4, t = day ? (hour - 5.6) / 13.8 : 0.36, h = day ? Math.sin(Math.PI * clamp(t, 0.09, 0.91)) * rad(56) : rad(48), a = mix(rad(-100), rad(100), t);
+    sun.position.set(-Math.sin(a) * Math.cos(h) * 90, Math.sin(h) * 90 + 8, Math.cos(a) * Math.cos(h) * 90);
+    sheetMat.color.copy(s.sheet); lines.material.color.copy(s.line); drawn.material.color.copy(s.line); leaf.color.set("#ffffff").lerp(col.set("#9fb2ff"), s.night * 0.3); rail.color.set("#bfe4e8").lerp(col.set("#7f95e8"), s.night);
+    signMat.color.set("#ffb43a").lerp(col.set("#ffe2a6"), s.night); saffron.emissiveIntensity = 0.12 + s.night * 0.65;
+    for (const f of floors) {
+      const c = f.panes.geometry.getAttribute("color"), arr = c.array;
+      f.q.panes.forEach((_, i) => { const lit = f.lit[i]; col.copy(dayGlass).lerp(dayGlass2, f.warm[i] * 0.55); tmpC.copy(lit ? warmA : darkGlass); if (lit) tmpC.lerp(warmB, f.warm[i]); col.lerp(tmpC, s.night); for (let v = 0; v < 6; v++) { const o = (i * 6 + v) * 3; arr[o] = col.r; arr[o + 1] = col.g; arr[o + 2] = col.b; } }); c.needsUpdate = true;
+    }
+    lamp.userData.night = s.night;
+  }
+  const tmpC = new Color();
+
+  function place() {
+    const t = built >= 1 ? INTRO + 1 : built * INTRO, d = ((box.span / 2) / Math.tan(rad(FOV) / 2)) * Math.max(1, (box.wide / box.span) * (H / W));
+    const go = ease((t - 0.35) / 2.5), A = mix(az - rad(50), az, go), E = mix(rad(80), el, go), y = mix(4, 14.6, go);
+    cam.position.set(Math.sin(A) * Math.cos(E) * d, y + Math.sin(E) * d, Math.cos(A) * Math.cos(E) * d); cam.lookAt(0, y, 0);
+    cam.aspect = W / H; cam.setViewOffset(W, H, (0.5 - box.x) * W, (0.5 - box.y) * H, W, H);
+    // storeys rise one after another, each standing on the one below
+    let top = 0;
+    floors.forEach((f, i) => { const kk = out((t - 0.75 - i * 0.19) / 0.6), q = f.x * PULL; f.g.visible = kk > 0; f.g.scale.y = Math.max(0.001, kk); f.g.position.set(f.dir[0] * q * 1.25, top, f.dir[1] * q); top += S * kk; });
+    const rk = out((t - 0.75 - LEVELS * 0.19) / 0.5); roof.visible = rk > 0; roof.position.y = top + (1 - rk) * 5; sign.scale.set(1, Math.max(0.001, out((t - 2.6) / 0.5)), 1);
+    const n = drawn.geometry.getAttribute("position").count; drawn.geometry.setDrawRange(0, 2 * Math.round((n / 2) * clamp(t / 0.85))); drawn.visible = t < 1.4;
+    site.scale.setScalar(1); site.children.forEach((o, i) => { if (i) o.visible = t > 0.9; });
+    for (const f of floors) { const open = ease((f.x - 0.55) / 0.45); f.screen.visible = open > 0.01; f.screen.scale.y = Math.max(0.01, open); if (f.hang) f.screen.position.y = -SLAB - 0.5 - f.H * f.screen.scale.y; f.edgeMat.emissiveIntensity = f.glow * 0.85; }
+  }
+  /** right-hand silhouette of each storey on the screen, for the leader lines of the labels */
+  function anchors() {
+    return floors.map((f, i) => { let best = null; for (const [x, y] of BOUNDARY) { tmp.set(x, HIGH * 0.5, -y).applyMatrix4(f.g.matrixWorld).project(cam); if (!best || tmp.x > best[0]) best = [tmp.x, tmp.y]; } return [((best[0] + 1) / 2) * W, ((1 - best[1]) / 2) * H]; });
+  }
+  function tick(now) {
+    raf = 0; if (!live) return; const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; let busy = false;
+    if (built < 1) { start ||= now; built = clamp((now - start) / 1000 / INTRO); busy = true; if (built >= 1) onOpen?.(-1, "built"); }
+    if (Math.abs(spin) > 0.0004) { azT += spin * dt; spin *= Math.exp(-3.2 * dt); busy = true; }
+    const f = still ? 1 : 1 - Math.exp(-9 * dt);
+    if (Math.abs(azT - az) + Math.abs(elT - el) > 0.0002) { az += (azT - az) * f; el += (elT - el) * f; busy = true; }
+    if (Math.abs(hourT - hour) > 0.004) { hour += (hourT - hour) * (still ? 1 : 1 - Math.exp(-6 * dt)); lightDirty = busy = true; }
+    floors.forEach((s, i) => {
+      const to = i === opened ? 1 : i === hovered ? 0.09 : 0, g = i === opened || i === hovered ? 1 : 0;
+      if (still) { s.x = to; s.glow = g; return; }
+      if (Math.abs(to - s.x) + Math.abs(s.v) > 0.0006) { s.v += ((to - s.x) * 60 - s.v * 14) * dt; s.x += s.v * dt; busy = true; } else { s.x = to; s.v = 0; }
+      if (Math.abs(g - s.glow) > 0.01) { s.glow += (g - s.glow) * f; busy = true; } else s.glow = g;
+    });
+    if (lightDirty) { paintLight(); lightDirty = false; }
+    place();
+    const o = floors.find((s) => s.x > 0.3); lamp.intensity = o ? lamp.userData.night * 26 * o.x : 0; if (o) { lamp.position.set(o.g.position.x + 13.7, o.g.position.y + 9, o.g.position.z - 6); }
+    gl.render(scene, cam); onFrame?.(anchors(), built);
+    if (busy) kick(); else last = 0;
+  }
+  world.add(lamp);
+  const run = () => { if (live || !ready || !seen) return; live = true; last = 0; kick(); };
+  function kick() { if (!raf && live) raf = requestAnimationFrame(tick); }
+
+  // ---- pointer: drag turns the model, a tap pulls a storey out ----
+  const ray = new Raycaster(), ndc = new Vector2(); let down = null, moved = 0, tilted = false;
+  function hit(e) {
+    const b = canvas.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(ndc, cam); let best = null;
+    floors.forEach((f, i) => { const m = [f.g.children[0], f.g.children[2]]; if (f.screen.visible) m.push(f.pic); for (const h of ray.intersectObjects(m, false)) if (!best || h.distance < best.d) best = { d: h.distance, i, screen: h.object === f.pic }; }); return best;
+  }
+  canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; spin = 0; if (e.pointerType === "mouse") canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", (e) => {
+    if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy); if (moved < 5) return; azT -= dx * 0.0062; if (e.pointerType === "mouse") { tilted = true; elT = clamp(elT + dy * 0.003, rad(8), rad(62)); } spin = (-dx * 0.0062) / Math.max(0.008, (performance.now() - down.t) / 1000); down = { x: e.clientX, y: e.clientY, t: performance.now() }; canvas.dataset.drag = ""; kick(); return; }
+    if (e.pointerType !== "mouse" || built < 1) return; const h = hit(e), i = h ? h.i : -1; canvas.style.cursor = h ? "pointer" : "grab"; if (i !== hovered) { hovered = i; onHover?.(i); kick(); }
+  });
+  const up = (e) => { if (!down) return; const tap = moved < 6; down = null; delete canvas.dataset.drag; if (performance.now() - (last || 0) > 80) spin = 0; spin = clamp(spin, -2.4, 2.4); if (tap && e.type === "pointerup") { spin = 0; const h = hit(e); if (h) (h.screen ? onGo?.(h.i) : api.open(h.i === opened ? -1 : h.i)); } kick(); };
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("pointerleave", () => { if (hovered >= 0) { hovered = -1; onHover?.(-1); kick(); } });
+
+  const api = {
+    /** pulls storey i out (0 = ground, -1 = close) */
+    open(i) { if (i === opened) return; opened = i; if (!tilted) elT = i < 0 ? HOME.el : rad(33); const f = floors[i]; if (f && f.x < 0.15) aim(f, azT); if (f && !f.asked && screens[i]) { f.asked = true; loader.load(screens[i], (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; const a = t.image.width / t.image.height; if (a < 1.6) { t.repeat.y = a / 1.6; t.offset.y = (1 - t.repeat.y) * 0.85; } f.pic.material.map = t; f.pic.material.color.set("#fff"); f.pic.material.needsUpdate = true; kick(); }); } if (f && !f.dressed && rooms?.[i]) { f.dressed = true; loader.load(rooms[i], (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; const m = f.g.children[1].material; m.map = t; m.color.set("#fff"); kick(); }); } onOpen?.(i); kick(); },
+    hover(i) { hovered = i; kick(); },
+    time(h, now = false) { hourT = h; if (now) { hour = h; lightDirty = true; } kick(); },
+    turn(a) { azT = HOME.az + a; kick(); }, nudge(a) { azT += a; kick(); },
+    /** renders one exact moment and returns it as a picture; used by tools/pictures */
+    pose(o, type = "image/webp") { live = true; built = o.built ?? 1; opened = o.open ?? -1; az = azT = o.az ?? HOME.az; if (floors[opened]) aim(floors[opened], az); el = elT = o.el ?? HOME.el; hour = hourT = o.hour ?? 15.5; floors.forEach((f, i) => { f.x = f.glow = i === opened ? 1 : 0; }); if (raf) cancelAnimationFrame(raf); lightDirty = true; paintLight(); lightDirty = false; place(); gl.render(scene, cam); return canvas.toDataURL(type, 0.9); },
+    resize() { const b = canvas.getBoundingClientRect(); if (!b.width) return; W = b.width; H = b.height; box = layout(W, H); gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 2 : 1.75)); gl.setSize(W, H, false); kick(); },
+    skip() { built = 1; kick(); }, pause() { seen = live = false; if (raf) cancelAnimationFrame(raf); raf = 0; }, resume() { seen = true; run(); }, get built() { return built; }, get opened() { return opened; }, info: gl.info,
+  };
+  // shaders are prepared first, so that the storeys do not start rising with a hitch
+  api.resize(); const go = () => { ready = true; run(); }; gl.compileAsync(scene, cam).then(go, go); return api;
+}
