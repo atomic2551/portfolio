@@ -1464,6 +1464,13 @@ export const intro = {
   lost: [10, 8, 9],
 };
 
+// The farewell: the same crew spells the word; the owner adds the rest of the name with one click.
+export const thanks = {
+  title: ["Tashrifingiz uchun rahmat", "Thank you for visiting", "Спасибо, что заглянули"],
+  text: ["Boshida saytni chizgan jamoa xayrlashgani keldi. Ularga tegib ko‘ring, qochib ketadi.", "“Rahmat” means “thank you” in Uzbek, and my name begins with it. Touch the crew and it scatters.", "«Rahmat» по-узбекски — «спасибо», с него начинается моё имя. Коснитесь команды — разбежится."],
+  you: ["Siz", "You", "Вы"],
+};
+
 export const footer = {
   made: [
     "Bu sayt ham vibe coding bilan qurilgan. Bino maketi ArchiVision rejasidan, personajlar va o‘yinlar o‘z loyihalarimdan olingan.",

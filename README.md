@@ -27,6 +27,8 @@ The site is an 8-storey building with a 5-storey security block next to it. The 
 
 **Kirish animatsiyasi:** `src/intro.js`, matni `content.mjs` dagi `intro` da. Har bir brauzerda bir marta ko‘rinadi; sahifa oxiridagi "Ochilishini qayta ko‘rish" tugmasi uni takrorlaydi.
 
+**Yakun (RAHMAT → RAHMATJON):** `src/app.js` dagi "the farewell" qismi, matni `content.mjs` dagi `thanks` da.
+
 **Yangi yil bezagi** (qor, chiroqlar, archa) har yili 18-dekabrdan 14-yanvargacha o‘zi yoqiladi. Sanalar `src/app.js` dagi `festive` qatorida.
 
 | Joy | Nima |

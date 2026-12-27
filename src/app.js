@@ -99,7 +99,7 @@ $("#replay").addEventListener("click", async () => { if (still || opening) retur
 // ---- header, menu, the lift ----
 const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
 burger.addEventListener("click", () => menu(!nav.classList.contains("open"))); nav.addEventListener("click", () => menu(false)); addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
-const stops = $$("#lift a"), spots = $$("main > section[id]"), mark = (id) => { for (const a of [...stops, ...$$("a", nav)]) a.toggleAttribute("aria-current", a.hash === "#" + id); $("#lift").classList.toggle("in", id !== "top"); };
+const stops = $$("#lift a"), spots = $$("main > section[id]"), mark = (id) => { for (const a of [...stops, ...$$("a", nav)]) a.toggleAttribute("aria-current", a.hash === "#" + id); $("#lift").classList.toggle("in", id !== "top" && id !== "thanks"); };
 { const cabin = $("#lift .cabin"), rooms = stops.map((a) => $(a.hash)); let asked = false; const ride = () => { asked = false; const mid = innerHeight * 0.45, r = rooms.map((e) => e.getBoundingClientRect()); let k = -1; r.forEach((b, i) => { if (b.top <= mid) k = i; }); const f = k < 0 ? 0 : Math.min(1, (mid - r[k].top) / r[k].height); cabin.style.opacity = k < 0 ? 0 : 1; cabin.style.transform = `translateY(${Math.max(0, k + (k < rooms.length - 1 ? Math.max(0, f * 6 - 5) : 0)) * 42}px)`; }; addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(ride); } }, { passive: true }); ride(); }
 { const io = new IntersectionObserver((x) => x.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: "-45% 0px -54% 0px" }); spots.forEach((s) => io.observe(s)); }
 
@@ -248,6 +248,37 @@ function actor(box) {
   copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(msg.value); } catch { msg.select(); document.execCommand("copy"); } const t = copy.textContent; copy.textContent = copy.dataset.done; await wait(1600); copy.textContent = t; });
   const v = $(".door video"), wave = (name) => { if (still) return; if (!v.src) v.src = v.dataset.src; const [a, len] = D.say.clips.me[name]; v.currentTime = a + 0.02; v.play().catch(() => {}); clearTimeout(wave.t); wave.t = setTimeout(() => v.pause(), len * 1000 - 100); };
   let greeted = false; watch($(".door"), async (on) => { if (!on || greeted) return; greeted = true; $(".door").classList.add("open"); await wait(still ? 0 : 750); wave("hello"); }, 0.5); $(".door").addEventListener("click", () => wave(Math.random() < 0.5 ? "thumb" : "hello"));
+}
+
+// ---- the farewell: the crew of the opening spells "RAHMAT" (thank you), the owner clicks and it becomes the name ----
+const INKS = ["#0d7a86", "#2467d8", "#e2552d", "#7a4fd0", "#17845a", "#d4387a", "#b0561a", "#3a4fc4"], ARROW = "M3 2l6.4 19 3.1-7.8L20.6 10z", smooth = "cubic-bezier(.6,0,.2,1)";
+const hand = (name, color, boss) => { const e = el("div", { className: "cur" + (boss ? " boss" : ""), innerHTML: `<svg viewBox="0 0 24 24"><path d="${ARROW}" stroke-linejoin="round"/></svg><span></span>` }); e.style.setProperty("--c", color); $("span", e).append(...(boss ? [el("img", { src: `${D.up}assets/img/photo-160.webp`, alt: "" })] : []), name); return e; };
+const glide = (e, from, to, ms, ease = smooth) => e.animate([{ transform: `translate(${from[0]}px,${from[1]}px)` }, { transform: `translate(${(from[0] + to[0]) / 2 + (to[1] - from[1]) * 0.18}px,${(from[1] + to[1]) / 2 - (to[0] - from[0]) * 0.12}px)`, offset: 0.55 }, { transform: `translate(${to[0]}px,${to[1]}px)` }], { duration: ms, easing: ease, fill: "forwards" }).finished;
+{
+  const box = $("#thanks"), cv = $("canvas", box), g = cv.getContext("2d"), shape = new Path2D(ARROW), me = hand(D.you, "#ffb43a"); let W = 0, H = 0, dots = [], shift = 0, shiftTo = 0, raf = 0, last = 0, mouse = null, act = 0, size = 16, joint = 0, hit = [0, 0], since = 0, spread = 0; const paint = $(".paint", box); me.style.opacity = 0; me.style.zIndex = 3; box.append(me); box.classList.add("bare");
+  /** places a cursor on every cell of the letters */
+  function spell() {
+    W = box.clientWidth; H = box.clientHeight; const q = Math.min(2, devicePixelRatio || 1); cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);
+    const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true }); c.width = W; c.height = H; const two = W < 700, word = two ? "RAHMAT" : "RAHMATJON"; let px = 400; do { px -= 4; x.font = `800 ${px}px Onest, sans-serif`; } while (x.measureText(word).width > W * (W > 1200 ? 0.8 : 0.88) || px > H * 0.52); x.textBaseline = "middle"; const full = x.measureText(word).width, x0 = (W - full) / 2, y0 = H * (two ? 0.3 : 0.42), y1 = y0 + px * 0.98, bottom = two ? y1 : y0; joint = two ? W * 0.62 : x0 + x.measureText("RAHMAT").width; shift = shiftTo = two ? 0 : (x0 + full - joint) / 2; x.fillText(word, x0, y0); if (two) x.fillText("JON", (W - x.measureText("JON").width) / 2, y1); // a phone gets two lines
+    const d = x.getImageData(0, 0, W, H).data, step = Math.max(6.2, px / 15.5); size = step * 1.5; const old = dots; dots = []; for (let r = 0, yy = y0 - px * 0.42; yy < bottom + px * 0.42; yy += step, r++) for (let xx = x0 + (r % 2 ? step / 2 : 0); xx < x0 + full; xx += step) if (d[(Math.round(yy) * W + Math.round(xx)) * 4 + 3] > 120) { const own = two ? yy > (y0 + y1) / 2 : xx > joint || (xx > joint - px * 0.09 && yy > y0 + px * 0.05), s = Math.floor(Math.random() * 4), p = old[dots.length]; dots.push({ tx: xx, ty: yy, own, x: p?.x ?? (s === 0 ? -40 : s === 1 ? W + 40 : Math.random() * W), y: p?.y ?? (s === 2 ? -40 : s === 3 ? H + 40 : Math.random() * H), vx: 0, vy: 0, wait: Math.random() * 1.3, c: own ? "#ffb43a" : INKS[Math.floor(Math.random() * 8)], a: Math.random() * 6.28 }); }
+    if (act === 2 || still) shift = shiftTo = 0; if (still) for (const p of dots) { p.x = p.tx; p.y = p.ty; p.wait = 0; }
+  }
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.033, last ? (t - last) / 1000 : 0.016); last = t; let busy = Math.abs(shiftTo - shift) > 0.3; shift += (shiftTo - shift) * (1 - Math.exp(-4 * dt)); g.clearRect(0, 0, W, H); const k = size / 22, far = Math.hypot(W, H); if (act === 2 && spread < far) { const q = still ? 1 : Math.min(1, (t - since) / 1250); spread = far * (q * q * (3 - 2 * q)); paint.style.clipPath = `circle(${spread}px at ${hit[0]}px ${hit[1]}px)`; busy = true; }
+    for (const p of dots) {
+      if (p.own && act < 2) continue; if (p.wait > 0) { p.wait -= dt; busy = true; continue; } const dx = p.tx + shift - p.x, dy = p.ty - p.y; let ax = dx * 26 - p.vx * 8.6, ay = dy * 26 - p.vy * 8.6; if (mouse) { const mx = p.x - mouse[0], my = p.y - mouse[1], m = Math.hypot(mx, my) || 1, R = W < 700 ? 70 : 115; if (m < R) { const f = (1 - m / R) * 5200; ax += (mx / m) * f; ay += (my / m) * f; } }
+      p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt; const v = Math.hypot(p.vx, p.vy); if (v > 2.5) busy = true; g.save(); g.translate(p.x, p.y); if (v > 60) g.rotate(Math.min(1, (v - 60) / 300) * (Math.atan2(p.vy, p.vx) + 2.2)); g.scale(k, k); g.translate(-9, -9); const night = act === 2 && Math.hypot(p.x - hit[0], p.y - hit[1]) < spread; g.fillStyle = night && !p.own ? "#fff" : p.c; g.fill(shape); if (!night) { g.lineWidth = 1.6; g.strokeStyle = "#fff"; g.stroke(shape); } g.restore();
+    }
+    if (busy || (mouse && act)) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  const kick = () => { raf ||= requestAnimationFrame(frame); };
+  async function farewell() {
+    if (act) return; act = 1; await document.fonts.load("800 80px Onest", "RAHMATJON").catch(() => {}); spell(); kick(); await wait(still ? 0 : 2500); const at = W < 700 ? [W * 0.56, H * 0.46] : [joint + shift + (W - joint) * 0.34, H * 0.42], boss = hand(D.name.split(" ").at(D.lang === "uz" ? -1 : 0), "#ffb43a", true); hit = at;
+    if (!still) { box.append(boss); await glide(boss, [W + 60, H * 0.8], at, 1100); await wait(180); boss.animate([{ scale: 1 }, { scale: 0.85 }, { scale: 1 }], { duration: 240 }); }
+    act = 2; if (!still) for (const p of dots) if (p.own) { p.x = at[0]; p.y = at[1]; const a = Math.random() * 6.28, v = 500 + Math.random() * 900; p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v; p.wait = 0; } shiftTo = 0; since = performance.now(); kick(); setTimeout(() => box.classList.remove("bare"), still ? 0 : 850); if (!still) { await wait(500); await glide(boss, at, [W * 0.9, -140], 1000); boss.remove(); }
+  }
+  watch(box, (on) => { if (on) farewell(); }, 0.45); new ResizeObserver(() => { if (act && box.clientWidth !== W) { spell(); kick(); } }).observe(box);
+  const move = (e) => { const b = box.getBoundingClientRect(); mouse = [e.clientX - b.left, e.clientY - b.top]; if (e.pointerType === "mouse" && act === 2) { me.style.opacity = 1; me.style.transform = `translate(${mouse[0]}px,${mouse[1]}px)`; } if (act) kick(); }; box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move); for (const n of ["pointerleave", "pointercancel"]) box.addEventListener(n, () => { mouse = null; me.style.opacity = 0; if (act) kick(); });
 }
 
 // ---- full-size pictures ----

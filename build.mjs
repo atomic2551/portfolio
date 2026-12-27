@@ -1,7 +1,7 @@
 // Builds index.html (Uzbek), en/index.html and ru/index.html from src/content.mjs. No packages needed: node build.mjs
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { about, block, contact, facts, footer, how, intro, more, person, projects, skills, ui } from "./src/content.mjs";
+import { about, block, contact, facts, footer, how, intro, more, person, projects, skills, thanks, ui } from "./src/content.mjs";
 import { covers, icons, mark, notebook, pieces, planDrawing, planLines, roomBox } from "./src/drawings.mjs";
 
 const LANGS = ["uz", "en", "ru"], read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
@@ -136,9 +136,10 @@ ${unit(qalqon, `<p class="links"><small>${T(ui.privateCode)}</small></p>`, sms(q
 <label for="msg">${T(contact.message)}</label><textarea id="msg" name="text" rows="3">${T(contact.topics[0][1])}</textarea>
 <p class="acts" style="margin-top:0"><button class="btn main" type="submit">${ic("send")}${T(contact.send)}</button><a class="btn line" id="mail" href="mailto:${person.email}">${T(contact.mail)}</a><button class="btn quiet" type="button" id="copy" data-done="${T(contact.copied)}">${T(contact.copy)}</button></p></form>
 <div class="ways">${ways.map(([k, v, u]) => `<a href="${u}"${out(u)}><span>${T(contact.labels[k])}</span><b>${esc(v)}</b></a>`).join("")}</div></div></div></section>
+<section class="thanks" id="thanks"><i class="paint"></i><canvas role="img" aria-label="RAHMATJON"></canvas><div class="wrap"><h2>${T(thanks.title)}</h2><p>${T(thanks.text)}</p></div></section>
 <footer class="foot"><div class="wrap"><p>${T(footer.made)}</p><span><a href="https://github.com/${person.github}/portfolio" target="_blank" rel="noopener">${T(footer.source)}</a></span><button type="button" id="replay">${T(footer.replay)}</button><a href="#top">${T(footer.top)}</a></div></footer>`;
 
-  const data = { up, lang, ver: ver.tower, verIntro: ver.intro, intro: { ...Object.fromEntries(Object.entries(intro).map(([k, v]) => [k, k === "crew" ? v.map(t) : t(v)])), boss: t(person.name).split(" ").at(L ? 0 : -1) }, name: t(person.name), sign: "RAHMATJON", sheet: { name: t(person.name), sheet: t(ui.sheet), year: "2026", no: floorName(8) }, screens: ["me", "photo", "yotoqxona", "savdo", "kernella", "nazoratchi-kassa", "sayroq", "av-living"].concat(["s1", "s2", "s3", "s4", "s5"]).map((n) => (n === "me" ? `${up}assets/sayroq/me.webp` : `${up}assets/img/${n}-${sizes[n].widths.at(-1)}.webp`)), rooms: projects[0].rooms.map(t),
+  const data = { up, lang, you: t(thanks.you), ver: ver.tower, verIntro: ver.intro, intro: { ...Object.fromEntries(Object.entries(intro).map(([k, v]) => [k, k === "crew" ? v.map(t) : t(v)])), boss: t(person.name).split(" ").at(L ? 0 : -1) }, name: t(person.name), sign: "RAHMATJON", sheet: { name: t(person.name), sheet: t(ui.sheet), year: "2026", no: floorName(8) }, screens: ["me", "photo", "yotoqxona", "savdo", "kernella", "nazoratchi-kassa", "sayroq", "av-living"].concat(["s1", "s2", "s3", "s4", "s5"]).map((n) => (n === "me" ? `${up}assets/sayroq/me.webp` : `${up}assets/img/${n}-${sizes[n].widths.at(-1)}.webp`)), rooms: projects[0].rooms.map(t),
     say: { ...Object.fromEntries(Object.entries(projects[1].play).map(([k, v]) => [k, t(v)])), langs: projects[1].langs.map((x) => ({ ...x, name: t(x.name), note: t(x.note) })), clips: JSON.parse(read("./src/clips.json")) }, pieces,
     till: { stock: projects[2].stock.map(([id, n, q, u, p, l]) => [id, t(n), q, t(projects[2].units[u]), p, l]), dishes: projects[2].dishes.map(([id, n, p, r, h]) => [t(n), p, r, h]), low: t(projects[2].play.low), out: t(projects[2].play.out), short: t(projects[2].play.short) },
     sms: { ...Object.fromEntries(["right", "wrong", "wrongSafe", "safe", "care", "danger", "clean", "ask"].map((k) => [k, t(qalqon.play[k])])), list: qalqon.play.sms.map((x) => [t(x.text), L === 1 ? x.gloss : "", x.scam, x.score, x.why.map(([w, s]) => [w, t(s)])]) },

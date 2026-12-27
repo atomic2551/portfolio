@@ -653,6 +653,15 @@ h4 { margin: 0 0 18px; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.18; l
   .ways { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---- the farewell ---- */
+.thanks { position: relative; overflow: hidden; height: min(100svh, 760px); --paint: linear-gradient(var(--sky-a), var(--sky-b)); color: #0b4a55; border-top: 14px solid var(--bg); background: linear-gradient(rgb(11 90 102 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgb(11 90 102 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px, #edf4f3; }
+.thanks > .paint { position: absolute; inset: 0; background: var(--paint); } .thanks.bare > .paint { clip-path: circle(0 at 50% 50%); }
+.thanks canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.thanks .wrap { position: absolute; inset: auto 0 clamp(36px, 8vh, 76px); text-align: center; color: #fff; transition: opacity 0.7s, transform 0.7s; pointer-events: none; }
+.thanks.bare .wrap { opacity: 0; transform: translateY(24px); } .thanks p { margin: 12px auto 0; max-width: 34em; font-size: 18px; }
+.thanks h2 { font-size: clamp(28px, 3.6vw, 46px); }
+@media (hover: hover) { .thanks:not(.bare) canvas { cursor: none; } }
+
 /* ---- the lift: where you are in the building (wide screens) ---- */
 .lift { display: none; }
 @media (min-width: 1400px) and (min-height: 620px) {
