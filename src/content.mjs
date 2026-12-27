@@ -19,9 +19,9 @@ export const ui = {
     "Rahmatjon Boboqulov: vibe coder, full-stack и мобильный разработчик",
   ],
   description: [
-    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 13 ta loyiha, beshtasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
-    "I build web, Android, Telegram and 3D apps with AI agents. 13 projects, five of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
-    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 13 проектов, пять можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
+    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 17 ta loyiha, yettitasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
+    "I build web, Android, Telegram and 3D apps with AI agents. 17 projects, seven of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
+    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 17 проектов, семь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
   ],
   skip: ["Asosiy qismga o‘tish", "Skip to content", "К содержанию"],
   nav: {
@@ -66,15 +66,17 @@ export const ui = {
     "Вращайте, открывайте этажи, двигайте солнце",
   ],
   towerLabel: [
-    "8 qavatli binoning 3D maketi. Qavatlar ro‘yxati yonida.",
-    "3D model of an 8-storey building. The list of floors is next to it.",
-    "3D-макет восьмиэтажного здания. Список этажей рядом.",
+    "8 qavatli bino va 5 qavatli xavfsizlik blokining 3D maketi. Qavatlar ro‘yxati yonida.",
+    "3D model of an 8-storey building with a 5-storey security block. The list of floors is next to it.",
+    "3D-макет восьмиэтажного здания и пятиэтажного блока безопасности. Список этажей рядом.",
   ],
-  sheet: ["Portfolio, 13 loyiha", "Portfolio, 13 projects", "Портфолио, 13 проектов"],
+  sheet: ["Portfolio, 17 loyiha", "Portfolio, 17 projects", "Портфолио, 17 проектов"],
   sun: ["Kun vaqti", "Time of day", "Время суток"],
   openFloor: ["Loyihaga o‘tish", "Go to the project", "Перейти к проекту"],
   floor: ["{n}-qavat", "Floor {n}", "{n}-й этаж"],
   floors: ["Qavatlar", "Floors", "Этажи"],
+  fresh: ["yangi", "new", "новое"],
+  going: ["yo‘lda", "in progress", "в работе"],
   done: ["Tayyor", "Finished", "Готов"],
   wip: ["Hozircha davom etmoqda", "In progress", "Пока в работе"],
   vibe: ["Vibe coded", "Vibe coded", "Vibe coded"],
@@ -116,9 +118,9 @@ export const facts = {
     [
       ["Tajriba", "Experience", "Опыт"],
       [
-        "2 yildan ortiq vibe coding, 13 ta loyiha",
-        "2+ years of vibe coding, 13 projects",
-        "Более 2 лет vibe coding, 13 проектов",
+        "2 yildan ortiq vibe coding, 17 ta loyiha",
+        "2+ years of vibe coding, 17 projects",
+        "Более 2 лет vibe coding, 17 проектов",
       ],
     ],
     [
@@ -142,16 +144,16 @@ export const facts = {
       to: "#savdo",
     },
     {
-      big: ["1 149", "1,149", "1 149"],
-      text: ["avtomatik test 6 ta loyihaning kodida", "automated tests in the code of 6 projects", "автотестов в коде 6 проектов"],
+      big: ["1 810", "1,810", "1 810"],
+      text: ["avtomatik test 8 ta loyihaning kodida", "automated tests in the code of 8 projects", "автотестов в коде 8 проектов"],
       to: "#how",
     },
     {
-      big: "2",
+      big: "4",
       text: [
-        "loyiha internetda ishlab turibdi: ArchiVision va Kernella",
-        "projects are online right now: ArchiVision and Kernella",
-        "проекта работают в сети: ArchiVision и Kernella",
+        "loyiha internetda ochiq: ArchiVision, Kernella, AI SOC Analyzer va xaridor kabineti",
+        "projects are open online: ArchiVision, Kernella, AI SOC Analyzer and the buyer’s order page",
+        "проекта открыты в сети: ArchiVision, Kernella, AI SOC Analyzer и кабинет покупателя",
       ],
       to: "#archivision",
     },
@@ -232,16 +234,18 @@ export const how = {
     ],
   ],
   testsTitle: [
-    "Texnik nazorat raqamlarda: 1 149 ta avtomatik test",
-    "The inspection in numbers: 1,149 automated tests",
-    "Технадзор в цифрах: 1 149 автотестов",
+    "Texnik nazorat raqamlarda: 1 810 ta avtomatik test",
+    "The inspection in numbers: 1,810 automated tests",
+    "Технадзор в цифрах: 1 810 автотестов",
   ],
   testsNote: [
-    "2026-yil 25-dekabr holatiga, har loyihaning o‘z testlari sanalgan.",
-    "As of 25 December 2026, counted in each project’s own test suite.",
-    "На 25 декабря 2026 года, посчитаны собственные тесты каждого проекта.",
+    "2026-yil dekabr holatiga, har loyihaning o‘z testlari sanalgan.",
+    "As of December 2026, counted in each project’s own test suite.",
+    "На декабрь 2026 года, посчитаны собственные тесты каждого проекта.",
   ],
-  tests: [["Kernella", 783], ["Sayroq", 110], ["ArchiVision", 85], ["Mening Yotoqxonam", 78], ["SAVDO HISOB", 47], ["Nazoratchi", 46]],
+  tests: [["Kernella", 783],
+    ["AI SOC Analyzer", 594], ["Sayroq", 110], ["ArchiVision", 85], ["Mening Yotoqxonam", 78],
+    ["QALQON", 67], ["SAVDO HISOB", 47], ["Nazoratchi", 46]],
   toolsTitle: ["Ish qurollari", "Tools", "Инструменты"],
   tools: ["Claude Code", "OpenAI Codex", "Gemini API", "Prompt engineering", "AGENTS.md", "Git", "GitHub Actions", "pytest", "JUnit", "Playwright"],
 };
@@ -862,20 +866,183 @@ export const projects = [
   },
 ];
 
-export const more = {
-  floor: 3,
-  short: ["yana 8 ta loyiha", "8 more projects", "ещё 8 проектов"],
-  name: ["Boshqa ishlar", "Other work", "Другие работы"],
-  title: ["Yana sakkizta loyiha", "Eight more projects", "Ещё восемь проектов"],
-  text: [
-    "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
-    "Some are finished, some are still going. Where the code is open, it is on GitHub.",
-    "Есть готовые, есть те, что ещё в работе. Открытый код — на GitHub.",
+// The second building: everything about security. Storeys are counted S1…S5; the first two entries can be tried, the rest are cards.
+export const block = {
+  name: ["Xavfsizlik bloki", "Security block", "Блок безопасности"],
+  claim: [
+    "Hujumni topadigan va firibgardan saqlaydigan ishlarim",
+    "Work that finds attacks and protects from scams",
+    "Проекты, которые находят атаки и защищают от мошенников",
   ],
-  code: ["GitHub’da ko‘rish", "View on GitHub", "Смотреть на GitHub"],
-  items: [
+  text: [
+    "Ikkinchi yo‘nalishim kiberxavfsizlik. Bu yo‘nalishdagi besh ishim alohida binoda, asosiy bino bilan ko‘prik orqali ulangan.",
+    "My second track is cybersecurity. My five works in it have a building of their own, joined to the main one by a bridge.",
+    "Моё второе направление — кибербезопасность. Пять моих работ стоят в отдельном здании, соединённом с главным мостом.",
+  ],
+  soc: {
+    name: "AI SOC Analyzer",
+    id: "soc-analyzer",
+    floor: 5,
+    fresh: true,
+    short: ["hujumlarni topadi", "finds attacks", "находит атаки"],
+    status: "done",
+    claim: ["Hujum qayerdan boshlanganini ko‘rsatadi", "Shows where an attack began", "Показывает, откуда началась атака"],
+    text: [
+      "Windows jurnalini o‘qiydi, shubhali dasturlar zanjirini topadi va har bir xulosani dalili bilan tushuntiradi. Ma’lumot kompyuterning o‘zida qoladi.",
+      "It reads the Windows log, finds suspicious chains of programs and explains every conclusion with evidence. The data stays on the computer.",
+      "Читает журнал Windows, находит подозрительные цепочки программ и объясняет каждый вывод с доказательствами. Данные остаются на компьютере.",
+    ],
+    numbers: [
+      ["594", ["avtomatik test", "automated tests", "автотеста"]],
+      [["10 000", "10,000", "10 000"], ["haqiqiy Windows hodisasida tekshirilgan", "real Windows events checked", "реальных событий Windows проверено"]],
+      ["7", ["aniqlash qoidasi", "detection rules", "правил обнаружения"]],
+      ["1.0.0", ["hozirgi versiya", "current version", "текущая версия"]],
+    ],
+    // the sample attack that ships with the project: program, time, what happened, and why it was flagged
+    play: {
+      title: ["Word hujjati ochildi. Keyin nima bo‘ldi?", "A Word document was opened. What happened next?", "Открыли документ Word. Что было дальше?"],
+      steps: [
+        ["explorer.exe", "10:00:00", ["Foydalanuvchining ish stoli", "The user’s desktop", "Рабочий стол пользователя"]],
+        ["WINWORD.EXE", "10:00:30", ["Word hujjati ochildi", "A Word document is opened", "Открыт документ Word"]],
+        ["cmd.exe", "10:00:42", ["Word buyruq oynasini ochdi. Oddiy hujjat bunday qilmaydi.", "Word started a command window. Ordinary documents do not do that.", "Word запустил командную строку. Обычный документ так не делает."], true],
+        ["powershell.exe", "10:00:43", ["Yashirin oyna va kodlangan buyruq", "A hidden window and an encoded command", "Скрытое окно и закодированная команда"], true],
+        ["svchost.exe", "10:01:00", ["Nomi Windows’niki, lekin Temp papkasidan ishga tushgan", "A Windows name, but it runs from the Temp folder", "Имя как у Windows, но запущен из папки Temp"], true],
+        ["whoami.exe", "10:01:01", ["Kompyuterda kim ishlayotganini so‘radi", "Asked who is using this computer", "Спросил, кто работает за компьютером"]],
+      ],
+      watching: ["Kuzatilmoqda", "Watching", "Наблюдение"],
+      level: ["O‘rta xavf", "Medium risk", "Средний риск"],
+      sum: ["{4} ta shubhali belgi {1} ta hodisaga yig‘ildi", "{4} findings joined into {1} incident", "{4} находки собраны в {1} инцидент"],
+      ways: ["Ehtimoliy usullar, MITRE ATT&CK", "Possible techniques, MITRE ATT&CK", "Возможные техники, MITRE ATT&CK"],
+      attack: [
+        ["T1204.002", ["Zararli fayl ochilgan", "Malicious file opened", "Открыт вредоносный файл"]],
+        ["T1059", ["Buyruq oynasi ishlatilgan", "Command window used", "Использована командная строка"]],
+        ["T1036.005", ["Tizim fayli nomiga yashiringan", "Hidden behind a system file name", "Маскировка под системный файл"]],
+      ],
+      who: ["Oxirgi qarorni tahlilchi beradi.", "The analyst has the last word.", "Последнее слово за аналитиком."],
+      again: ["Hujumni qayta ko‘rish", "Replay the attack", "Показать атаку ещё раз"],
+    },
+    points: [
+      [
+        "Kim kimni ishga tushirganini bog‘laydi: haqiqiy jurnaldagi 10 000 hodisa va 3 ta qayta yuklashda tekshirilgan",
+        "Links who started whom: checked on 10,000 events of a real log across three reboots",
+        "Связывает, кто кого запустил: проверено на 10 000 событий реального журнала и трёх перезагрузках",
+      ],
+      [
+        "Topilmalarni bitta hodisaga yig‘adi, vaqt chizig‘i va MITRE ATT&CK v20.1 usullarini ko‘rsatadi",
+        "Joins findings into one incident with a timeline and MITRE ATT&CK v20.1 techniques",
+        "Собирает находки в один инцидент с хронологией и техниками MITRE ATT&CK v20.1",
+      ],
+      [
+        "AI yordamchi faqat shu kompyuterdagi Ollama modeli va u jurnal yozuviga tayanishi shart",
+        "The AI helper is a local Ollama model only, and it must cite the log records",
+        "ИИ-помощник — только локальная модель Ollama, и он обязан ссылаться на записи журнала",
+      ],
+      [
+        "JSON va Markdown hisobot; tahlilchi qarorlari o‘chirib bo‘lmaydigan jurnalda saqlanadi",
+        "JSON and Markdown reports; analyst decisions are kept in an append-only log",
+        "Отчёты в JSON и Markdown; решения аналитика хранятся в неизменяемом журнале",
+      ],
+    ],
+    tags: ["Python 3.13", "Windows Event Log", "MITRE ATT&CK", "SQLite", "Ollama", "Docker", "GitHub Actions"],
+    link: "https://ai-soc-analyzer-demo.onrender.com",
+    demo: ["Jonli demo", "Live demo", "Живое демо"],
+    demoNote: [
+      "Faqat ko‘rish uchun, ma’lumotlar namunaviy. Birinchi ochilish 1 daqiqagacha cho‘zilishi mumkin.",
+      "Read-only, with sample data. The first load can take up to a minute.",
+      "Только просмотр, данные учебные. Первый запуск может занять до минуты.",
+    ],
+    gallery: [
+      ["soc-live", "Hisobot sahifasi (namunaviy ma’lumot)", "Report page (sample data)", "Страница отчёта (учебные данные)"],
+      ["soc-live-2", "Hodisa va dalillar (namunaviy ma’lumot)", "Incident and evidence (sample data)", "Инцидент и доказательства (учебные данные)"],
+    ],
+  },
+  qalqon: {
+    name: "QALQON",
+    id: "qalqon",
+    floor: 4,
+    fresh: true,
+    short: ["firibgardan himoya", "protects from scams", "защита от мошенников"],
+    status: "wip",
+    claim: ["Firibgar xabarni oddiy tilda fosh qiladi", "Exposes scam messages in plain words", "Разоблачает мошеннические сообщения простыми словами"],
+    text: [
+      "Havola, SMS matni yoki APK faylni berasiz. QALQON xavfni 100 ballik shkalada baholaydi va sababini o‘zbekcha tushuntiradi. Faylni hech qachon ishga tushirmaydi.",
+      "Give it a link, the text of an SMS or an APK file. QALQON rates the risk out of 100 and explains why, in Uzbek. It never runs the file.",
+      "Дайте ему ссылку, текст SMS или APK-файл. QALQON оценит риск по шкале до 100 и объяснит причину по-узбекски. Файл он никогда не запускает.",
+    ],
+    // scores and reasons come from the project's own rules (text_rules.yaml and the scoring engine), run on these very messages
+    play: {
+      title: ["Bu xabar rostmi yoki firibgarlikmi?", "Is this message real or a scam?", "Это настоящее сообщение или обман?"],
+      sms: [
+        {
+          text: ["Hurmatli mijoz! Kartangiz bloklandi. Qayta ochish uchun zudlik bilan SMS kodni yuboring.", "Hurmatli mijoz! Kartangiz bloklandi. Qayta ochish uchun zudlik bilan SMS kodni yuboring.", "Уважаемый клиент! Ваша карта заблокирована. Срочно сообщите код из СМС, чтобы открыть её."],
+          gloss: "Dear customer! Your card is blocked. To unblock it, send the SMS code at once.",
+          scam: true,
+          score: 100,
+          why: [
+            [45, ["SMS’dagi tasdiqlash kodini so‘rayapti", "Asks for the confirmation code from an SMS", "Просит код подтверждения из SMS"]],
+            [35, ["“Kartangiz bloklandi” degan aldov", "The “your card is blocked” trick", "Уловка «ваша карта заблокирована»"]],
+            [20, ["Shoshiltirib bosim o‘tkazyapti", "Pressures you to hurry", "Торопит и давит"]],
+          ],
+        },
+        {
+          text: ["Assalomu alaykum! Sizni to‘yimizga taklif etamiz. Joyi va vaqti: Taklifnoma.apk", "Assalomu alaykum! Sizni to‘yimizga taklif etamiz. Joyi va vaqti: Taklifnoma.apk", "Здравствуйте! Приглашение на свадьбу, место и время в файле: Приглашение.apk"],
+          gloss: "Hello! You are invited to our wedding. Place and time: Invitation.apk",
+          scam: true,
+          score: 45,
+          why: [[45, ["To‘y taklifnomasi niqobidagi APK dastur", "An APK app dressed up as a wedding invitation", "APK-программа под видом приглашения на свадьбу"]]],
+        },
+        {
+          text: ["Salom! Ertangi dars soat 10:00 da, 204-xonada. Kitobni olib keling.", "Salom! Ertangi dars soat 10:00 da, 204-xonada. Kitobni olib keling.", "Привет! Завтра занятие в 10:00, аудитория 204. Захвати учебник."],
+          gloss: "Hi! Tomorrow’s class is at 10:00 in room 204. Bring the book.",
+          scam: false,
+          score: 0,
+          why: [],
+        },
+      ],
+      real: ["Rost", "Real", "Настоящее"],
+      scam: ["Firibgarlik", "Scam", "Обман"],
+      right: ["To‘g‘ri topdingiz.", "You got it right.", "Верно."],
+      wrong: ["Bu safar aldandingiz.", "This one fooled you.", "На этот раз вас обманули."],
+      wrongSafe: ["Bu oddiy xabar edi.", "This was an ordinary message.", "Это было обычное сообщение."],
+      safe: ["Xavfsiz ko‘rinadi", "Looks safe", "Похоже, безопасно"],
+      care: ["Ehtiyot bo‘ling", "Be careful", "Будьте осторожны"],
+      danger: ["Xavfli ko‘rinadi", "Looks dangerous", "Похоже, опасно"],
+      clean: ["Shubhali belgi topilmadi", "No suspicious signs found", "Подозрительных признаков нет"],
+      ask: ["Javobingizni tanlang, QALQON ball qo‘yadi.", "Pick an answer and QALQON will give its score.", "Выберите ответ, и QALQON поставит балл."],
+      next: ["Keyingi xabar", "Next message", "Следующее сообщение"],
+      from: ["Notanish raqam", "Unknown number", "Неизвестный номер"],
+      note: ["Ballar QALQON’ning haqiqiy qoidalari bilan hisoblangan.", "The scores were calculated with QALQON’s real rules.", "Баллы рассчитаны настоящими правилами QALQON."],
+    },
+    points: [
+      [
+        "Havola: bank va davlat saytlariga o‘xshatilgan manzillar, almashtirilgan harflar",
+        "Links: addresses that imitate banks and government sites, swapped letters",
+        "Ссылки: адреса, похожие на банки и госуслуги, подменённые буквы",
+      ],
+      [
+        "APK: SMS o‘qish ruxsati, boshqa ilova ustini yopadigan oyna, yashirin yuklanadigan kod",
+        "APK: access to SMS, windows that cover other apps, code loaded in secret",
+        "APK: доступ к SMS, окна поверх других приложений, скрытая загрузка кода",
+      ],
+      [
+        "Telefon raqami, QR-kod va skrinshotdagi matnni ham tekshiradi; Telegram bot va brauzer kengaytmasi bor",
+        "Checks phone numbers, QR codes and text in screenshots too; has a Telegram bot and a browser extension",
+        "Проверяет также номера телефонов, QR-коды и текст на скриншотах; есть Telegram-бот и расширение для браузера",
+      ],
+      [
+        "Yuklangan fayllar 1 soatdan keyin o‘zi o‘chadi",
+        "Uploaded files are deleted after one hour",
+        "Загруженные файлы сами удаляются через час",
+      ],
+    ],
+    tags: ["Python", "FastAPI", "aiogram 3", "PostgreSQL", "Redis", "Androguard", "Next.js", "Docker"],
+  },
+  cards: [
     {
       name: "CloudGuard",
+      floor: 3,
+      id: "cloudguard",
+      short: ["bulutdagi SOC", "SOC in the cloud", "SOC в облаке"],
       status: "wip",
       type: ["Bulutli SOC platformasi", "Cloud SOC platform", "Облачная SOC-платформа"],
       text: [
@@ -884,8 +1051,92 @@ export const more = {
         "Центр мониторинга безопасности для облака: алерты и инциденты, правила детектирования, карта MITRE ATT&CK, аудит-логи, IAM, сетевой и облачный сканер. 22 страницы проверены Playwright.",
       ],
       tags: ["Next.js", "TypeScript", "Spring Boot", "Java", "Python", "Docker", "Playwright"],
-      link: "https://github.com/atomic2551/cloudguard",
+      link: null,
       img: "svg:cloudguard",
+      gallery: [],
+    },
+    {
+      name: "Capri Secure",
+      floor: 2,
+      id: "capri",
+      short: ["ilova auditi", "app audit", "аудит приложения"],
+      status: "done",
+      type: ["Ilova xavfsizligi auditi", "Application security audit", "Аудит безопасности приложения"],
+      text: [
+        "Windows uchun AI desktop ilovasining manba kodi bo‘yicha mustaqil statik xavfsizlik auditi: telemetriya, avto-yangilanish va ruxsatnomalar risklarini aniqlash, maxfiylikni kuchaytiruvchi patchlar, Windows Sandbox’da izolyatsiyalangan testlar.",
+        "Independent static security audit of an AI desktop app for Windows: telemetry, auto-update and permission risks, privacy-hardening patches, isolated tests in Windows Sandbox.",
+        "Независимый статический аудит AI-приложения для Windows: риски телеметрии, автообновлений и разрешений, патчи для приватности, изолированные тесты в Windows Sandbox.",
+      ],
+      tags: ["C#", ".NET", "PowerShell", "Windows Sandbox", "Static analysis"],
+      link: null,
+      img: "svg:capri",
+      gallery: [],
+    },
+    {
+      name: "SOC Portfolio",
+      floor: 1,
+      id: "soc-notes",
+      short: ["o‘quv jurnali", "learning log", "журнал обучения"],
+      status: "wip",
+      type: ["SOC o‘quv jurnali", "SOC learning log", "Журнал обучения SOC"],
+      text: [
+        "Junior SOC Analyst yo‘lidagi konspekt va amaliyotlar: Linux buyruqlari va loglar tahlili, Cyber Kill Chain, veb-hujumlarni (SQLi, XSS) loglardan aniqlash, OverTheWire Bandit 0→15 writeup. Keyingisi — Network Forensics va OSINT.",
+        "Notes and practice on the way to Junior SOC Analyst: Linux commands and log analysis, Cyber Kill Chain, detecting web attacks (SQLi, XSS) in logs, OverTheWire Bandit 0→15 write-up. Next: network forensics and OSINT.",
+        "Конспекты и практика на пути к Junior SOC Analyst: Linux и анализ логов, Cyber Kill Chain, выявление веб-атак (SQLi, XSS) по логам, разбор OverTheWire Bandit 0→15. Далее — Network Forensics и OSINT.",
+      ],
+      tags: ["Linux", "Log analysis", "Kill Chain", "CTF"],
+      link: "https://github.com/atomic2551/soc-portfolio",
+      img: "svg:soc",
+      gallery: [],
+    },
+  ],
+};
+
+export const more = {
+  floor: 3,
+  short: ["yana 7 ta loyiha", "7 more projects", "ещё 7 проектов"],
+  name: ["Boshqa ishlar", "Other work", "Другие работы"],
+  title: ["Yana yettita loyiha", "Seven more projects", "Ещё семь проектов"],
+  text: [
+    "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
+    "Some are finished, some are still going. Where the code is open, it is on GitHub.",
+    "Есть готовые, есть те, что ещё в работе. Открытый код — на GitHub.",
+  ],
+  code: ["GitHub’da ko‘rish", "View on GitHub", "Смотреть на GitHub"],
+  demo: ["Sinab ko‘rish", "Try it", "Попробовать"],
+  items: [
+    {
+      name: ["Xaridor kabineti", "Buyer’s order page", "Кабинет покупателя"],
+      fresh: true,
+      status: "done",
+      type: ["Savdo kompaniyasi uchun prototip", "Prototype for a trading company", "Прототип для торговой компании"],
+      text: [
+        "Savdo kompaniyasining mijozi bitta sahifada ko‘radi: nima topildi, qancha turadi va hozir nima qilish kerak. Buyurtmaning 7 ta holati, kompyuter va telefon uchun.",
+        "A trading company’s customer sees on one page what was found, what it costs and what to do now. Seven states of an order, for computer and phone.",
+        "Клиент торговой компании видит на одной странице, что подобрано, сколько это стоит и что делать сейчас. Семь состояний заказа, для компьютера и телефона.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "GitHub Actions"],
+      demo: "https://atomic2551.github.io/buyer-order-cabinet/",
+      link: "https://github.com/atomic2551/buyer-order-cabinet",
+      img: "order",
+      gallery: [
+        ["order", "Mijoz qaror qabul qiladigan holat (namunaviy ma’lumot)", "The state where the customer decides (sample data)", "Состояние, где решает клиент (учебные данные)"],
+        ["order-2", "Kompyuterda va telefonda", "On a computer and on a phone", "На компьютере и на телефоне"],
+      ],
+    },
+    {
+      name: "MathAI",
+      fresh: true,
+      status: "wip",
+      type: ["6–7-sinf matematikasi", "Maths for grades 6–7", "Математика для 6–7 классов"],
+      text: [
+        "6–7-sinf matematikasini har o‘quvchiga o‘z tezligida o‘rgatadi. AI yechimini alohida dastur qayta hisoblab tekshiradi.",
+        "Teaches grade 6–7 maths at each pupil’s own pace. A separate program recalculates and checks every AI solution.",
+        "Учит математике 6–7 классов в темпе каждого ученика. Решения ИИ пересчитывает и проверяет отдельная программа.",
+      ],
+      tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "SymPy"],
+      link: null,
+      img: "svg:mathai",
       gallery: [],
     },
     {
@@ -914,20 +1165,6 @@ export const more = {
           "Админ: заявки, жильцы и занятость (демо)",
         ],
       ],
-    },
-    {
-      name: "Capri Secure",
-      status: "done",
-      type: ["Ilova xavfsizligi auditi", "Application security audit", "Аудит безопасности приложения"],
-      text: [
-        "Windows uchun AI desktop ilovasining manba kodi bo‘yicha mustaqil statik xavfsizlik auditi: telemetriya, avto-yangilanish va ruxsatnomalar risklarini aniqlash, maxfiylikni kuchaytiruvchi patchlar, Windows Sandbox’da izolyatsiyalangan testlar.",
-        "Independent static security audit of an AI desktop app for Windows: telemetry, auto-update and permission risks, privacy-hardening patches, isolated tests in Windows Sandbox.",
-        "Независимый статический аудит AI-приложения для Windows: риски телеметрии, автообновлений и разрешений, патчи для приватности, изолированные тесты в Windows Sandbox.",
-      ],
-      tags: ["C#", ".NET", "PowerShell", "Windows Sandbox", "Static analysis"],
-      link: null,
-      img: "svg:capri",
-      gallery: [],
     },
     {
       name: "Bulutli texnologiyalar",
@@ -972,20 +1209,6 @@ export const more = {
       gallery: [["skilltrace", "Bosh sahifa: MBTI, IQ, IELTS", "Home: MBTI, IQ, IELTS", "Главная: MBTI, IQ, IELTS"]],
     },
     {
-      name: "SOC Portfolio",
-      status: "wip",
-      type: ["SOC o‘quv jurnali", "SOC learning log", "Журнал обучения SOC"],
-      text: [
-        "Junior SOC Analyst yo‘lidagi konspekt va amaliyotlar: Linux buyruqlari va loglar tahlili, Cyber Kill Chain, veb-hujumlarni (SQLi, XSS) loglardan aniqlash, OverTheWire Bandit 0→15 writeup. Keyingisi — Network Forensics va OSINT.",
-        "Notes and practice on the way to Junior SOC Analyst: Linux commands and log analysis, Cyber Kill Chain, detecting web attacks (SQLi, XSS) in logs, OverTheWire Bandit 0→15 write-up. Next: network forensics and OSINT.",
-        "Конспекты и практика на пути к Junior SOC Analyst: Linux и анализ логов, Cyber Kill Chain, выявление веб-атак (SQLi, XSS) по логам, разбор OverTheWire Bandit 0→15. Далее — Network Forensics и OSINT.",
-      ],
-      tags: ["Linux", "Log analysis", "Kill Chain", "CTF"],
-      link: "https://github.com/atomic2551/soc-portfolio",
-      img: "svg:soc",
-      gallery: [],
-    },
-    {
       name: "Talim",
       status: "wip",
       type: ["O‘quv markazlari uchun ilova", "App for learning centers", "Приложение для учебных центров"],
@@ -999,6 +1222,29 @@ export const more = {
       img: "svg:talim",
       gallery: [],
     },
+  ],
+};
+
+// The skills for Claude: folder name (also the picture, sk-<name>), title, what it gives.
+export const skills = {
+  title: ["Claude uchun 11 ta skill", "11 skills for Claude", "11 навыков для Claude"],
+  text: [
+    "Har biri bitta ishni bajaradi: ro‘yxatni berasiz, tayyor hujjat olasiz. Rasmlar skill’larning namunaviy natijasi.",
+    "Each does one job: give it a list and get a finished document. The pictures show sample results.",
+    "Каждый делает одно дело: даёте список — получаете готовый документ. На картинках — примеры результата.",
+  ],
+  items: [
+    ["exam-maker", ["Imtihon variantlari", "Exam variants", "Варианты экзамена"], ["Savollardan A, B, C variant, kalit va avtomatik baholash", "A, B, C versions of your questions, a key and grading", "Варианты A, B, C, ключ и автопроверка"]],
+    ["debt-tracker", ["Qarz hisobi", "Debt tracker", "Учёт долгов"], ["Aniq qoldiq, kechikkanlar va eslatma xatlari", "Exact balances, overdue bills and reminders", "Точные остатки, просрочка и напоминания"]],
+    ["mcp-config-audit", ["MCP sozlamalari auditi", "MCP config audit", "Аудит настроек MCP"], ["Faylda qolgan maxfiy kalit va xavfli sozlamalar", "Secrets left in the file and risky settings", "Забытые в файле ключи и рискованные настройки"]],
+    ["puzzle-maker", ["Krossvord va so‘z topish", "Crosswords and word search", "Кроссворды и филворды"], ["Javoblari bilan, chop etishga tayyor", "With answers, ready to print", "С ответами, готовы к печати"]],
+    ["flashcard-maker", ["So‘z kartalari", "Flashcards", "Карточки слов"], ["Chop etiladigan kartalar va Anki fayli", "Printable cards and an Anki file", "Карточки для печати и файл Anki"]],
+    ["day-planner", ["Kun rejasi", "Day plan", "План дня"], ["Ishlarni bo‘sh vaqtga joylaydi, ulgurmaydiganini oldindan aytadi", "Fits tasks into free time and warns early", "Раскладывает дела по свободному времени и заранее предупреждает"]],
+    ["application-tracker", ["Arizalar kuzatuvi", "Application tracker", "Трекер откликов"], ["Bugun kimga yozish kerak va tayyor xat", "Whom to write to today, with a draft", "Кому написать сегодня и готовый черновик"]],
+    ["interview-scorecards", ["Suhbat baholari", "Interview scorecards", "Оценки собеседований"], ["Kim nimani baholamagan, qayerda fikrlar ajralgan", "What nobody scored and where opinions differ", "Что никто не оценил и где мнения разошлись"]],
+    ["onboarding-check", ["Yangi xodimga tayyorlik", "Onboarding check", "Готовность к новичку"], ["Birinchi ish kunigacha nima qilinmagan", "What is still open before day one", "Что не готово к первому дню"]],
+    ["freight-emissions", ["Yuk tashishdagi CO₂", "Freight emissions", "CO₂ от перевозок"], ["Og‘irlik, masofa va transport turi bo‘yicha hisob", "By weight, distance and kind of transport", "По весу, расстоянию и виду транспорта"]],
+    ["paperback-preflight", ["Kitobni chop etishga tekshirish", "Paperback preflight", "Проверка книги к печати"], ["Amazon KDP o‘lchamlari va PDF xatolari", "Amazon KDP sizes and PDF errors", "Размеры Amazon KDP и ошибки в PDF"]],
   ],
 };
 
@@ -1056,14 +1302,14 @@ export const about = {
     [
       ["Veb va 3D", "Web and 3D", "Веб и 3D"],
       "React, TypeScript, JavaScript, Next.js, Three.js, React Three Fiber, Vite, Tailwind",
-      "ArchiVision, Kernella, CloudGuard",
+      "ArchiVision, Kernella, CloudGuard, QALQON",
     ],
     [
       ["Mobil", "Mobile", "Мобильные"],
       "Kotlin, Jetpack Compose, Material 3, MVVM, Room, DataStore, Retrofit, Flutter, Dart, Capacitor",
       "SAVDO HISOB, Sayroq, Bulutli texnologiyalar",
     ],
-    [["Telegram", "Telegram", "Telegram"], "Bot API, Mini Apps, webhook / polling, Telegram Stars", "Kernella"],
+    [["Telegram", "Telegram", "Telegram"], "Bot API, Mini Apps, aiogram, webhook / polling, Telegram Stars", "Kernella, QALQON"],
     [
       ["Backend", "Backend", "Бэкенд"],
       "Python, FastAPI, SQLAlchemy, Alembic, Java, Spring Boot, Node.js, REST API, JWT",
@@ -1077,8 +1323,8 @@ export const about = {
     ],
     [
       ["Xavfsizlik, SOC", "Security, SOC", "Безопасность, SOC"],
-      "Linux, Kali Linux, Nmap, MITRE ATT&CK, TryHackMe, OverTheWire",
-      "Capri Secure, CloudGuard, SOC Portfolio",
+      "Windows Event Log, MITRE ATT&CK, Linux, Kali Linux, Nmap, TryHackMe, OverTheWire",
+      "AI SOC Analyzer, QALQON, Capri Secure, CloudGuard",
     ],
     [["Dizayn va CAD", "Design and CAD", "Дизайн и CAD"], "Figma, AutoCAD 2D/3D, ezdxf, shapely, trimesh, glTF / GLB, NumPy", "ArchiVision"],
   ],

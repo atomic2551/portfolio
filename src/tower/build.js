@@ -4,7 +4,7 @@ import { BufferGeometry, CanvasTexture, Float32BufferAttribute, ShapeUtils, SRGB
 import plan from "./plan.json";
 
 export const S = plan.storey, SLAB = plan.slab, LEVELS = plan.levels, HIGH = S - SLAB;
-export const SIZE = [27.4, 18.6], SHEET = [51.5, 42], MID = [13.7, 9.3], DESK = [16.2, 6.2]; // DESK: centre of the sheet
+export const SIZE = [27.4, 18.6], SHEET = [64.6, 46.6], MID = [13.7, 9.3], DESK = [22.7, 2.4]; // DESK: centre of the sheet
 
 /** Collects faces with a shade per vertex; `dark` marks the cut tops of walls, drawn solid as on a plan. */
 export class Mesher {
@@ -93,11 +93,11 @@ const canvas = (w, h) => { const c = document.createElement("canvas"); c.width =
 const texture = (c, aniso) => { const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; return t; };
 
 /** Floor finish of an open storey: soft contact shadow along every wall, so the rooms read from above. Tinted by the storey's paint. */
-export function floorMap(walls, k, aniso) {
+export function floorMap(walls, k, aniso, stairs = plan.stairs[0]) {
   const c = canvas(SIZE[0] * k, SIZE[1] * k), g = c.getContext("2d"), X = (x) => x * k, Y = (y) => (SIZE[1] - y) * k;
   g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#c9d6da";
   for (const [blur, a] of [[1.5, 0.3], [0.45, 0.3]]) { g.shadowColor = `rgba(10,40,60,${a})`; g.shadowBlur = blur * k; for (const [x0, y0, x1, y1, t] of walls) g.fillRect(X(x0 - t / 2), Y(y1 + t / 2), (x1 - x0 + t) * k, (y1 - y0 + t) * k); }
-  const [sx, sy, sw, sd] = plan.stairs[0]; g.shadowBlur = 0; g.strokeStyle = "rgba(10,40,60,.6)"; g.lineWidth = 0.06 * k; // stair treads
+  const [sx, sy, sw, sd] = stairs; g.shadowBlur = 0; g.strokeStyle = "rgba(10,40,60,.6)"; g.lineWidth = 0.06 * k; // stair treads
   for (let i = 0; i <= 14; i++) { const y = Y(sy - sd / 2 + (sd * i) / 14); g.beginPath(); g.moveTo(X(sx - sw / 2), y); g.lineTo(X(sx + sw / 2), y); g.stroke(); }
   return texture(c, aniso);
 }

@@ -209,6 +209,26 @@
 1400
 ]
 },
+"order": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"order-2": {
+"size": [
+1400,
+802
+],
+"widths": [
+640,
+1400
+]
+},
 "photo": {
 "size": [
 480,
@@ -227,6 +247,51 @@
 "widths": [
 820,
 1600
+]
+},
+"s1": {
+"size": [
+1024,
+640
+],
+"widths": [
+1024
+]
+},
+"s2": {
+"size": [
+1024,
+640
+],
+"widths": [
+1024
+]
+},
+"s3": {
+"size": [
+1024,
+640
+],
+"widths": [
+1024
+]
+},
+"s4": {
+"size": [
+1024,
+640
+],
+"widths": [
+1024
+]
+},
+"s5": {
+"size": [
+1024,
+640
+],
+"widths": [
+1024
 ]
 },
 "savdo": {
@@ -289,6 +354,116 @@
 1400
 ]
 },
+"sk-application-tracker": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-day-planner": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-debt-tracker": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-exam-maker": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-flashcard-maker": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-freight-emissions": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-interview-scorecards": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-mcp-config-audit": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-onboarding-check": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-paperback-preflight": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
+"sk-puzzle-maker": {
+"size": [
+1400,
+788
+],
+"widths": [
+480,
+1400
+]
+},
 "skilltrace": {
 "size": [
 1400,
@@ -297,6 +472,26 @@
 "widths": [
 640,
 1400
+]
+},
+"soc-live": {
+"size": [
+1400,
+875
+],
+"widths": [
+640,
+1400
+]
+},
+"soc-live-2": {
+"size": [
+1072,
+670
+],
+"widths": [
+640,
+1072
 ]
 },
 "step-1": {

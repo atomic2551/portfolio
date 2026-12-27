@@ -1,6 +1,6 @@
 // Behaviour of the page. The page reads fine without it; this file adds the 3D tower and the things to try.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
-const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), thrifty = navigator.connection?.saveData;
+const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), roomy = matchMedia("(min-width: 1180px)"), thrifty = navigator.connection?.saveData;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -21,6 +21,7 @@ const sun = $("#sun"), clock = $("#clock"), themeBtn = $("#theme"); let tower = 
 const isNight = (h) => h < 6.2 || h >= 19;
 function setTime(h) {
   sun.value = h; const m = Math.round(h * 60), night = isNight(h); clock.textContent = `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; sun.setAttribute("aria-valuetext", clock.textContent);
+  if (scrollY > innerHeight) for (const p of ["--head", "--sky-a", "--sky-b"]) root.style.removeProperty(p); // the model that paints the sky is asleep down here
   root.dataset.theme = night ? "dark" : "light"; themeBtn.setAttribute("aria-label", night ? themeBtn.dataset.day : themeBtn.dataset.night); tower?.time(h);
 }
 setTime(root.dataset.theme === "dark" ? 21 : 15.5);
@@ -28,7 +29,7 @@ sun.addEventListener("input", () => { setTime(+sun.value); store.set("theme", ro
 themeBtn.addEventListener("click", () => { setTime(isNight(+sun.value) ? 15.5 : 21); store.set("theme", root.dataset.theme); });
 
 // ---- the tower: one 3D model that plays the hero and, further down, the story of how a project is built ----
-const stage = $("#stage"), story = $("#story"), storyStage = $("#story-stage"), labels = $$("#floors a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
+const stage = $("#stage"), story = $("#story"), storyStage = $("#story-stage"), labels = $$("#dirs a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
 const day = new Date(), festive = (day.getMonth() === 11 && day.getDate() >= 18) || (day.getMonth() === 0 && day.getDate() <= 14); // New Year on the site
 function poster() { stage.querySelector("canvas")?.remove(); leads.remove(); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
 async function raise() {
@@ -39,14 +40,16 @@ async function raise() {
   measure();
   try {
     tower = make({
-      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive,
+      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff", "#dfe8ff", "#cfeef5", "#cfdcff", "#ffe3b0", "#ffc4d2"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive,
       layout: (w, h, part) => {
         if (part === "story") return wide.matches ? { x: 0.36, y: 0.57, span: 64, wide: 92 } : { x: 0.5, y: 0.57, span: 62, wide: 56 };
-        if (!wide.matches) return { x: 0.44, y: 0.56, span: 62, wide: 54 };
-        const from = $(".hero-text").getBoundingClientRect().right, room = $("#floors").getBoundingClientRect().left - 36 - from; return { x: (from + room * 0.58) / w, y: 0.6, span: 63, wide: (41 * w) / room }; // between the words and the list of floors
+        if (!wide.matches) return { x: 0.425, y: 0.47, span: 66, wide: 63, zoom: 1 };
+// between the words, wherever they end in this language, and the lists of floors; the model reaches 31 m to the left of its middle and 23.5 m to the right
+        const words = document.createRange(); words.selectNodeContents($(".hero .lead")); const from = Math.max(...[...words.getClientRects(), ...$$(".hero h1 span span").map((e) => e.getBoundingClientRect())].map((r) => r.right)) + 14, room = $("#annex").getBoundingClientRect().left - 12 - from, m = Math.min(room / 54.5, h / 68);
+        return { x: (from + room / 2 + 3.75 * m) / w, y: 0.58, span: 68, wide: w / m, zoom: 0.08 };
       },
       onSky: (s, part) => { const c = (x) => "#" + x.getHexString(), at = part === "story" ? storyStage : root; at.style.setProperty("--sky-a", c(s.top)); at.style.setProperty("--sky-b", c(s.bottom)); if (at === root) root.style.setProperty("--head", c(s.top)); },
-      onFrame: (at, built) => { leads.style.opacity = built < 1 ? 0 : 1; at.forEach(([x, y], i) => { const [lx, ly] = ends[i]; lines[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${Math.max(x, lx - 26).toFixed(1)} ${ly.toFixed(1)}H${lx.toFixed(1)}`); }); },
+      onFrame: (at, built) => { const listed = roomy.matches; leads.style.opacity = built < 1 || (!listed && tower.opened > 7) ? 0 : 1; at.forEach(([x, y], i) => { if (i > 7 && !listed) return lines[i].removeAttribute("d"); const [lx, ly] = ends[i]; lines[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${Math.max(x, lx - 26).toFixed(1)} ${ly.toFixed(1)}H${lx.toFixed(1)}`); }); },
       onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; }, onGo: (i) => enter(i, labels[i].hash),
     });
   } catch (e) { console.warn("3D is not available here:", e); return poster(); }
@@ -62,7 +65,7 @@ async function raise() {
   const veil = $("#veil"); let flying = false;
   async function enter(i, hash) {
     if (flying) return; const to = $(hash); flying = true; const hero = $("#top"), near = scrollY < innerHeight * 0.6; hero.classList.toggle("diving", near && !still); const flew = near && (await tower.dive(i)); if (!flew) { flying = false; hero.classList.remove("diving"); location.hash = hash; return; }
-    veil.style.background = getComputedStyle(to).backgroundColor; veil.classList.add("on"); await wait(170); to.scrollIntoView({ behavior: "instant" }); history.pushState(null, "", hash); tower.land(); hero.classList.remove("diving"); await wait(60); veil.classList.remove("on"); flying = false;
+    veil.style.background = getComputedStyle(to.closest("section")).backgroundColor; veil.classList.add("on"); await wait(170); to.scrollIntoView({ behavior: "instant" }); history.pushState(null, "", hash); tower.land(); hero.classList.remove("diving"); await wait(60); veil.classList.remove("on"); flying = false; settle(to);
   }
   let last = "mouse", timer; addEventListener("pointerdown", (e) => { last = e.pointerType; if (e.target === canvas) touched = true; }, true);
   labels.forEach((a, i) => {
@@ -73,6 +76,15 @@ async function raise() {
   now.addEventListener("click", (e) => { e.preventDefault(); enter(+now.dataset.floor, now.hash); }); $(".hero .acts .main").addEventListener("click", (e) => { e.preventDefault(); touched = true; enter(7, "#archivision"); });
 }
 { const io = new IntersectionObserver((x) => { if (!x.at(-1).isIntersecting) return; io.disconnect(); (window.requestIdleCallback || setTimeout)(raise, { timeout: 600 }); }, { rootMargin: "200px" }); io.observe(stage); }
+
+/** After a jump the floors that were passed finish loading and push the page down: stay at the door until that is over or the visitor moves. */
+async function settle(to) {
+  if (!to) return; const off = new AbortController(), pad = parseFloat(getComputedStyle(root).scrollPaddingTop); let last = -1, until = Infinity; setTimeout(() => off.abort(), 5000);
+  for (const n of ["wheel", "pointerdown", "keydown", "touchstart", "hashchange"]) addEventListener(n, () => off.abort(), { signal: off.signal, passive: true });
+  while (performance.now() < until) { await wait(90); if (off.signal.aborted) return; if (scrollY !== last) { last = scrollY; continue; } if (until === Infinity) until = performance.now() + 900; if (Math.abs(to.getBoundingClientRect().top - pad) > 2) { to.scrollIntoView({ behavior: "instant" }); last = scrollY; } }
+  off.abort();
+}
+addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) settle(document.getElementById(id)); });
 
 // ---- header, menu, the lift ----
 const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
@@ -199,6 +211,22 @@ function actor(box) {
   card.addEventListener("click", () => turn(card.getAttribute("aria-pressed") !== "true"));
   if (!still) { card.addEventListener("pointermove", (e) => { const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5; card.style.setProperty("--rx", `${-y * 16}deg`); card.style.setProperty("--ry", `${x * 20}deg`); card.style.setProperty("--gx", `${x * 100 + 50}%`); card.style.setProperty("--gy", `${y * 100 + 50}%`); }); card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); }); }
   $("[data-another]", box).addEventListener("click", async () => { if (card.getAttribute("aria-pressed") === "true") { turn(false); await wait(still ? 0 : 380); } if (++at >= deck.length) { deck = shuffle(D.roles); at = 0; } lay(); turn(true); }); lay();
+}
+
+// ---- AI SOC Analyzer: the attack unfolds program by program ----
+{
+  const box = $("[data-hunt]"), steps = $$(".chain li", box), ways = $$(".case ul li", box), sev = $(".sev", box), [found, cases] = $$(".sum b", box), again = $("button", box), level = sev.textContent, FOUND = [0, 0, 1, 2, 4, 4]; let turn = 0;
+  const at = (i) => { steps.forEach((s, k) => s.classList.toggle("on", k <= i)); ways.forEach((w, k) => w.classList.toggle("on", i >= k + 2)); found.textContent = FOUND[i] ?? 0; cases.textContent = i > 1 ? 1 : 0; const end = i === steps.length - 1; box.classList.toggle("run", !end); sev.textContent = end ? level : sev.dataset.wait; };
+  async function play() { const me = ++turn; again.hidden = false; again.style.visibility = "hidden"; at(-1); for (let i = 0; i < steps.length; i++) { await wait(i === 2 || i === 4 ? 1250 : 850); if (me !== turn) return; at(i); } await wait(400); if (me === turn) again.style.visibility = ""; }
+  if (!still) { let shown = false; at(-1); watch(box, (on) => { if (on && !shown) { shown = true; play(); } }, 0.35); again.addEventListener("click", () => { again.blur(); play(); }); }
+}
+
+// ---- QALQON: is this message a scam? The scores were worked out by the project's own rules ----
+{
+  const box = $("[data-sms]"), T = D.sms, bubble = $("blockquote", box), [no, yes] = $$("[data-say]", box), num = $(".big b", box), says = $(".says", box), list = $(".score ul", box), next = $(".score button", box), rows = (why) => why.map(([w, s]) => el("li", {}, el("b", { textContent: `+${w}` }), s)); let i = 0;
+  const show = () => { const [text, gloss] = T.list[i]; bubble.replaceChildren(el("p", { textContent: text }), ...(gloss ? [el("small", { textContent: gloss })] : [])); box.dataset.mood = ""; box.style.setProperty("--v", 0); num.textContent = "?"; num.rolled = 0; says.textContent = T.ask; list.replaceChildren(); next.hidden = true; for (const b of [no, yes]) { b.disabled = false; b.classList.remove("on"); } if (!still) bubble.animate([{ transform: "translateY(18px) scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 360, easing: "cubic-bezier(.2,.9,.3,1.2)" }); };
+  const answer = (scam, b) => { const [, , truth, score, why] = T.list[i], ok = scam === truth, band = score > 70 ? "danger" : score > 30 ? "care" : "safe"; no.disabled = yes.disabled = true; b.classList.add("on"); box.dataset.mood = band; box.style.setProperty("--v", score / 100); roll(num, score, (v) => String(Math.round(v))); says.replaceChildren(el("b", { textContent: `${T[band]}. ` }), ok ? T.right : truth ? T.wrong : T.wrongSafe); list.replaceChildren(...(why.length ? rows(why) : [el("li", { textContent: T.clean })])); next.hidden = false; };
+  no.addEventListener("click", () => answer(false, no)); yes.addEventListener("click", () => answer(true, yes)); next.addEventListener("click", () => { i = (i + 1) % T.list.length; show(); yes.focus({ preventScroll: true }); });
 }
 
 // ---- contact: the message is written here and sent from the visitor's own Telegram or mail ----
