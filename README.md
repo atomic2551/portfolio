@@ -2,7 +2,7 @@
 
 **Live:** https://atomic2551.github.io/portfolio/ (Uzbek, [English](https://atomic2551.github.io/portfolio/en/), [Russian](https://atomic2551.github.io/portfolio/ru/))
 
-The visitor says what is needed; hundreds of cursors, the AI crew, turn into it, draw the screen of a project that already does the job, line by line, and play a small scene beside it. Pictures further down are drawn the same way, and seven of the projects can be tried on the page. Plain HTML, CSS and JavaScript, no packages. Without JavaScript the page still shows all of its content.
+The visitor says what is needed; hundreds of cursors, the AI crew, turn into it, draw the screen of a project that already does the job, line by line, and play a small scene beside it. Pictures further down are drawn the same way, and eight of the projects can be tried on the page. Plain HTML, CSS and JavaScript, no packages. Without JavaScript the page still shows all of its content.
 
 ## Saytni tahrirlash
 

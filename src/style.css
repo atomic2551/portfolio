@@ -4,7 +4,7 @@
   --bg: #ffffff; --ink: #0b2530; --soft: #48626d; --line: #cfdee1; --tint: #edf6f6; --card: #ffffff; --link: #075f6b;
   --accent: #ffb43a; --on-accent: #1e1400;
   --sky-a: #075f6c; --sky-b: #0d7a86; --head: #075f6c;
-  --archivision: #0e3440; --sayroq: #17468f; --nazoratchi: #7f3417; --kernella: #361a5c; --savdo: #0b5440; --security: #5c1230;
+  --archivision: #0e3440; --sayroq: #17468f; --nazoratchi: #7f3417; --kernella: #361a5c; --savdo: #0b5440; --yotoqxona: #075f6c; --security: #5c1230;
   --font: Onest, system-ui, "Segoe UI", Roboto, sans-serif;
   --side: max(20px, calc((100vw - 1240px) / 2));
 }
@@ -12,7 +12,7 @@
   color-scheme: dark;
   --bg: #0f174a; --ink: #eef1ff; --soft: #b9c3ee; --line: #33408a; --tint: #18225f; --card: #18225f; --link: #7fe0dd;
   --sky-a: #0f1950; --sky-b: #263a8c; --head: #0f1950;
-  --archivision: #0b2830; --sayroq: #133a78; --nazoratchi: #6a2b13; --kernella: #2d154e; --savdo: #094636; --security: #4d0f29;
+  --archivision: #0b2830; --sayroq: #133a78; --nazoratchi: #6a2b13; --kernella: #2d154e; --savdo: #094636; --yotoqxona: #064b56; --security: #4d0f29;
 }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -394,6 +394,22 @@ h3.big { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 800;
 h3.big .fresh, .kit h3 .fresh { font-size: 15px; padding: 2px 10px; vertical-align: 0.45em; }
 h4 { margin: 0 0 18px; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
 .more-in.one { grid-template-columns: minmax(0, 760px); }
+/* the dormitory: two phones and the request between them */
+.dorm { position: relative; display: grid; gap: 22px; justify-items: center; }
+.tel { width: min(100%, 370px); border: 9px solid #03222b; border-radius: 34px; background: #f4f7fc; color: #0f172a; padding: 18px 14px; display: grid; gap: 12px; align-content: start; }
+.tel .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px; } .tel .top b { font-size: 19px; } .tel .top span, .tel small, .tel label { color: #55617a; font-size: 14px; }
+.tel form { display: grid; gap: 8px; background: #fff; border-radius: 18px; padding: 14px; }
+.tel .chips { gap: 6px; } .tel .chips button { background: #eaeff8; color: #0f172a; padding: 0 11px; } .tel .chips .on, .tel .chips button:hover { background: #dbe6ff; color: #1746b8; }
+.tel textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.4; color: inherit; background: #fff; border: 2px solid #8a97b1; border-radius: 12px; padding: 9px 12px; resize: none; } .tel textarea:focus { outline: 0; border-color: #2563eb; }
+.tel .btn { min-height: 44px; justify-content: center; background: #2563eb; color: #fff; font-size: 16px; } .tel .btn:focus-visible { outline-color: #0f172a; }
+.tel ul { display: grid; gap: 10px; align-content: start; height: 118px; overflow-y: auto; scrollbar-width: thin; } .tel.adm ul { height: 330px; }
+.tel ul:empty::before { content: attr(data-none); color: #55617a; font-size: 15px; text-align: center; padding-top: 38px; }
+.tel li { background: #fff; border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; } .tel li.new { animation: land 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.tel li p:first-child { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .tel li i { font: 600 13px/1 var(--font); padding: 6px 9px; border-radius: 99px; background: #fdeccd; color: #7a4a00; white-space: nowrap; } .tel li i.in_progress { background: #dbe6ff; color: #1746b8; } .tel li i.done { background: #d5f3e0; color: #10602f; }
+.dorm .says { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.35; font-weight: 600; max-width: 20em; min-height: 4em; display: grid; align-items: center; text-align: center; } .dorm .says:focus { outline: 0; } .dorm .cur { z-index: 6; pointer-events: none; }
+@keyframes land { from { transform: scale(0.9); opacity: 0; } }
+@media (min-width: 900px) { .dorm { grid-template-columns: 370px 1fr 370px; gap: 26px 40px; } .dorm .says { align-self: center; } .dorm .note { grid-column: 1 / -1; } .tel ul { height: 204px; } .tel.adm { grid-template-rows: auto 1fr; } .tel.adm ul { height: 0; min-height: 100%; } }
+
 /* AI SOC Analyzer: the chain of programs */
 .hunt, .sms { background: #26050f; border-radius: 16px; padding: 22px 16px; display: grid; gap: 28px 48px; }
 .chain { display: grid; gap: 12px; }

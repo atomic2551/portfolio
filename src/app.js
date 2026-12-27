@@ -192,6 +192,30 @@ function actor(box) {
 const INKS = ["#0d7a86", "#2467d8", "#e2552d", "#7a4fd0", "#17845a", "#d4387a", "#b0561a", "#3a4fc4"], ARROW = "M3 2l6.4 19 3.1-7.8L20.6 10z", smooth = "cubic-bezier(.6,0,.2,1)";
 const hand = (name, color, boss) => { const e = el("div", { className: "cur" + (boss ? " boss" : ""), innerHTML: `<svg viewBox="0 0 24 24"><path d="${ARROW}" stroke-linejoin="round"/></svg><span></span>` }); e.style.setProperty("--c", color); $("span", e).append(...(boss ? [el("img", { src: `${D.up}assets/img/photo-160.webp`, alt: "" })] : []), name); return e; };
 const glide = (e, from, to, ms, ease = smooth) => e.animate([{ transform: `translate(${from[0]}px,${from[1]}px)` }, { transform: `translate(${(from[0] + to[0]) / 2 + (to[1] - from[1]) * 0.18}px,${(from[1] + to[1]) / 2 - (to[0] - from[0]) * 0.12}px)`, offset: 0.55 }, { transform: `translate(${to[0]}px,${to[1]}px)` }], { duration: ms, easing: ease, fill: "forwards" }).finished;
+
+// ---- the dormitory: a student's request travels to the admin's phone and the answer comes back (rules of the app: 5 open requests, a student sees only their own) ----
+{
+  const box = $("[data-dorm]"), T = D.dorm, form = $("form", box), text = $("textarea", form), chips = $$(".chips button", form), [mine, all] = $$("ul", box), says = $(".says", box), list = [{ ...T.other, state: "in_progress", there: true }]; let kind = 0;
+  const say = (k) => { says.textContent = T.says[k]; };
+  const row = (r, state, admin) => { const next = { new: ["in_progress", T.take], in_progress: ["done", T.solve] }[state], li = el("li", {}, el("p", {}, el("b", { textContent: T.kinds[r.kind][0] }), el("i", { className: state, textContent: T.states[state] })), el("p", { textContent: r.text }), el("small", { textContent: r.room })); r[admin ? "a" : "s"] = li; if (admin && next) { const b = el("button", { type: "button", className: "btn", textContent: next[1] }); b.addEventListener("click", () => answer(r, next[0])); li.append(b); } return li; };
+  const student = () => mine.replaceChildren(...list.filter((r) => r.own).map((r) => row(r, r.seen))), admin = () => all.replaceChildren(...list.filter((r) => r.there).map((r) => row(r, r.state, true)));
+  /** a cursor of the crew carries the message from one phone to the other */
+  const carry = async (from, to, label, color) => { if (still) return; const b = box.getBoundingClientRect(), at = (e) => { const r = e.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + Math.min(r.height / 2, 60)]; }, c = hand(label, color); box.append(c); await glide(c, at(from), at(to), 1100).catch(() => {}); c.remove(); };
+  const pick = (i) => { if (!text.value.trim() || text.value === T.kinds[kind][1]) text.value = T.kinds[i][1]; kind = i; chips.forEach((c, n) => { c.classList.toggle("on", n === i); c.setAttribute("aria-pressed", n === i); }); };
+  chips.forEach((c, i) => c.addEventListener("click", () => pick(i)));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); const said = text.value.trim(); if (!said) return text.focus(); if (list.filter((r) => r.own && r.state !== "done").length >= 5) return say("limit");
+    const r = { own: true, room: T.room, kind, text: said, state: "new", seen: "new" }; list.unshift(r); student(); r.s.classList.add("new"); mine.scrollTop = 0; text.value = T.kinds[kind][1]; pick((kind + 1) % T.kinds.length);
+    if (!wide.matches) all.parentElement.scrollIntoView({ block: "end", behavior: still ? "auto" : "smooth" });
+    await carry(r.s, all, T.carry, "#2467d8"); r.there = true; admin(); r.a.classList.add("new"); all.scrollTop = 0; say("sent");
+  });
+  async function answer(r, state) {
+    r.state = state; admin(); ($("button", r.a) || says).focus({ preventScroll: true }); if (!r.own) return say("other");
+    await carry(r.a, r.s, T.answer, "#17845a"); r.seen = state; student(); r.s.classList.add("new"); say(state);
+  }
+  admin();
+}
+
 {
   const box = $("#thanks"), cv = $("canvas", box), g = cv.getContext("2d"), shape = new Path2D(ARROW), me = hand(D.you, "#ffb43a"); $("span", me).style.color = "#1e1400"; let W = 0, H = 0, dots = [], shift = 0, shiftTo = 0, raf = 0, last = 0, mouse = null, act = 0, size = 16, joint = 0, hit = [0, 0], since = 0, spread = 0; const paint = $(".paint", box); me.style.opacity = 0; me.style.zIndex = 3; box.append(me); box.classList.add("bare");
   /** places a cursor on every cell of the letters */

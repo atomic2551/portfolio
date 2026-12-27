@@ -19,9 +19,9 @@ export const ui = {
     "Rahmatjon Boboqulov: vibe coder, full-stack и мобильный разработчик",
   ],
   description: [
-    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 17 ta loyiha, yettitasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
-    "I build web, Android, Telegram and 3D apps with AI agents. 17 projects, seven of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
-    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 17 проектов, семь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
+    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 17 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
+    "I build web, Android, Telegram and 3D apps with AI agents. 17 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
+    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 17 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
   ],
   skip: ["Asosiy qismga o‘tish", "Skip to content", "К содержанию"],
   nav: {
@@ -111,7 +111,7 @@ export const facts = {
       to: "#savdo",
     },
     {
-      big: ["1 810", "1,810", "1 810"],
+      big: ["1 853", "1,853", "1 853"],
       text: ["avtomatik test 8 ta loyihaning kodida", "automated tests in the code of 8 projects", "автотестов в коде 8 проектов"],
       to: "#how",
     },
@@ -201,9 +201,9 @@ export const how = {
     ],
   ],
   testsTitle: [
-    "Texnik nazorat raqamlarda: 1 810 ta avtomatik test",
-    "The inspection in numbers: 1,810 automated tests",
-    "Технадзор в цифрах: 1 810 автотестов",
+    "Texnik nazorat raqamlarda: 1 853 ta avtomatik test",
+    "The inspection in numbers: 1,853 automated tests",
+    "Технадзор в цифрах: 1 853 автотеста",
   ],
   testsNote: [
     "2026-yil dekabr holatiga, har loyihaning o‘z testlari sanalgan.",
@@ -211,7 +211,7 @@ export const how = {
     "На декабрь 2026 года, посчитаны собственные тесты каждого проекта.",
   ],
   tests: [["Kernella", 783],
-    ["AI SOC Analyzer", 594], ["Sayroq", 110], ["ArchiVision", 85], ["Mening Yotoqxonam", 78],
+    ["AI SOC Analyzer", 594], ["Mening Yotoqxonam", 121], ["Sayroq", 110], ["ArchiVision", 85],
     ["QALQON", 67], ["SAVDO HISOB", 47], ["Nazoratchi", 46]],
   toolsTitle: ["Ish qurollari", "Tools", "Инструменты"],
   tools: ["Claude Code", "OpenAI Codex", "Gemini API", "Prompt engineering", "AGENTS.md", "Git", "GitHub Actions", "pytest", "JUnit", "Playwright"],
@@ -831,6 +831,86 @@ export const projects = [
     },
     links: [],
   },
+  {
+    id: "yotoqxona",
+    floor: 3,
+    name: "Mening Yotoqxonam",
+    short: ["yotoqxona boshqaruvi", "running a dormitory", "управление общежитием"],
+    status: "done",
+    tags: ["Kotlin", "Jetpack Compose", "Next.js 16", "TypeScript", "Supabase", "PostgreSQL RLS", "PGlite", "Playwright"],
+    points: [
+      [
+        "Kechki davomat: ilova joylashuvni bir marta tekshiradi, masofa bazada hisoblanadi, koordinata saqlanmaydi; soxta joylashuv ilovasi rad etiladi",
+        "Evening attendance: the app checks the location once, the distance is worked out in the database and the coordinates are not kept; fake-location apps are refused",
+        "Вечерняя отметка: приложение один раз проверяет место, расстояние считает база, координаты не хранятся; поддельная геолокация отклоняется",
+      ],
+      [
+        "Uch xil huquq: admin hammasini, qavat sardori faqat o‘z qavatini, talaba faqat o‘zinikini ko‘radi. Buni ilova emas, bazaning o‘zi tekshiradi",
+        "Three roles: the admin sees everything, a floor leader only their floor, a student only their own records. The database itself checks this, not the app",
+        "Три роли: админ видит всё, староста этажа — только свой этаж, студент — только своё. Это проверяет сама база, а не приложение",
+      ],
+      [
+        "To‘lovlar hisobi, navbatchilik va xonalar tozaligi (rasm bilan), xabarnomalar, tungi rejim",
+        "Payment records, duties and room cleanliness (with photos), notices, night mode",
+        "Учёт оплаты, дежурства и чистота комнат (с фото), уведомления, ночной режим",
+      ],
+      [
+        "Saytda ariza va joylashtirish: talaba xonani ko‘rib ariza beradi, admin tasdiqlab o‘rin beradi, ko‘chiradi yoki chiqaradi; davomat hisoboti Excel uchun yuklanadi",
+        "Applications and rooms on the website: a student picks a room and applies, the admin approves, moves or checks out; attendance reports download for Excel",
+        "Заявки и заселение на сайте: студент выбирает комнату и подаёт заявку, админ подтверждает, переселяет или выселяет; отчёт выгружается для Excel",
+      ],
+    ],
+    gallery: [
+      ["yot-app", "Talaba telefoni: bosh sahifa, yangi murojaat va davomat (demo)", "A student’s phone: home, a new request and attendance (demo data)", "Телефон студента: главная, новая заявка и посещаемость (демо)"],
+      ["yot-admin", "Admin telefoni: murojaatlar, davomat va to‘lovlar (demo)", "The admin’s phone: requests, attendance and payments (demo data)", "Телефон админа: заявки, посещаемость и оплата (демо)"],
+      ["yotoqxona", "Sayt: yotoqxona va bo‘sh xonalari (demo)", "Website: a dormitory and its free rooms (demo data)", "Сайт: общежитие и свободные комнаты (демо)"],
+      ["yotoqxona-admin", "Sayt: arizalar, yashovchilar va bandlik (demo)", "Website: applications, residents and occupancy (demo data)", "Сайт: заявки, жильцы и занятость (демо)"],
+    ],
+    claim: ["Butun yotoqxona bitta telefonda", "The whole dormitory in one phone", "Всё общежитие в одном телефоне"],
+    text: [
+      "Talaba davomatini telefondan belgilaydi, to‘lovini ko‘radi va xonasidagi muammoni yozib yuboradi. Admin hammasini shu ilovaning o‘zida boshqaradi. Android ilova va sayt bitta bazada ishlaydi.",
+      "A student marks attendance, checks payments and reports a problem in the room from the phone. The admin runs everything in the same app. The Android app and the website share one database.",
+      "Студент отмечается, смотрит оплату и сообщает о проблеме в комнате с телефона. Админ управляет всем в том же приложении. Android-приложение и сайт работают с одной базой.",
+    ],
+    numbers: [
+      ["121", ["avtomatik test", "automated tests", "автотест"]],
+      ["3", ["xil huquq: admin, sardor, talaba", "roles: admin, floor leader, student", "роли: админ, староста, студент"]],
+      ["2", ["ko‘rinish: Android ilova va sayt", "forms: Android app and website", "вида: Android-приложение и сайт"]],
+      ["GPS", ["davomat, koordinata saqlanmaydi", "attendance, no coordinates kept", "посещаемость, координаты не хранятся"]],
+    ],
+    // the request of a student and the answer of the admin: the words are the app's own, rooms and residents are samples
+    play: {
+      title: ["Xonadagi muammoni yozib yuboring", "Report a problem in your room", "Сообщите о проблеме в комнате"],
+      student: ["Talaba telefoni", "Student’s phone", "Телефон студента"],
+      admin: ["Admin telefoni", "Admin’s phone", "Телефон админа"],
+      room: ["111-xona", "Room 111", "Комната 111"],
+      all: ["Barcha xonalar", "All rooms", "Все комнаты"],
+      kinds: [
+        [["Ta’mirlash", "Repair", "Ремонт"], ["Jo‘mrakdan suv oqyapti", "The tap is leaking", "Течёт кран"]],
+        [["Tozalik", "Cleaning", "Уборка"], ["Yo‘lakdagi chiqindi idishi to‘lgan", "The bin in the corridor is full", "В коридоре переполнен мусорный бак"]],
+        [["Internet", "Internet", "Интернет"], ["Xonada Wi-Fi ishlamayapti", "Wi-Fi does not work in the room", "В комнате не работает Wi-Fi"]],
+      ],
+      body: ["Batafsil tavsif", "What happened", "Что случилось"],
+      send: ["Yuborish", "Send", "Отправить"],
+      none: ["Hali murojaat yo‘q", "No requests yet", "Заявок пока нет"],
+      states: { new: ["Kutilmoqda", "Waiting", "Ожидает"], in_progress: ["Bajarilmoqda", "In progress", "Выполняется"], done: ["Hal qilindi", "Solved", "Решено"] },
+      take: ["Ishga olish", "Accept", "Принять"],
+      solve: ["Hal qilindi", "Mark solved", "Завершить"],
+      other: { room: ["211-xona", "Room 211", "Комната 211"], kind: 2, text: ["Wi-Fi kechqurun uzilib qolyapti", "Wi-Fi drops in the evening", "Вечером пропадает Wi-Fi"] },
+      carry: ["Murojaat", "Request", "Заявка"],
+      answer: ["Javob", "Answer", "Ответ"],
+      says: {
+        start: ["Turini tanlang va yuboring. Keyin admin bo‘lib qabul qiling.", "Pick a kind and send it. Then accept it as the admin.", "Выберите вид и отправьте. Затем примите заявку как админ."],
+        sent: ["Murojaat adminga yetib bordi. Endi admin telefonida “Ishga olish”ni bosing.", "The request reached the admin. Now press “Accept” on the admin’s phone.", "Заявка у админа. Теперь нажмите «Принять» на телефоне админа."],
+        in_progress: ["Javob talaba telefoniga ham bordi: “Bajarilmoqda”.", "The answer is on the student’s phone too: “In progress”.", "Ответ пришёл и на телефон студента: «Выполняется»."],
+        done: ["Muammo hal bo‘ldi, talaba ham buni ko‘rib turibdi.", "Solved, and the student can see it too.", "Решено, и студент тоже это видит."],
+        other: ["211-xona yangilandi. Talaba esa faqat o‘z murojaatini ko‘radi.", "Room 211 is updated. The student sees only their own requests.", "Комната 211 обновлена. Студент видит только свои заявки."],
+        limit: ["5 ta ochiq murojaat bor. Avval ularning javobini kuting.", "There are 5 open requests. Wait for the answers first.", "Открыто 5 заявок. Сначала дождитесь ответа."],
+      },
+      note: ["Ilovadagi haqiqiy qoidalar bilan, namunaviy ma’lumotda.", "The app’s real rules on sample data.", "Настоящие правила приложения на учебных данных."],
+    },
+    links: [["https://github.com/atomic2551/Mening-Yotoqxonam", ["GitHub’da ko‘rish", "View on GitHub", "Открыть на GitHub"]]],
+  },
 ];
 
 // The second building: everything about security. Storeys are counted S1…S5; the first two entries can be tried, the rest are cards.
@@ -1061,9 +1141,9 @@ export const block = {
 
 export const more = {
   floor: 3,
-  short: ["yana 7 ta loyiha", "7 more projects", "ещё 7 проектов"],
+  short: ["yana 6 ta loyiha", "6 more projects", "ещё 6 проектов"],
   name: ["Boshqa ishlar", "Other work", "Другие работы"],
-  title: ["Yana yettita loyiha", "Seven more projects", "Ещё семь проектов"],
+  title: ["Yana oltita loyiha", "Six more projects", "Ещё шесть проектов"],
   text: [
     "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
     "Some are finished, some are still going. Where the code is open, it is on GitHub.",
@@ -1105,33 +1185,6 @@ export const more = {
       link: null,
       img: "svg:mathai",
       gallery: [],
-    },
-    {
-      name: "Mening Yotoqxonam",
-      status: "done",
-      type: [
-        "Yotoqxona: ariza, joylashtirish va davomat",
-        "Dormitory: applications, rooms and attendance",
-        "Общежитие: заявки, заселение и посещаемость",
-      ],
-      text: [
-        "Talaba saytda xona ko‘rib ariza beradi, admin tasdiqlab xonaga joylashtiradi va davomat hisobotini Excel uchun yuklaydi. Android ilova kechki davomatni joylashuv bo‘yicha belgilaydi. Kim nimani ko‘rishi, xona bandligi va masofa bazaning o‘zida tekshiriladi.",
-        "Students browse rooms and apply online; admins approve, assign rooms and export attendance for Excel. The Android app records evening attendance by location. Permissions, room capacity and distance are checked in the database itself.",
-        "Студент смотрит комнаты и подаёт заявку, админ подтверждает, заселяет и выгружает посещаемость для Excel. Android-приложение отмечает вечернюю посещаемость по геолокации. Права, занятость комнат и расстояние проверяются в самой базе.",
-      ],
-      tags: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL RLS", "Kotlin", "Playwright"],
-      link: "https://github.com/atomic2551/Mening-Yotoqxonam",
-      img: "yotoqxona",
-      gallery: [
-        ["yotoqxona", "Yotoqxona va bo‘sh xonalari (demo)", "A dormitory and its free rooms (demo data)", "Общежитие и свободные комнаты (демо)"],
-        ["yotoqxona-list", "Yotoqxonalar ro‘yxati (demo)", "Dormitory list (demo data)", "Список общежитий (демо)"],
-        [
-          "yotoqxona-admin",
-          "Admin: arizalar, yashovchilar va bandlik (demo)",
-          "Admin: applications, residents and occupancy (demo data)",
-          "Админ: заявки, жильцы и занятость (демо)",
-        ],
-      ],
     },
     {
       name: "Bulutli texnologiyalar",
@@ -1435,7 +1488,7 @@ export const ask = {
   noneBtn: ["Telegram’da yuborish", "Send on Telegram", "Отправить в Telegram"],
   noneMsg: ["Assalomu alaykum! Menga shu kerak:", "Hello! This is what I need:", "Здравствуйте! Мне нужно:"],
   list: [
-    { id: "yotoqxona", shape: "bed", paint: "#075f6c", tests: 78, chip: ["Yotoqxona", "Dormitory", "Общежитие"], ask: ["Yotoqxonada joy va davomatni boshqaray", "Manage rooms and attendance in a dormitory", "Вести заселение и посещаемость в общежитии"], claim: ["Talaba ariza beradi, admin joylashtiradi, davomat telefondan belgilanadi", "A student applies, the admin gives a room, attendance is marked from the phone", "Студент подаёт заявку, админ заселяет, посещаемость отмечают с телефона"], words: ["yotoq", "talaba", "davomat", "xona", "dorm", "attend", "room", "student", "общежит", "посещ", "студент", "засел"] },
+    { id: "yotoqxona", shape: "bed", paint: "#075f6c", tests: 121, chip: ["Yotoqxona", "Dormitory", "Общежитие"], ask: ["Yotoqxonada joy va davomatni boshqaray", "Manage rooms and attendance in a dormitory", "Вести заселение и посещаемость в общежитии"], claim: ["Talaba ariza beradi, admin joylashtiradi, davomat telefondan belgilanadi", "A student applies, the admin gives a room, attendance is marked from the phone", "Студент подаёт заявку, админ заселяет, посещаемость отмечают с телефона"], words: ["yotoq", "talaba", "davomat", "xona", "dorm", "attend", "room", "student", "общежит", "посещ", "студент", "засел"] },
     { id: "nazoratchi", shape: "cup", paint: "#7f3417", tests: 46, chip: ["Kafe", "Café", "Кафе"], ask: ["Kafem uchun ombor dasturi kerak", "I need stock control for my café", "Нужен учёт склада для кафе"], words: ["kafe", "ombor", "restoran", "oshxona", "masalliq", "cafe", "café", "stock", "restaurant", "food", "кафе", "склад", "ресторан", "кухн"] },
     { id: "qalqon", shape: "shield", paint: "#5c1230", tests: 67, chip: ["Shubhali SMS", "Suspicious SMS", "Подозрительное SMS"], ask: ["Bu SMS firibgarlikmi, tekshirib bering", "Check if this SMS is a scam", "Проверьте, не обман ли это SMS"], words: ["sms", "firib", "shubhali", "havola", "apk", "aldov", "scam", "phish", "suspic", "link", "мошен", "обман", "подозр", "ссылк"] },
     { id: "savdo", shape: "book", paint: "#0b5440", tests: 47, chip: ["Do‘kon qarzi", "Shop debts", "Долги магазина"], ask: ["Do‘konimning qarz daftarini telefonga o‘tkazing", "Move my shop’s debt notebook to a phone", "Перенесите тетрадь долгов магазина в телефон"], words: ["dokon", "qarz", "daftar", "savdo", "taminot", "shop", "debt", "ledger", "supplier", "магазин", "долг", "тетрад", "поставщ"] },

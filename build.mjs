@@ -40,7 +40,7 @@ function page(lang) {
 </div></header>`;
 
   // ---- the first screen: what the visitor can ask for and the project behind it ----
-  const all = Object.fromEntries([...projects.map((p) => [p.id, { ...p, demo: true }]), ["soc-analyzer", { ...block.soc, demo: true }], ["qalqon", { ...block.qalqon, demo: true, gallery: [["s4", ...block.qalqon.claim]] }], ["yotoqxona", more.items.find((x) => x.name === "Mening Yotoqxonam")]]);
+  const all = Object.fromEntries([...projects.map((p) => [p.id, { ...p, demo: true }]), ["soc-analyzer", { ...block.soc, demo: true }], ["qalqon", { ...block.qalqon, demo: true, gallery: [["s4", ...block.qalqon.claim]] }]]);
   const wishes = ask.list.map((w) => { const p = all[w.id] || [...more.items, ...block.cards].find((x) => (Array.isArray(x.name) ? x.name[0] : x.name) === w.of), shots = (p.gallery.length ? p.gallery : p.img && !p.img.startsWith("svg:") ? [[p.img, p.name, p.name, p.name]] : p.floor && sizes["s" + p.floor] ? [["s" + p.floor, p.name, p.name, p.name]] : []).map((g) => { const z = sizes[g[0]].widths; return [`${up}assets/img/${g[0]}-${z.at(-1)}.webp`, `${up}assets/img/${g[0]}-${z[0]}.webp`, t(g[L + 1])]; }); return { id: w.id, name: t(p.name), claim: t(w.claim || p.claim || p.type), ask: t(w.ask), chip: w.chip && t(w.chip), words: w.words, shape: w.shape, paint: w.paint, tests: w.tests || 0, wip: p.status === "wip", demo: p.demo === true, shots, to: "#" + (p.id || "more") }; });
   const hero = `<section class="hero" id="top"><i class="wash"></i><canvas class="swarm" aria-hidden="true"></canvas>
 <div class="hello wrap"><p class="me"><img src="${up}assets/img/photo-160.webp" width="60" height="60" alt="${name}"><span><b>${name}</b>${T(ui.role)}</span></p><div class="gap" aria-hidden="true"></div>
@@ -62,7 +62,7 @@ function page(lang) {
 <div class="wrap"><div class="tests"><div><h3>${T(how.testsTitle)}</h3><ul class="bars">${how.tests.map(([n, v]) => `<li><span>${n}</span><i style="--v:${(v / max).toFixed(3)}">${v}</i></li>`).join("")}</ul><p class="note">${T(how.testsNote)}</p></div>
 <div><h3>${T(how.toolsTitle)}</h3><ul class="tools">${how.tools.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div></section>`;
 
-  // ---- the five projects that can be tried ----
+  // ---- the six projects that can be tried ----
   const compare = (after, before, a, b, drag, start = 50, inside = "") => `<div class="cmp" data-cmp data-from="${start}" style="--x:${start}%">${after}<div class="a">${before}</div>${inside}<span class="cap l">${T(a)}</span><span class="cap r">${T(b)}</span><div class="grip" role="slider" tabindex="0" aria-label="${T(drag)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${start}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons.drag}</svg></div></div>`;
   const live = {
     archivision: (p) => {
@@ -87,6 +87,12 @@ function page(lang) {
 <figure><div class="crowd" aria-hidden="true">${p.people.map(art).join("")}</div><figcaption class="under">${T(p.play.people)}</figcaption></figure>`;
     },
     savdo: (p) => `<div class="phones">${compare(pic("sv-home", t(p.play.app), { w: "340px" }), notebook, p.play.paper, p.play.app, p.play.drag, 55)}<div><div class="others"><div class="ph">${pic("sv-prof", t(p.gallery[0].slice(1)), { w: "290px" })}</div><div class="ph">${pic("sv-hist", t(p.gallery[1].slice(1)), { w: "290px" })}</div></div><p class="note">${T(p.play.note)}</p></div></div>`,
+    yotoqxona: ({ play: y }) => `<h3>${T(y.title)}</h3><div class="dorm" data-dorm>
+<div class="tel"><p class="top"><b>${T(y.student)}</b><span>${T(y.room)}</span></p><form><div class="chips" role="group" aria-label="${T(y.title)}">${y.kinds.map(([k], i) => `<button type="button" aria-pressed="${!i}"${i ? "" : ' class="on"'}>${T(k)}</button>`).join("")}</div>
+<label for="req">${T(y.body)}</label><textarea id="req" rows="2" maxlength="120" required>${T(y.kinds[0][1])}</textarea><button class="btn" type="submit">${T(y.send)}</button></form><ul data-none="${T(y.none)}"></ul></div>
+<p class="says" role="status" tabindex="-1">${T(y.says.start)}</p>
+<div class="tel adm"><p class="top"><b>${T(y.admin)}</b><span>${T(y.all)}</span></p><ul></ul></div>
+<p class="note">${T(y.note)}</p></div>`,
   };
   const shots = (list, group) => `<div class="shots">${list.map((g) => `<button type="button" data-shot="${up}assets/img/${g[0]}-${sizes[g[0]].widths.at(-1)}.webp" data-group="${group}" data-text="${esc(g[L + 1])}">${pic(g[0], g[L + 1], { w: "300px" })}</button>`).join("")}</div>`;
   const floors = projects.map((p) => `<section class="floor" id="${p.id}" style="--paint:var(--${p.id})"><div class="wrap">
@@ -131,7 +137,8 @@ ${unit(qalqon, `<p class="links"><small>${T(ui.privateCode)}</small></p>`, sms(q
 <section class="thanks" id="thanks"><i class="paint"></i><canvas role="img" aria-label="RAHMATJON"></canvas><div class="wrap"><h2>${T(thanks.title)}</h2><p>${T(thanks.text)}</p></div></section>
 <footer class="foot"><div class="wrap"><p>${T(footer.made)}</p><span><a href="https://github.com/${person.github}/portfolio" target="_blank" rel="noopener">${T(footer.source)}</a></span><a href="#top">${T(footer.top)}</a></div></footer>`;
 
-  const data = { up, lang, you: t(thanks.you), name: t(person.name), ask: { ...Object.fromEntries(["word", "have", "wip", "plan", "code", "tests", "art", "drawn", "demo", "open", "noneTop", "noneName", "noneText", "noneBtn", "noneMsg"].map((k) => [k, t(ask[k])])), list: wishes, tour: wishes.filter((w) => w.chip).length, telegram: tg, crew: crew.map(t) }, rooms: projects[0].rooms.map(t),
+  const each = (x) => (Array.isArray(x) ? (x.length === 3 && x.every((s) => typeof s === "string") ? t(x) : x.map(each)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, each(v)])) : x);
+  const data = { up, lang, dorm: each(projects.find((p) => p.id === "yotoqxona").play), you: t(thanks.you), name: t(person.name), ask: { ...Object.fromEntries(["word", "have", "wip", "plan", "code", "tests", "art", "drawn", "demo", "open", "noneTop", "noneName", "noneText", "noneBtn", "noneMsg"].map((k) => [k, t(ask[k])])), list: wishes, tour: wishes.filter((w) => w.chip).length, telegram: tg, crew: crew.map(t) }, rooms: projects[0].rooms.map(t),
     say: { ...Object.fromEntries(Object.entries(projects[1].play).map(([k, v]) => [k, t(v)])), langs: projects[1].langs.map((x) => ({ ...x, name: t(x.name), note: t(x.note) })), clips: JSON.parse(read("./src/clips.json")) }, pieces,
     till: { stock: projects[2].stock.map(([id, n, q, u, p, l]) => [id, t(n), q, t(projects[2].units[u]), p, l]), dishes: projects[2].dishes.map(([id, n, p, r, h]) => [t(n), p, r, h]), low: t(projects[2].play.low), out: t(projects[2].play.out), short: t(projects[2].play.short) },
     sms: { ...Object.fromEntries(["right", "wrong", "wrongSafe", "safe", "care", "danger", "clean", "ask"].map((k) => [k, t(qalqon.play[k])])), list: qalqon.play.sms.map((x) => [t(x.text), L === 1 ? x.gloss : "", x.scam, x.score, x.why.map(([w, s]) => [w, t(s)])]) },
