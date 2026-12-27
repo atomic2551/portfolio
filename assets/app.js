@@ -1,4 +1,6 @@
-// Behaviour of the page. The page reads fine without it; this file adds the 3D tower and the things to try.
+// Behaviour of the page. The page reads fine without it; this file adds the crew of the first screen (ask.js), drawn pictures (draw.js) and the things to try.
+import { ask } from "./ask.js?v=b6090eed";
+import { drawPictures } from "./draw.js?v=02151ecb";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), roomy = matchMedia("(min-width: 1180px)"), thrifty = navigator.connection?.saveData;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -16,74 +18,13 @@ if (!still) {
   for (const e of $$(".stamp, .town, .certs li, .bars")) seen.observe(e);
 }
 
-// ---- time of day: the slider moves the sun, dusk switches the whole page to its night colours ----
-const sun = $("#sun"), clock = $("#clock"), themeBtn = $("#theme"); let tower = null;
-const isNight = (h) => h < 6.2 || h >= 19;
-function setTime(h) {
-  sun.value = h; const m = Math.round(h * 60), night = isNight(h); clock.textContent = `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; sun.setAttribute("aria-valuetext", clock.textContent);
-  if (scrollY > innerHeight) for (const p of ["--head", "--sky-a", "--sky-b"]) root.style.removeProperty(p); // the model that paints the sky is asleep down here
-  root.dataset.theme = night ? "dark" : "light"; themeBtn.setAttribute("aria-label", night ? themeBtn.dataset.day : themeBtn.dataset.night); tower?.time(h);
-}
-setTime(root.dataset.theme === "dark" ? 21 : 15.5);
-sun.addEventListener("input", () => { setTime(+sun.value); store.set("theme", root.dataset.theme); });
-themeBtn.addEventListener("click", () => { setTime(isNight(+sun.value) ? 15.5 : 21); store.set("theme", root.dataset.theme); });
+// ---- day and night ----
+const themeBtn = $("#theme"), setTheme = (v) => { root.dataset.theme = v; themeBtn.setAttribute("aria-label", v === "dark" ? themeBtn.dataset.day : themeBtn.dataset.night); };
+setTheme(root.dataset.theme); themeBtn.addEventListener("click", () => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); store.set("theme", root.dataset.theme); });
 
-// ---- the opening of a first visit (src/intro.js); the head of the page decides whether it is played ----
-let raised; const model = new Promise((ok) => { raised = ok; }); let opening = root.classList.contains("intro");
-async function overture() {
-  store.set("intro", "1"); let run; try { [run] = await Promise.all([import(`./intro.js?v=${D.verIntro}`), Promise.race([Promise.all(["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))), wait(1500)])]); } catch { opening = false; root.classList.remove("intro", "sketch"); model.then((t) => t?.build()); return; }
-  window.introOn = true; scrollTo({ top: 0, behavior: "instant" }); const hour = +sun.value; await run.play({ words: D.intro, photo: `${D.up}assets/img/photo-160.webp`, tower: model, hour, setTime, wide: wide.matches }); opening = false;
-}
-if (opening) overture();
-
-// ---- the tower: one 3D model that plays the hero and, further down, the story of how a project is built ----
-const stage = $("#stage"), story = $("#story"), storyStage = $("#story-stage"), labels = $$("#dirs a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
-const day = new Date(), festive = (day.getMonth() === 11 && day.getDate() >= 18) || (day.getMonth() === 0 && day.getDate() <= 14); // New Year on the site
-function poster() { stage.querySelector("canvas")?.remove(); leads.remove(); raised(null); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
-async function raise() {
-  const canvas = $("#tower"); let make; try { [{ createTower: make }] = await Promise.all([import(`./tower.js?v=${D.ver}`), ...["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))]); } catch { return poster(); }
-  const lines = labels.map(() => leads.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"))); let ends = [];
-  const measure = () => { const s = stage.getBoundingClientRect(); ends = labels.map((a) => { const b = a.getBoundingClientRect(); return [b.left - s.left - 6, b.top - s.top + b.height / 2]; }); };
-  const now = $("#now"), show = (i) => { labels.forEach((a, k) => { a.classList.toggle("on", k === i); lines[k].setAttribute("class", k === i ? "on" : ""); }); if (i >= 0) { now.href = labels[i].hash; now.dataset.floor = i; $("span", now).replaceWith($("span", labels[i]).cloneNode(true)); now.hidden = false; } };
-  measure();
-  try {
-    tower = make({
-      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff", "#dfe8ff", "#cfeef5", "#cfdcff", "#ffe3b0", "#ffc4d2"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive, asleep: opening,
-      layout: (w, h, part) => {
-        if (part === "story") return wide.matches ? { x: 0.36, y: 0.57, span: 64, wide: 92 } : { x: 0.5, y: 0.57, span: 62, wide: 56 };
-        if (!wide.matches) return { x: 0.425, y: 0.47, span: 66, wide: 63, zoom: 1 };
-// between the words, wherever they end in this language, and the lists of floors; the model reaches 31 m to the left of its middle and 23.5 m to the right
-        const words = document.createRange(); words.selectNodeContents($(".hero .lead")); const from = Math.max(...[...words.getClientRects(), ...$$(".hero h1 span span").map((e) => e.getBoundingClientRect())].map((r) => r.right)) + 14, room = $("#annex").getBoundingClientRect().left - 12 - from, m = Math.min(room / 54.5, h / 68);
-        return { x: (from + room / 2 + 3.75 * m) / w, y: 0.58, span: 68, wide: w / m, zoom: 0.08 };
-      },
-      onSky: (s, part) => { const c = (x) => "#" + x.getHexString(), at = part === "story" ? storyStage : root; at.style.setProperty("--sky-a", c(s.top)); at.style.setProperty("--sky-b", c(s.bottom)); if (at === root) root.style.setProperty("--head", c(s.top)); },
-      onFrame: (at, built) => { const listed = roomy.matches; leads.style.opacity = built < 1 || (!listed && tower.opened > 7) ? 0 : 1; at.forEach(([x, y], i) => { if (i > 7 && !listed) return lines[i].removeAttribute("d"); const [lx, ly] = ends[i]; lines[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${Math.max(x, lx - 26).toFixed(1)} ${ly.toFixed(1)}H${lx.toFixed(1)}`); }); },
-      onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; }, onGo: (i) => enter(i, labels[i].hash),
-    });
-  } catch (e) { console.warn("3D is not available here:", e); return poster(); }
-  raised(tower); tower.time(+sun.value, true); if (still) tower.open(7); else tower.stir(1.4);
-  // the canvas moves between its two places; they are never on the screen together
-  let follow = () => {}; const at = new Map([[stage, false], [storyStage, false]]), place = () => { const host = at.get(stage) || still ? stage : at.get(storyStage) ? storyStage : null; if (host && canvas.parentNode !== host) { host.prepend(canvas); tower.part(host === stage ? "hero" : "story"); } if (at.get(stage) || at.get(storyStage)) { tower.resume(); follow(); } else tower.pause(); };
-  for (const box of at.keys()) { watch(box, (on) => { at.set(box, on); place(); }, 0.01); new ResizeObserver(() => { if (box === stage) measure(); if (canvas.parentNode === box) tower.resize(); }).observe(box); }
-  if (!still) { story.classList.add("on"); const steps = $$("li", story), mark = [0.35, 1.94, 2.86, 3.62, 5]; // place in the story when a step stands in the middle
-    follow = () => { if (!at.get(storyStage)) return; const from = wide.matches ? 64 : storyStage.getBoundingClientRect().bottom, mid = (from + innerHeight) / 2, c = steps.map((li) => { const r = li.firstElementChild.getBoundingClientRect(); return r.top + r.height / 2 - mid; }), i = c.findIndex((v) => v > 0); const v = i === 0 ? mark[0] * Math.max(0, 1 - c[0] / innerHeight) : i < 0 ? 5 : mark[i - 1] + (mark[i] - mark[i - 1]) * (-c[i - 1] / (c[i] - c[i - 1])); tower.story(v); steps.forEach((li, k) => li.classList.toggle("here", Math.abs(c[k]) === Math.min(...c.map(Math.abs)))); };
-    addEventListener("scroll", () => follow(), { passive: true }); }
-  let leaned = 0; if (!still) addEventListener("scroll", () => { const a = -Math.min(1, scrollY / innerHeight) * 0.5; if (a !== leaned) tower.nudge(a - leaned); leaned = a; }, { passive: true }); // turns a little as the page leaves the hero, and back
-  // a floor is entered by flying into its screen
-  const veil = $("#veil"); let flying = false;
-  async function enter(i, hash) {
-    if (flying) return; const to = $(hash); flying = true; const hero = $("#top"), near = scrollY < innerHeight * 0.6; hero.classList.toggle("diving", near && !still); const flew = near && (await tower.dive(i)); if (!flew) { flying = false; hero.classList.remove("diving"); location.hash = hash; return; }
-    veil.style.background = getComputedStyle(to.closest("section")).backgroundColor; veil.classList.add("on"); await wait(170); to.scrollIntoView({ behavior: "instant" }); history.pushState(null, "", hash); tower.land(); hero.classList.remove("diving"); await wait(60); veil.classList.remove("on"); flying = false; settle(to);
-  }
-  let last = "mouse", timer; addEventListener("pointerdown", (e) => { last = e.pointerType; if (e.target === canvas) touched = true; }, true);
-  labels.forEach((a, i) => {
-    a.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(timer); timer = setTimeout(() => { touched = true; tower.skip(); tower.open(i); }, 110); });
-    a.addEventListener("pointerleave", () => clearTimeout(timer)); a.addEventListener("focus", () => { if (last !== "touch") { touched = true; tower.open(i); } });
-    a.addEventListener("click", (e) => { e.preventDefault(); touched = true; if (last === "touch" && tower.opened !== i) { tower.skip(); tower.open(i); } else enter(i, a.hash); }); // on a phone the first tap opens the floor, the second goes there
-  });
-  now.addEventListener("click", (e) => { e.preventDefault(); enter(+now.dataset.floor, now.hash); }); $(".hero .acts .main").addEventListener("click", (e) => { e.preventDefault(); touched = true; enter(7, "#archivision"); });
-}
-{ const io = new IntersectionObserver((x) => { if (!x.at(-1).isIntersecting) return; io.disconnect(); (window.requestIdleCallback || setTimeout)(raise, { timeout: 600 }); }, { rootMargin: "200px" }); io.observe(stage); }
+// ---- the first screen: a wish, the crew and the project behind it ----
+document.fonts.load("800 80px Onest", D.ask.word).catch(() => {}).finally(() => ask(D.ask, { still }));
+if (!still) drawPictures($$(".shots img, .works .pic img, .works .pic > svg, .phones .ph img, .kit img, .steps img, .certs .fr img"));
 
 /** After a jump the floors that were passed finish loading and push the page down: stay at the door until that is over or the visitor moves. */
 async function settle(to) {
@@ -94,13 +35,10 @@ async function settle(to) {
 }
 addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) settle(document.getElementById(id)); });
 
-$("#replay").addEventListener("click", async () => { if (still || opening) return; scrollTo({ top: 0, behavior: "instant" }); await wait(350); opening = true; root.classList.add("intro", "sketch"); tower?.clear(); overture(); });
-
-// ---- header, menu, the lift ----
+// ---- header and menu ----
 const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
 burger.addEventListener("click", () => menu(!nav.classList.contains("open"))); nav.addEventListener("click", () => menu(false)); addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
-const stops = $$("#lift a"), spots = $$("main > section[id]"), mark = (id) => { for (const a of [...stops, ...$$("a", nav)]) a.toggleAttribute("aria-current", a.hash === "#" + id); $("#lift").classList.toggle("in", id !== "top" && id !== "thanks"); };
-{ const cabin = $("#lift .cabin"), rooms = stops.map((a) => $(a.hash)); let asked = false; const ride = () => { asked = false; const mid = innerHeight * 0.45, r = rooms.map((e) => e.getBoundingClientRect()); let k = -1; r.forEach((b, i) => { if (b.top <= mid) k = i; }); const f = k < 0 ? 0 : Math.min(1, (mid - r[k].top) / r[k].height); cabin.style.opacity = k < 0 ? 0 : 1; cabin.style.transform = `translateY(${Math.max(0, k + (k < rooms.length - 1 ? Math.max(0, f * 6 - 5) : 0)) * 42}px)`; }; addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(ride); } }, { passive: true }); ride(); }
+const spots = $$("main > section[id]"), mark = (id) => { for (const a of $$("a", nav)) a.toggleAttribute("aria-current", a.hash === "#" + id); };
 { const io = new IntersectionObserver((x) => x.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: "-45% 0px -54% 0px" }); spots.forEach((s) => io.observe(s)); }
 
 // ---- before / after line ----
@@ -255,7 +193,7 @@ const INKS = ["#0d7a86", "#2467d8", "#e2552d", "#7a4fd0", "#17845a", "#d4387a", 
 const hand = (name, color, boss) => { const e = el("div", { className: "cur" + (boss ? " boss" : ""), innerHTML: `<svg viewBox="0 0 24 24"><path d="${ARROW}" stroke-linejoin="round"/></svg><span></span>` }); e.style.setProperty("--c", color); $("span", e).append(...(boss ? [el("img", { src: `${D.up}assets/img/photo-160.webp`, alt: "" })] : []), name); return e; };
 const glide = (e, from, to, ms, ease = smooth) => e.animate([{ transform: `translate(${from[0]}px,${from[1]}px)` }, { transform: `translate(${(from[0] + to[0]) / 2 + (to[1] - from[1]) * 0.18}px,${(from[1] + to[1]) / 2 - (to[0] - from[0]) * 0.12}px)`, offset: 0.55 }, { transform: `translate(${to[0]}px,${to[1]}px)` }], { duration: ms, easing: ease, fill: "forwards" }).finished;
 {
-  const box = $("#thanks"), cv = $("canvas", box), g = cv.getContext("2d"), shape = new Path2D(ARROW), me = hand(D.you, "#ffb43a"); let W = 0, H = 0, dots = [], shift = 0, shiftTo = 0, raf = 0, last = 0, mouse = null, act = 0, size = 16, joint = 0, hit = [0, 0], since = 0, spread = 0; const paint = $(".paint", box); me.style.opacity = 0; me.style.zIndex = 3; box.append(me); box.classList.add("bare");
+  const box = $("#thanks"), cv = $("canvas", box), g = cv.getContext("2d"), shape = new Path2D(ARROW), me = hand(D.you, "#ffb43a"); $("span", me).style.color = "#1e1400"; let W = 0, H = 0, dots = [], shift = 0, shiftTo = 0, raf = 0, last = 0, mouse = null, act = 0, size = 16, joint = 0, hit = [0, 0], since = 0, spread = 0; const paint = $(".paint", box); me.style.opacity = 0; me.style.zIndex = 3; box.append(me); box.classList.add("bare");
   /** places a cursor on every cell of the letters */
   function spell() {
     W = box.clientWidth; H = box.clientHeight; const q = Math.min(2, devicePixelRatio || 1); cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);

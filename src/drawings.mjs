@@ -1,6 +1,6 @@
 // Everything that is drawn by code at build time: the floor plan, the paper notebook, covers and icons.
 import fs from "node:fs";
-const plan = JSON.parse(fs.readFileSync(new URL("./tower/plan.json", import.meta.url)));
+const plan = JSON.parse(fs.readFileSync(new URL("./plan.json", import.meta.url)));
 export const pieces = JSON.parse(fs.readFileSync(new URL("./pieces.json", import.meta.url)));
 const n = (v) => +v.toFixed(2);
 
@@ -10,8 +10,8 @@ export const icons = {
   play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>', drag: '<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>', send: '<path d="M21 4L3 11l6 2.500L18 7l-7 8v5l3-4 4 2z"/>',
 };
 
-/** The mark: a tower with one floor pulled out. */
-export const mark = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path d="M20 6h30v10H20zM20 32h30v10H20zM20 45h30v13H20z" fill="#fff"/><path d="M8 19h30v10H8z" fill="#ffb43a"/></svg>`;
+/** The mark: the cursor of the crew's boss and one of the crew. */
+export const mark = (size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path d="M40 8l15 6-6.5 3-3 6.5z" fill="#fff"/><path d="M10 12l12 40 7.5-15.5L45 29z" fill="#ffb43a"/></svg>`;
 
 // ---- the drawing over the top view ----
 // The picture was taken by a camera looking straight down, so the plan at wall height fits it exactly: x -2.2..29.6 m, y -3..19.6 m.
@@ -38,15 +38,6 @@ export function planDrawing(names) {
   const dim = `M${X(7.4)} ${Y(-1.35)}H${X(21.8)}M${X(-1.25)} ${Y(0)}V${Y(18.6)}M${X(-1.5)} ${Y(-0.25)}l.5 -.5M${X(-1.5)} ${Y(18.35)}l.5 -.5M${X(7.15)} ${Y(-1.6)}l.5 -.5M${X(21.55)} ${Y(-1.6)}l.5 -.5`;
   const label = names.map((s, i) => { const r = roomOf(i), x = X((r.x0 + r.x1) / 2), y = Y((r.y0 + r.y1) / 2), k = Math.min(0.78, ((r.x1 - r.x0) * 1.62) / s.length); return `<text x="${x}" y="${n(y - 0.05)}" font-size="${n(k)}" font-weight="700">${s}</text><text x="${x}" y="${n(y + 0.85)}" font-size=".66">${r.area.toFixed(1)} m²</text>`; }).join("");
   return `<svg viewBox="0 0 ${n(X1 - X0)} ${n(Y1 - Y0)}" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="${grid}" stroke="#dcebec" stroke-width=".03"/><path d="${thin + dim}" fill="none" stroke="#0b7a87" stroke-width=".06"/><path d="${solid}" fill="#0b2530"/><g fill="#0b2530" text-anchor="middle" font-family="Onest,sans-serif">${label}<text x="${X(14.6)}" y="${Y(-2.35)}" font-size=".72" fill="#0b7a87">27 400</text><text transform="translate(${X(-1.55)} ${Y(9.3)})rotate(-90)" font-size=".72" fill="#0b7a87">18 600</text></g></svg>`;
-}
-
-/** the same plan as thin lines on nothing: a watermark behind every storey of the page */
-export function planLines() {
-  let d = ""; const rect = (x0, y0, x1, y1) => { d += `M${X(x0)} ${Y(y1)}h${n(x1 - x0)}v${n(y1 - y0)}h${n(x0 - x1)}z`; };
-  for (const [x0, y0, x1, y1, t] of plan.floor) { const h = t / 2, along = x0 !== x1; along ? rect(x0 - (t >= 0.3 ? h : 0), y0 - h, x1 + (t >= 0.3 ? h : 0), y0 + h) : rect(x0 - h, y0, x0 + h, y1); }
-  for (const [x0, y0, x1, y1] of plan.balconies) rect(x0, y0, x1, y1); const [sx, sy, sw, sd] = plan.stairs[0]; for (let i = 0; i <= 14; i++) d += `M${X(sx - sw / 2)} ${Y(sy - sd / 2 + (sd * i) / 14)}h${sw}`;
-  for (const [cx, cy, ang, , w] of plan.doors) d += Math.abs(ang) < 0.1 ? `M${X(cx - w / 2)} ${Y(cy)}v${-w}A${w} ${w} 0 0 1 ${X(cx + w / 2)} ${Y(cy)}` : `M${X(cx)} ${Y(cy - w / 2)}h${w}A${w} ${w} 0 0 0 ${X(cx)} ${Y(cy + w / 2)}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(X1 - X0)} ${n(Y1 - Y0)}"><path d="${d}" fill="none" stroke="#fff" stroke-width=".07"/></svg>`;
 }
 
 // ---- the paper notebook: the same sample accounts as on the app's screen ----

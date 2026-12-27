@@ -1,16 +1,18 @@
 // Builds index.html (Uzbek), en/index.html and ru/index.html from src/content.mjs. No packages needed: node build.mjs
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { about, block, contact, facts, footer, how, intro, more, person, projects, skills, thanks, ui } from "./src/content.mjs";
-import { covers, icons, mark, notebook, pieces, planDrawing, planLines, roomBox } from "./src/drawings.mjs";
+import { about, ask, block, contact, crew, facts, footer, how, more, person, projects, skills, thanks, ui } from "./src/content.mjs";
+import { covers, icons, mark, notebook, pieces, planDrawing, roomBox } from "./src/drawings.mjs";
 
 const LANGS = ["uz", "en", "ru"], read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const css = read("./src/style.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/ ?([{};,>]) ?/g, "$1").replace(/;}/g, "}").trim();
 fs.mkdirSync("assets", { recursive: true });
-fs.copyFileSync("src/app.js", "assets/app.js"); fs.copyFileSync("src/intro.js", "assets/intro.js"); fs.writeFileSync("assets/plan-lines.svg", planLines());
+
 const stamp = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex").slice(0, 8);
-const ver = { app: stamp("assets/app.js"), tower: stamp("assets/tower.js"), intro: stamp("assets/intro.js") };
+// every script names the exact version of the ones it loads, so a browser never mixes old and new
+const script = (name, uses = {}) => { let s = read("./src/" + name); for (const [n, v] of Object.entries(uses)) s = s.replaceAll(`"./${n}"`, `"./${n}?v=${v}"`); fs.writeFileSync("assets/" + name, s); return stamp("assets/" + name); };
+const draw = script("draw.js"), scenes = script("scenes.js"), askJs = script("ask.js", { "draw.js": draw, "scenes.js": scenes }), ver = { app: script("app.js", { "ask.js": askJs, "draw.js": draw }) };
 const sizes = JSON.parse(read("./src/sizes.json")); // picture name -> [width, height] of the largest file, and its widths
 
 function page(lang) {
@@ -22,14 +24,12 @@ function page(lang) {
   };
   const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;
   const out = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "");
-  const level = (n) => `${n > 1 ? "+" : ""}${((n - 1) * 3.6).toFixed(3)}`, floorName = (n) => t(ui.floor).replace("{n}", n);
-  const state = (s) => `<span class="state ${s}">${T(ui[s])}</span>`;
+    const state = (s) => `<span class="state ${s}">${T(ui[s])}</span>`;
   const tg = `https://t.me/${person.telegram}`, cv = up + person.cv, name = T(person.name);
   const nav = [["#archivision", ui.nav.work], ["#how", ui.nav.how], ["#about", ui.nav.about], ["#contact", ui.nav.contact]];
   const stops = [...projects.map((p) => [p.floor, p.id, p.name, p.short]), [3, "more", t(more.name), more.short], [2, "about", t(about.name), about.short], [1, "contact", t(contact.name), contact.short]];
   const units = [block.soc, block.qalqon, ...block.cards], fresh = `<i class="fresh">${T(ui.fresh)}</i>`; // storeys of the security block, S5 first
 
-  const headline = () => { const [a, b] = t(ui.headline).split(/(?<=\.) /), words = (x, cls) => x.split(" ").map((w, i) => `<span class="${cls}" style="--i:${i}">${esc(w)}</span>`).join(" "); return `<h1 aria-label="${T(ui.headline)}"><span aria-hidden="true">${words(a, "brick")} ${words(b, "draft")}</span></h1>`; };
   const head = `<header class="head"><div class="head-in">
 <a class="logo" href="#top"><img src="${up}assets/img/photo-160.webp" width="36" height="36" alt=""><span class="full">${name}</span><span class="brief">Rahmatjon</span></a>
 <nav class="nav" id="nav" aria-label="${T(ui.menu)}">${nav.map(([h, s]) => `<a href="${h}">${T(s)}</a>`).join("")}</nav>
@@ -39,23 +39,15 @@ function page(lang) {
 <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${T(ui.menu)}">${ic("menu")}</button>
 </div></header>`;
 
-  const hero = `<section class="hero" id="top">
-<div class="hero-text wrap">
-<p class="me"><img src="${up}assets/img/photo-160.webp" width="60" height="60" alt="${name}"><span><b>${name}</b>${T(ui.role)}</span></p>
-${headline()}
-<p class="lead">${T(ui.lead)}</p>
-<p class="acts"><a class="btn main" href="#archivision">${T(ui.seeWork)}</a><a class="btn line" href="${cv}" download>${ic("down")}${T(ui.cv)}</a><a class="btn quiet" href="${tg}" target="_blank" rel="noopener">${T(ui.write)}</a></p>
-<p class="avail"><i></i>${T(ui.available)}</p>
-</div>
-<div class="stage" id="stage"><noscript><img src="${up}assets/img/tower-day.webp" alt="${T(ui.towerLabel)}"></noscript>
-<canvas id="tower" role="img" aria-label="${T(ui.towerLabel)}"></canvas><svg class="leads" id="leads" aria-hidden="true"></svg>
-<div class="dirs" id="dirs"><ol class="floors" id="floors" aria-label="${T(ui.floors)}">${stops.map(([n, id, nm, s]) => `<li><a href="#${id}" data-floor="${n - 1}"><b>${n}</b><span>${esc(nm)}<small>${T(s)}</small></span></a></li>`).join("")}</ol>
-<div class="floors annex" id="annex"><p id="annex-l">${T(block.name)}</p><ol aria-labelledby="annex-l">${units.map((x) => `<li><a href="#${x.id}" data-floor="${7 + x.floor}"><b>S${x.floor}</b><span>${x.name}${x.fresh ? `<i class="fresh${x.status === "wip" ? " go" : ""}">${T(x.status === "wip" ? ui.going : ui.fresh)}</i>` : ""}<small>${T(x.short)}</small></span></a></li>`).join("")}</ol></div></div>
-<a class="now" id="now" href="#archivision" hidden><span></span>${ic("down")}<span class="vh">${T(ui.openFloor)}</span></a>
-</div>
-<div class="hero-foot wrap"><p>${T(ui.towerNote)}</p>
-<label class="sun" for="sun"><span>${T(ui.sun)}</span><input id="sun" type="range" min="0" max="23.9" step="0.1" value="15.5"><output id="clock" for="sun">15:30</output></label></div>
-</section>`;
+  // ---- the first screen: what the visitor can ask for and the project behind it ----
+  const all = Object.fromEntries([...projects.map((p) => [p.id, { ...p, demo: true }]), ["soc-analyzer", { ...block.soc, demo: true }], ["qalqon", { ...block.qalqon, demo: true, gallery: [["s4", ...block.qalqon.claim]] }], ["yotoqxona", more.items.find((x) => x.name === "Mening Yotoqxonam")]]);
+  const wishes = ask.list.map((w) => { const p = all[w.id] || [...more.items, ...block.cards].find((x) => (Array.isArray(x.name) ? x.name[0] : x.name) === w.of), shots = (p.gallery.length ? p.gallery : p.img && !p.img.startsWith("svg:") ? [[p.img, p.name, p.name, p.name]] : p.floor && sizes["s" + p.floor] ? [["s" + p.floor, p.name, p.name, p.name]] : []).map((g) => { const z = sizes[g[0]].widths; return [`${up}assets/img/${g[0]}-${z.at(-1)}.webp`, `${up}assets/img/${g[0]}-${z[0]}.webp`, t(g[L + 1])]; }); return { id: w.id, name: t(p.name), claim: t(w.claim || p.claim || p.type), ask: t(w.ask), chip: w.chip && t(w.chip), words: w.words, shape: w.shape, paint: w.paint, tests: w.tests || 0, wip: p.status === "wip", demo: p.demo === true, shots, to: "#" + (p.id || "more") }; });
+  const hero = `<section class="hero" id="top"><i class="wash"></i><canvas class="swarm" aria-hidden="true"></canvas>
+<div class="hello wrap"><p class="me"><img src="${up}assets/img/photo-160.webp" width="60" height="60" alt="${name}"><span><b>${name}</b>${T(ui.role)}</span></p><div class="gap" aria-hidden="true"></div>
+<h1>${T(ask.title)}</h1><p class="acts"><a class="btn main" href="${cv}" download>${ic("down")}${T(ui.cv)}</a><a class="btn line" href="${tg}" target="_blank" rel="noopener">${T(ui.write)}</a><span class="avail"><i></i>${T(ui.available)}</span></p></div>
+<div class="tell" aria-live="polite"><p class="have off"></p><h2 class="off"></h2><p class="claim off"></p><ul class="log"></ul><div class="strip off"></div><p><a class="btn main off" href="#more"></a></p></div>
+<figure class="screen"><canvas role="img"></canvas></figure>
+<form class="askbar"><div class="chips" role="group" aria-label="${T(ask.field)}">${wishes.filter((w) => w.chip).map((w) => `<button type="button" data-id="${w.id}">${esc(w.chip)}</button>`).join("")}</div><label for="wish"><span class="vh">${T(ask.field)}</span><input id="wish" autocomplete="off" maxlength="160" placeholder="${T(ask.field)}"><button type="submit" aria-label="${T(ask.send)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></label></form></section>`;
 
   const factsHtml = `<section class="facts wrap" id="facts"><h2>${T(facts.title)}</h2>
 <div class="shtamp"><div class="who">${pic("photo", t(person.name), { w: "(min-width:900px) 300px, 112px" })}<p><b>${name}</b>${T(ui.role)}</p></div>
@@ -66,7 +58,7 @@ ${headline()}
 
   const max = Math.max(...how.tests.map((x) => x[1]));
   const howHtml = `<section class="how" id="how"><div class="wrap"><h2>${T(how.title)}</h2><p class="lead">${T(how.lead)}</p></div>
-<div class="story" id="story"><div class="story-stage" id="story-stage"></div><ol class="steps wrap">${how.steps.map(([h, me, ai], i) => `<li><div>${pic("step-" + (i + 1), "", { w: "(min-width:900px) 230px, 116px" })}<h3>${T(h)}</h3><p><b>${T(how.me)}:</b> ${T(me)}</p><p class="ai"><b>${T(how.ai)}:</b> ${T(ai)}</p></div></li>`).join("")}</ol></div>
+<div class="story" id="story"><ol class="steps wrap">${how.steps.map(([h, me, ai], i) => `<li><div>${pic("step-" + (i + 1), "", { w: "(min-width:900px) 230px, 116px" })}<h3>${T(h)}</h3><p><b>${T(how.me)}:</b> ${T(me)}</p><p class="ai"><b>${T(how.ai)}:</b> ${T(ai)}</p></div></li>`).join("")}</ol></div>
 <div class="wrap"><div class="tests"><div><h3>${T(how.testsTitle)}</h3><ul class="bars">${how.tests.map(([n, v]) => `<li><span>${n}</span><i style="--v:${(v / max).toFixed(3)}">${v}</i></li>`).join("")}</ul><p class="note">${T(how.testsNote)}</p></div>
 <div><h3>${T(how.toolsTitle)}</h3><ul class="tools">${how.tools.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div></section>`;
 
@@ -97,8 +89,8 @@ ${headline()}
     savdo: (p) => `<div class="phones">${compare(pic("sv-home", t(p.play.app), { w: "340px" }), notebook, p.play.paper, p.play.app, p.play.drag, 55)}<div><div class="others"><div class="ph">${pic("sv-prof", t(p.gallery[0].slice(1)), { w: "290px" })}</div><div class="ph">${pic("sv-hist", t(p.gallery[1].slice(1)), { w: "290px" })}</div></div><p class="note">${T(p.play.note)}</p></div></div>`,
   };
   const shots = (list, group) => `<div class="shots">${list.map((g) => `<button type="button" data-shot="${up}assets/img/${g[0]}-${sizes[g[0]].widths.at(-1)}.webp" data-group="${group}" data-text="${esc(g[L + 1])}">${pic(g[0], g[L + 1], { w: "300px" })}</button>`).join("")}</div>`;
-  const floors = projects.map((p) => `<section class="floor" id="${p.id}" style="--paint:var(--${p.id});--plan:url(${up}assets/plan-lines.svg)"><div class="wrap">
-<div class="fh"><div><p class="lvl"><b>${floorName(p.floor)}</b><span>${level(p.floor)}</span>${state(p.status)}<span>${T(ui.vibe)}</span></p><h2 style="margin-top:14px">${p.name}</h2><p class="claim">${T(p.claim)}</p></div>
+  const floors = projects.map((p) => `<section class="floor" id="${p.id}" style="--paint:var(--${p.id})"><div class="wrap">
+<div class="fh"><div><p class="lvl">${state(p.status)}<span>${T(ui.vibe)}</span></p><h2 style="margin-top:14px">${p.name}</h2><p class="claim">${T(p.claim)}</p></div>
 <div><p>${T(p.text)}</p><p class="links">${p.links.map(([u, s, n], i) => `<a class="btn ${i ? "quiet" : "main"}" href="${u}"${out(u)}>${T(s)}</a>${n ? `<small>${T(n)}</small>` : ""}`).join("") || `<small>${T(ui.privateCode)}</small>`}</p></div></div>
 <div class="live">${live[p.id](p)}</div>
 <ul class="nums">${p.numbers.map(([b, s]) => `<li><b>${b}</b><span>${T(s)}</span></li>`).join("")}</ul>
@@ -106,24 +98,24 @@ ${headline()}
 </div></section>`).join("\n");
 
   // ---- the security block: two storeys to try and three cards ----
-  const works = (list) => list.map((x) => { const svg = x.img.startsWith("svg:") && covers[x.img.slice(4)], g = x.gallery, nm = t(x.name); const cover = svg || pic(x.img, nm, { w: "(min-width:1080px) 290px, (min-width:620px) 46vw, 92vw" }); return `<li${x.id ? ` id="${x.id}"` : ""}>${g.length ? `<button class="pic" type="button" data-shot="${up}assets/img/${g[0][0]}-${sizes[g[0][0]].widths.at(-1)}.webp" data-group="${esc(nm)}" data-text="${esc(g[0][L + 1])}">${cover}</button>${g.slice(1).map((s) => `<button hidden data-shot="${up}assets/img/${s[0]}-${sizes[s[0]].widths.at(-1)}.webp" data-group="${esc(nm)}" data-text="${esc(s[L + 1])}"></button>`).join("")}` : `<div class="pic">${cover}</div>`}<h3>${x.floor ? `<b class="tag">S${x.floor}</b>` : ""}${esc(nm)}${x.fresh ? fresh : ""}</h3>${state(x.status)}<p>${T(x.text)}</p><p class="soft">${esc(x.tags.join(", "))}</p>${x.link || x.demo ? `<p class="links">${[[x.demo, more.demo], [x.link, more.code]].filter(([u]) => u).map(([u, s]) => `<a href="${u}" target="_blank" rel="noopener">${T(s)}<span class="vh">: ${esc(nm)}</span></a>`).join("")}</p>` : ""}</li>`; }).join("");
+  const works = (list) => list.map((x) => { const svg = x.img.startsWith("svg:") && covers[x.img.slice(4)], g = x.gallery, nm = t(x.name); const cover = svg || pic(x.img, nm, { w: "(min-width:1080px) 290px, (min-width:620px) 46vw, 92vw" }); return `<li${x.id ? ` id="${x.id}"` : ""}>${g.length ? `<button class="pic" type="button" data-shot="${up}assets/img/${g[0][0]}-${sizes[g[0][0]].widths.at(-1)}.webp" data-group="${esc(nm)}" data-text="${esc(g[0][L + 1])}">${cover}</button>${g.slice(1).map((s) => `<button hidden data-shot="${up}assets/img/${s[0]}-${sizes[s[0]].widths.at(-1)}.webp" data-group="${esc(nm)}" data-text="${esc(s[L + 1])}"></button>`).join("")}` : `<div class="pic">${cover}</div>`}<h3>${esc(nm)}${x.fresh ? fresh : ""}</h3>${state(x.status)}<p>${T(x.text)}</p><p class="soft">${esc(x.tags.join(", "))}</p>${x.link || x.demo ? `<p class="links">${[[x.demo, more.demo], [x.link, more.code]].filter(([u]) => u).map(([u, s]) => `<a href="${u}" target="_blank" rel="noopener">${T(s)}<span class="vh">: ${esc(nm)}</span></a>`).join("")}</p>` : ""}</li>`; }).join("");
   const inside = (x) => `<details><summary>${T(ui.details)}</summary><ul class="points">${x.points.map((y) => `<li>${T(y)}</li>`).join("")}</ul><p class="tags"><b>${T(ui.stack)}:</b> ${esc(x.tags.join(", "))}</p></details>`;
-  const unit = (x, links, live, foot) => `<article class="unit" id="${x.id}"><div class="fh"><div><p class="lvl"><b>S${x.floor}</b><span>${level(x.floor)}</span>${state(x.status)}<span>${T(ui.vibe)}</span></p><h3 class="big">${x.name}${x.fresh ? fresh : ""}</h3><p class="claim">${T(x.claim)}</p></div><div><p>${T(x.text)}</p>${links}</div></div><div class="live"><h4>${T(x.play.title)}</h4>${live}</div>${foot}</article>`;
+  const unit = (x, links, live, foot) => `<article class="unit" id="${x.id}"><div class="fh"><div><p class="lvl">${state(x.status)}<span>${T(ui.vibe)}</span></p><h3 class="big">${x.name}${x.fresh ? fresh : ""}</h3><p class="claim">${T(x.claim)}</p></div><div><p>${T(x.text)}</p>${links}</div></div><div class="live"><h4>${T(x.play.title)}</h4>${live}</div>${foot}</article>`;
   const hunt = (p) => `<div class="hunt" data-hunt><ol class="chain">${p.steps.map(([n, h, s, bad], i) => `<li${bad ? ' class="bad"' : ""} style="--i:${i}"><time>${h}</time><div><b>${n}</b><span>${T(s)}</span></div></li>`).join("")}</ol>
 <div class="case"><p class="sev" data-wait="${T(p.watching)}">${T(p.level)}</p><p class="sum">${T(p.sum).replace(/\{(\d)\}/g, "<b>$1</b>")}</p><div><p class="soft">${T(p.ways)}</p><ul>${p.attack.map(([c, s]) => `<li><b>${c}</b>${T(s)}</li>`).join("")}</ul></div><p class="soft">${T(p.who)}</p><button class="btn main" type="button" hidden>${T(p.again)}</button></div></div>`;
   const sms = (p) => `<div class="sms" data-sms><div class="phone"><p class="soft">${T(p.from)}</p><blockquote><p>${T(p.sms[0].text)}</p>${L === 1 ? `<small>${esc(p.sms[0].gloss)}</small>` : ""}</blockquote><p class="acts"><button class="btn line" type="button" data-say="0">${T(p.real)}</button><button class="btn line" type="button" data-say="1">${T(p.scam)}</button></p></div>
 <div class="score"><p class="big" aria-hidden="true"><b>?</b><span>/ 100</span></p><div class="meter" aria-hidden="true"><i></i></div><p class="says" role="status">${T(p.ask)}</p><ul></ul><button class="btn main" type="button" hidden>${T(p.next)}</button><small>${T(p.note)}</small></div></div>`;
-  const { soc, qalqon } = block, blockHtml = `<section class="floor block" id="security" style="--paint:var(--security);--plan:url(${up}assets/plan-lines.svg)"><div class="wrap">
-<div class="fh"><div><p class="lvl"><b>S1–S5</b><span>${level(1)} … ${level(5)}</span></p><h2 style="margin-top:14px">${T(block.name)}</h2><p class="claim">${T(block.claim)}</p></div><div><p>${T(block.text)}</p></div></div>
+  const { soc, qalqon } = block, blockHtml = `<section class="floor block" id="security" style="--paint:var(--security)"><div class="wrap">
+<div class="fh"><div><h2 style="margin-top:14px">${T(block.name)}</h2><p class="claim">${T(block.claim)}</p></div><div><p>${T(block.text)}</p></div></div>
 ${unit(soc, `<p class="links"><a class="btn main" href="${soc.link}"${out(soc.link)}>${T(soc.demo)}</a><small>${T(soc.demoNote)} ${T(ui.privateCode)}</small></p>`, hunt(soc.play), `<ul class="nums">${soc.numbers.map(([b, s]) => `<li><b>${T(b)}</b><span>${T(s)}</span></li>`).join("")}</ul><div class="more-in">${inside(soc)}${shots(soc.gallery, soc.id)}</div>`)}
 ${unit(qalqon, `<p class="links"><small>${T(ui.privateCode)}</small></p>`, sms(qalqon.play), `<div class="more-in one">${inside(qalqon)}</div>`)}
 <ul class="works three">${works(block.cards)}</ul></div></section>`;
 
-  const moreHtml = `<section class="rest" id="more"><div class="wrap"><p class="lvl"><b>${floorName(more.floor)}</b><span>${level(more.floor)}</span></p><h2 style="margin-top:14px">${T(more.title)}</h2><p class="claim">${T(more.text)}</p>
+  const moreHtml = `<section class="rest" id="more"><div class="wrap"><h2 style="margin-top:14px">${T(more.title)}</h2><p class="claim">${T(more.text)}</p>
 <ul class="works">${works(more.items)}</ul>
 <div class="kit" id="skills"><h3>${T(skills.title)}${fresh}</h3><p>${T(skills.text)}</p><ul>${skills.items.map(([id, nm, s]) => `<li><button type="button" data-shot="${up}assets/img/sk-${id}-${sizes["sk-" + id].widths.at(-1)}.webp" data-group="skills" data-text="${esc(`${t(nm)}. ${t(s)}`)}">${pic("sk-" + id, t(nm), { w: "230px" })}</button><b>${T(nm)}</b><small>${T(s)}</small></li>`).join("")}</ul></div></div></section>`;
 
-  const aboutHtml = `<section class="about" id="about"><div class="wrap"><p class="lvl"><b>${floorName(about.floor)}</b><span>${level(about.floor)}</span></p><h2 style="margin-top:14px">${T(about.title)}</h2>
+  const aboutHtml = `<section class="about" id="about"><div class="wrap"><h2 style="margin-top:14px">${T(about.title)}</h2>
 <div class="bio"><div>${about.bio.map((x) => `<p>${T(x)}</p>`).join("")}</div><div><h3>${T(about.helpTitle)}</h3><ul class="help">${about.help.map((x) => `<li>${T(x)}</li>`).join("")}</ul></div></div>
 <h3>${T(about.stackTitle)}</h3><dl class="stack">${about.stack.map(([k, v, w]) => `<div><dt>${T(k)}</dt><dd>${esc(v)}</dd><dd>${esc(w)}</dd></div>`).join("")}</dl>
 <div class="two"><div><h3>${T(about.eduTitle)}</h3><ul class="plain">${about.edu.map((x, i) => `<li>${i ? T(x) : `<b>${T(x)}</b>`}</li>`).join("")}</ul></div><div><h3>${T(about.nowTitle)}</h3><ul class="plain">${about.now.map((x) => `<li>${T(x)}</li>`).join("")}</ul></div></div>
@@ -131,15 +123,15 @@ ${unit(qalqon, `<p class="links"><small>${T(ui.privateCode)}</small></p>`, sms(q
 
   const ways = [["telegram", "@" + person.telegram, tg], ["phone", person.phone, "tel:" + person.phone.replace(/ /g, "")], ["email", person.email, "mailto:" + person.email], ["linkedin", "rahmatjon-boboqulov", person.linkedin], ["github", person.github, "https://github.com/" + person.github]];
   const contactHtml = `<section class="contact" id="contact"><div class="wrap door-row"><div class="door"><img src="${up}assets/sayroq/me.webp" width="480" height="520" alt="${T(person.name)}" loading="lazy"><video muted playsinline preload="none" data-src="${up}assets/sayroq/me-acts.mp4"></video><p class="bubble">${T(contact.hello)}</p><i class="leaf"></i><i class="leaf r"></i></div>
-<div><p class="lvl"><b>${floorName(contact.floor)}</b><span>${level(contact.floor)}</span></p><h2 style="margin-top:14px">${T(contact.title)}</h2><p class="claim">${T(contact.text)}</p>
+<div><h2 style="margin-top:14px">${T(contact.title)}</h2><p class="claim">${T(contact.text)}</p>
 <form class="write" id="write" action="${tg}" target="_blank"><p id="topic-l"><b>${T(contact.topic)}</b></p><div class="chips" role="group" aria-labelledby="topic-l">${contact.topics.map(([n, m], i) => `<button type="button" data-msg="${T(m)}" aria-pressed="${!i}"${i ? "" : ' class="on"'}>${T(n)}</button>`).join("")}</div>
 <label for="msg">${T(contact.message)}</label><textarea id="msg" name="text" rows="3">${T(contact.topics[0][1])}</textarea>
 <p class="acts" style="margin-top:0"><button class="btn main" type="submit">${ic("send")}${T(contact.send)}</button><a class="btn line" id="mail" href="mailto:${person.email}">${T(contact.mail)}</a><button class="btn quiet" type="button" id="copy" data-done="${T(contact.copied)}">${T(contact.copy)}</button></p></form>
 <div class="ways">${ways.map(([k, v, u]) => `<a href="${u}"${out(u)}><span>${T(contact.labels[k])}</span><b>${esc(v)}</b></a>`).join("")}</div></div></div></section>
 <section class="thanks" id="thanks"><i class="paint"></i><canvas role="img" aria-label="RAHMATJON"></canvas><div class="wrap"><h2>${T(thanks.title)}</h2><p>${T(thanks.text)}</p></div></section>
-<footer class="foot"><div class="wrap"><p>${T(footer.made)}</p><span><a href="https://github.com/${person.github}/portfolio" target="_blank" rel="noopener">${T(footer.source)}</a></span><button type="button" id="replay">${T(footer.replay)}</button><a href="#top">${T(footer.top)}</a></div></footer>`;
+<footer class="foot"><div class="wrap"><p>${T(footer.made)}</p><span><a href="https://github.com/${person.github}/portfolio" target="_blank" rel="noopener">${T(footer.source)}</a></span><a href="#top">${T(footer.top)}</a></div></footer>`;
 
-  const data = { up, lang, you: t(thanks.you), ver: ver.tower, verIntro: ver.intro, intro: { ...Object.fromEntries(Object.entries(intro).map(([k, v]) => [k, k === "crew" ? v.map(t) : t(v)])), boss: t(person.name).split(" ").at(L ? 0 : -1) }, name: t(person.name), sign: "RAHMATJON", sheet: { name: t(person.name), sheet: t(ui.sheet), year: "2026", no: floorName(8) }, screens: ["me", "photo", "yotoqxona", "savdo", "kernella", "nazoratchi-kassa", "sayroq", "av-living"].concat(["s1", "s2", "s3", "s4", "s5"]).map((n) => (n === "me" ? `${up}assets/sayroq/me.webp` : `${up}assets/img/${n}-${sizes[n].widths.at(-1)}.webp`)), rooms: projects[0].rooms.map(t),
+  const data = { up, lang, you: t(thanks.you), name: t(person.name), ask: { ...Object.fromEntries(["word", "have", "wip", "plan", "code", "tests", "art", "drawn", "demo", "open", "noneTop", "noneName", "noneText", "noneBtn", "noneMsg"].map((k) => [k, t(ask[k])])), list: wishes, tour: wishes.filter((w) => w.chip).length, telegram: tg, crew: crew.map(t) }, rooms: projects[0].rooms.map(t),
     say: { ...Object.fromEntries(Object.entries(projects[1].play).map(([k, v]) => [k, t(v)])), langs: projects[1].langs.map((x) => ({ ...x, name: t(x.name), note: t(x.note) })), clips: JSON.parse(read("./src/clips.json")) }, pieces,
     till: { stock: projects[2].stock.map(([id, n, q, u, p, l]) => [id, t(n), q, t(projects[2].units[u]), p, l]), dishes: projects[2].dishes.map(([id, n, p, r, h]) => [t(n), p, r, h]), low: t(projects[2].play.low), out: t(projects[2].play.out), short: t(projects[2].play.short) },
     sms: { ...Object.fromEntries(["right", "wrong", "wrongSafe", "safe", "care", "danger", "clean", "ask"].map((k) => [k, t(qalqon.play[k])])), list: qalqon.play.sms.map((x) => [t(x.text), L === 1 ? x.gloss : "", x.scam, x.score, x.why.map(([w, s]) => [w, t(s)])]) },
@@ -157,11 +149,11 @@ ${unit(qalqon, `<p class="links"><small>${T(ui.privateCode)}</small></p>`, sms(q
 ${LANGS.map((x, i) => `<link rel="alternate" hreflang="${x}" href="${person.site}${i ? x + "/" : ""}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${person.site}">
 <meta property="og:type" content="profile"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${person.site}assets/og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${["uz_UZ", "en_US", "ru_RU"][L]}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}assets/icon-180.png"><meta name="theme-color" content="#0b7683">
+<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}assets/icon-180.png"><meta name="theme-color" content="#edf4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap&text=${encodeURIComponent([...new Set(notebook.replace(/<[^>]+>/g, ""))].join("").replace(/\s/g, ""))}">
-<script>(function(d){var s,h=new Date().getHours();try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s||(h<7||h>18?"dark":"light");try{if(!localStorage.getItem("intro")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)){d.classList.add("intro","sketch");setTimeout(function(){if(!window.introOn)d.classList.remove("intro","sketch")},6000)}}catch(e){}})(document.documentElement)</script>
+<script>(function(d){var s,h=new Date().getHours();try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s||(h<7||h>18?"dark":"light");})(document.documentElement)</script>
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -178,7 +170,6 @@ ${moreHtml}
 ${aboutHtml}
 ${contactHtml}
 </main>
-<nav class="lift" id="lift" aria-label="${T(ui.floors)}"><i class="cabin"></i>${stops.map(([n, id, nm]) => `${id === "more" ? `<a href="#security">S<span>${T(block.name)}</span></a>` : ""}<a href="#${id}">${n}<span>${esc(nm)}</span></a>`).join("")}</nav>
 <dialog id="box"><div class="bar"><span></span><button class="icon-btn" type="button" data-x aria-label="${T(ui.close)}">${ic("x")}</button></div><div class="pane"><img alt=""></div><div class="foot-l"><button class="icon-btn" type="button" data-prev aria-label="${T(ui.prev)}">${ic("left")}</button><p></p><button class="icon-btn" type="button" data-next aria-label="${T(ui.next)}">${ic("right")}</button></div></dialog>
 <div class="tip" id="tip" hidden></div><div class="veil" id="veil" aria-hidden="true"></div>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>

@@ -40,48 +40,15 @@ export const ui = {
     "Vibe coder, full-stack and mobile developer",
     "Vibe coder, full-stack и мобильный разработчик",
   ],
-  headline: [
-    "AI g‘isht teradi. Binoni men loyihalayman.",
-    "AI lays the bricks. I design the building.",
-    "ИИ кладёт кирпичи. Здание проектирую я.",
-  ],
-  lead: [
-    "AI agentlar bilan birga g‘oyani ishlaydigan mahsulotga aylantiraman: sayt, Android ilova, Telegram bot, 3D. Talab, arxitektura va sifat uchun o‘zim javob beraman.",
-    "Together with AI agents I turn ideas into working products: websites, Android apps, Telegram bots and 3D. The requirements, the architecture and the quality are on me.",
-    "Вместе с AI-агентами превращаю идеи в работающие продукты: сайты, Android-приложения, Telegram-боты и 3D. За требования, архитектуру и качество отвечаю я.",
-  ],
-  seeWork: ["Loyihalarni ko‘rish", "See the projects", "Смотреть проекты"],
   cv: ["CV yuklab olish", "Download CV", "Скачать CV"],
   write: ["Telegram’da yozish", "Write on Telegram", "Написать в Telegram"],
   available: ["Ishga tayyor: masofaviy yoki Qarshi", "Available for work: remote or Karshi", "Готов к работе: удалённо или Карши"],
   stamp: ["Ishga tayyor", "Ready to work", "Готов к работе"],
-  towerNote: [
-    "Bu bino haqiqiy reja bo‘yicha qurilgan: uni CAD chizmadan ArchiVision dasturim o‘qigan. Qavatni oching, ichida loyiham bor.",
-    "The building follows a real floor plan, read from a CAD drawing by my program ArchiVision. Open a floor to find a project inside.",
-    "Здание построено по настоящему плану: его прочитала из CAD-чертежа моя программа ArchiVision. Откройте этаж — внутри проект.",
-  ],
-  towerHint: [
-    "Aylantiring, qavatni oching, quyoshni suring",
-    "Turn it, open a floor, move the sun",
-    "Вращайте, открывайте этажи, двигайте солнце",
-  ],
-  towerLabel: [
-    "8 qavatli bino va 5 qavatli xavfsizlik blokining 3D maketi. Qavatlar ro‘yxati yonida.",
-    "3D model of an 8-storey building with a 5-storey security block. The list of floors is next to it.",
-    "3D-макет восьмиэтажного здания и пятиэтажного блока безопасности. Список этажей рядом.",
-  ],
-  sheet: ["Portfolio, 17 loyiha", "Portfolio, 17 projects", "Портфолио, 17 проектов"],
-  sun: ["Kun vaqti", "Time of day", "Время суток"],
-  openFloor: ["Loyihaga o‘tish", "Go to the project", "Перейти к проекту"],
-  floor: ["{n}-qavat", "Floor {n}", "{n}-й этаж"],
-  floors: ["Qavatlar", "Floors", "Этажи"],
   fresh: ["yangi", "new", "новое"],
-  going: ["yo‘lda", "in progress", "в работе"],
   done: ["Tayyor", "Finished", "Готов"],
   wip: ["Hozircha davom etmoqda", "In progress", "Пока в работе"],
   vibe: ["Vibe coded", "Vibe coded", "Vibe coded"],
   details: ["Ichki tuzilishi va imkoniyatlari", "What is inside", "Что внутри"],
-  shots: ["Ekranlar", "Screens", "Экраны"],
   stack: ["Texnologiyalar", "Built with", "Технологии"],
   privateCode: [
     "Kodi yopiq, suhbatda ko‘rsatib beraman.",
@@ -868,16 +835,16 @@ export const projects = [
 
 // The second building: everything about security. Storeys are counted S1…S5; the first two entries can be tried, the rest are cards.
 export const block = {
-  name: ["Xavfsizlik bloki", "Security block", "Блок безопасности"],
+  name: ["Xavfsizlik", "Security", "Безопасность"],
   claim: [
     "Hujumni topadigan va firibgardan saqlaydigan ishlarim",
     "Work that finds attacks and protects from scams",
     "Проекты, которые находят атаки и защищают от мошенников",
   ],
   text: [
-    "Ikkinchi yo‘nalishim kiberxavfsizlik. Bu yo‘nalishdagi besh ishim alohida binoda, asosiy bino bilan ko‘prik orqali ulangan.",
-    "My second track is cybersecurity. My five works in it have a building of their own, joined to the main one by a bridge.",
-    "Моё второе направление — кибербезопасность. Пять моих работ стоят в отдельном здании, соединённом с главным мостом.",
+    "Ikkinchi yo‘nalishim kiberxavfsizlik. Bu yo‘nalishda beshta ishim bor, ikkitasini shu yerda sinab ko‘rasiz.",
+    "My second track is cybersecurity. I have five works in it, and two of them can be tried right here.",
+    "Моё второе направление — кибербезопасность. Здесь пять моих работ, две можно попробовать прямо на странице.",
   ],
   soc: {
     name: "AI SOC Analyzer",
@@ -1390,7 +1357,7 @@ export const contact = {
   floor: 1,
   short: ["eshik ochiq", "the door is open", "дверь открыта"],
   name: ["Aloqa", "Contact", "Контакты"],
-  title: ["Pastga tushdingiz. Eshik ochiq", "You are at the entrance. The door is open", "Вы на первом этаже. Дверь открыта"],
+  title: ["Endi navbat sizniki", "Now it is your turn", "Теперь ваша очередь"],
   text: [
     "Ish taklifi, buyurtma, amaliyot yoki shunchaki savol bo‘lsa, yozing.",
     "A job, an order, an internship or just a question: write to me.",
@@ -1446,38 +1413,67 @@ export const contact = {
   },
 };
 
-// The opening of a first visit: the crew (writer, editor, designer, architect, developer, draughtsman, tester, light) and the button.
-// `lost` is the letter the editor forgets, counted from the end of the headline; the tester puts it back.
-export const intro = {
-  crew: [
-    ["AI yozuvchi", "AI writer", "AI-автор"],
-    ["AI muharrir", "AI editor", "AI-редактор"],
-    ["AI dizayner", "AI designer", "AI-дизайнер"],
-    ["AI arxitektor", "AI architect", "AI-архитектор"],
-    ["AI dasturchi", "AI developer", "AI-разработчик"],
-    ["AI chizmachi", "AI draughtsman", "AI-чертёжник"],
-    ["AI tester", "AI tester", "AI-тестировщик"],
-    ["AI yorituvchi", "AI light", "AI-свет"],
+// The first screen. `list`: what a visitor may need and the project that already does it. `ids` point at the projects above;
+// `words` are pieces of words in any language (lower case, without apostrophes) that lead to the project; the first eight get a button.
+export const ask = {
+  word: ["AYTING", "SAY IT", "СКАЖИТЕ"],
+  title: ["Siz ayting. Men AI brigadam bilan quraman.", "Say it. My AI crew and I will build it.", "Скажите, что нужно. Построим вместе с AI-бригадой."],
+  field: ["Sizga nima qurib beraylik?", "What shall we build for you?", "Что вам построить?"],
+  send: ["Yuborish", "Send", "Отправить"],
+  have: ["Bu loyiham tayyor turibdi", "I have already built this", "Это у меня уже готово"],
+  wip: ["Buni hozir quryapman", "I am building this now", "Это я сейчас строю"],
+  plan: ["reja tayyor", "the plan is ready", "план готов"],
+  code: ["yozib bo‘ldim", "the code is written", "код написан"],
+  tests: ["{n} ta test tekshirildi", "{n} tests checked", "проверено тестов: {n}"],
+  art: ["rasmini chizyapman", "drawing the picture", "рисую картинку"],
+  drawn: ["rasmini chizib bo‘ldim", "the picture is ready", "картинка готова"],
+  demo: ["O‘zingiz sinab ko‘ring", "Try it yourself", "Попробуйте сами"],
+  open: ["Batafsil ko‘rish", "See more", "Подробнее"],
+  noneTop: ["Rostini aytsam", "To be honest", "Честно говоря"],
+  noneName: ["Bunday loyiham hali yo‘q", "I have not built this yet", "Такого у меня ещё нет"],
+  noneText: ["Lekin qurib bera olaman. Istagingizni Telegram’da yuboring, matni tayyor.", "But I can. Send me your wish on Telegram, the text is ready.", "Но могу построить. Отправьте пожелание в Telegram, текст уже готов."],
+  noneBtn: ["Telegram’da yuborish", "Send on Telegram", "Отправить в Telegram"],
+  noneMsg: ["Assalomu alaykum! Menga shu kerak:", "Hello! This is what I need:", "Здравствуйте! Мне нужно:"],
+  list: [
+    { id: "yotoqxona", shape: "bed", paint: "#075f6c", tests: 78, chip: ["Yotoqxona", "Dormitory", "Общежитие"], ask: ["Yotoqxonada joy va davomatni boshqaray", "Manage rooms and attendance in a dormitory", "Вести заселение и посещаемость в общежитии"], claim: ["Talaba ariza beradi, admin joylashtiradi, davomat telefondan belgilanadi", "A student applies, the admin gives a room, attendance is marked from the phone", "Студент подаёт заявку, админ заселяет, посещаемость отмечают с телефона"], words: ["yotoq", "talaba", "davomat", "xona", "dorm", "attend", "room", "student", "общежит", "посещ", "студент", "засел"] },
+    { id: "nazoratchi", shape: "cup", paint: "#7f3417", tests: 46, chip: ["Kafe", "Café", "Кафе"], ask: ["Kafem uchun ombor dasturi kerak", "I need stock control for my café", "Нужен учёт склада для кафе"], words: ["kafe", "ombor", "restoran", "oshxona", "masalliq", "cafe", "café", "stock", "restaurant", "food", "кафе", "склад", "ресторан", "кухн"] },
+    { id: "qalqon", shape: "shield", paint: "#5c1230", tests: 67, chip: ["Shubhali SMS", "Suspicious SMS", "Подозрительное SMS"], ask: ["Bu SMS firibgarlikmi, tekshirib bering", "Check if this SMS is a scam", "Проверьте, не обман ли это SMS"], words: ["sms", "firib", "shubhali", "havola", "apk", "aldov", "scam", "phish", "suspic", "link", "мошен", "обман", "подозр", "ссылк"] },
+    { id: "savdo", shape: "book", paint: "#0b5440", tests: 47, chip: ["Do‘kon qarzi", "Shop debts", "Долги магазина"], ask: ["Do‘konimning qarz daftarini telefonga o‘tkazing", "Move my shop’s debt notebook to a phone", "Перенесите тетрадь долгов магазина в телефон"], words: ["dokon", "qarz", "daftar", "savdo", "taminot", "shop", "debt", "ledger", "supplier", "магазин", "долг", "тетрад", "поставщ"] },
+    { id: "archivision", shape: "house", paint: "#1c3f58", tests: 85, chip: ["Uy chizmasi", "House plan", "Чертёж дома"], ask: ["Chizmamdan 3D uy chiqaring", "Turn my drawing into a 3D house", "Сделайте 3D-дом из моего чертежа"], words: ["chizma", "3d", "uy", "bino", "dwg", "arxitek", "plan", "house", "building", "drawing", "чертёж", "чертеж", "дом", "здани", "архитек"] },
+    { id: "sayroq", shape: "pawn", paint: "#17468f", tests: 110, chip: ["Til va shaxmat", "Languages and chess", "Языки и шахматы"], ask: ["Bolam til va shaxmat o‘rgansin", "I want my child to learn languages and chess", "Хочу, чтобы ребёнок учил языки и шахматы"], words: ["til", "shaxmat", "ingliz", "organ", "bola", "language", "chess", "learn", "child", "english", "язык", "шахмат", "учи", "ребён", "ребен"] },
+    { id: "kernella", shape: "card", paint: "#43216f", tests: 783, chip: ["O‘yin", "Game", "Игра"], ask: ["Do‘stlar bilan Telegram’da o‘yin o‘ynaylik", "Let’s play a game with friends on Telegram", "Поиграем с друзьями в Telegram"], words: ["oyin", "mafiya", "mafia", "dost", "viktorina", "game", "friend", "quiz", "bot", "telegram", "игр", "мафи", "друз", "викторин", "бот"] },
+    { id: "soc-analyzer", shape: "lens", paint: "#12304a", tests: 594, chip: ["Xakerlik izi", "Traces of an attack", "Следы взлома"], ask: ["Kompyuterimga kim kirganini toping", "Find out who got into my computer", "Найдите, кто проник в мой компьютер"], words: ["kompyuter", "xaker", "hujum", "virus", "jurnal", "windows", "log", "soc", "hack", "attack", "computer", "компьютер", "хакер", "взлом", "атак", "вирус", "журнал"] },
+    { id: "tez-yordam", shape: "cross", paint: "#8f2430", of: "Tez Yordam", ask: ["Tez yordam chaqiradigan ilova kerak", "I need an app that calls an ambulance", "Нужно приложение для вызова скорой"], words: ["tez yordam", "shifo", "bemor", "ambulance", "medic", "hospital", "doctor", "скор", "больниц", "врач"] },
+    { id: "mathai", shape: "sums", paint: "#0d5c66", of: "MathAI", ask: ["Matematikani tushuntirib beradigan dastur", "A program that explains maths", "Программа, которая объясняет математику"], words: ["matem", "misol", "hisobla", "math", "матем", "пример"] },
+    { id: "order", shape: "star", paint: "#0f4a44", of: "Xaridor kabineti", ask: ["Mijozim buyurtmasini kuzatib tursin", "Let my customer follow the order", "Чтобы клиент видел свой заказ"], words: ["buyurtma", "mijoz", "xaridor", "order", "customer", "client", "заказ", "клиент", "покупат"] },
+    { id: "talim", shape: "book", paint: "#6d3f12", of: "Talim", ask: ["O‘qituvchi topshiriq berib baholasin", "Let a teacher set and grade tasks", "Чтобы учитель задавал и оценивал"], words: ["oqituvchi", "topshiriq", "baho", "maktab", "teacher", "homework", "grade", "school", "учител", "задани", "оцен", "школ"] },
+    { id: "cloudguard", shape: "cloud", paint: "#17276f", of: "CloudGuard", ask: ["Bulutdagi serverlarimni kuzatib turing", "Watch over my cloud servers", "Следите за моими облачными серверами"], words: ["bulut", "server", "cloud", "aws", "облак", "сервер"] },
   ],
-  launch: ["Saytni ishga tushirish", "Launch the site", "Запустить сайт"],
-  skip: ["O‘tkazib yuborish", "Skip", "Пропустить"],
-  lost: [10, 8, 9],
 };
 
 // The farewell: the same crew spells the word; the owner adds the rest of the name with one click.
+export const crew = [
+  ["AI yozuvchi", "AI writer", "AI-автор"],
+  ["AI muharrir", "AI editor", "AI-редактор"],
+  ["AI dizayner", "AI designer", "AI-дизайнер"],
+  ["AI arxitektor", "AI architect", "AI-архитектор"],
+  ["AI dasturchi", "AI developer", "AI-разработчик"],
+  ["AI chizmachi", "AI draughtsman", "AI-чертёжник"],
+  ["AI tester", "AI tester", "AI-тестировщик"],
+];
+
 export const thanks = {
   title: ["Tashrifingiz uchun rahmat", "Thank you for visiting", "Спасибо, что заглянули"],
-  text: ["Boshida saytni chizgan jamoa xayrlashgani keldi. Ularga tegib ko‘ring, qochib ketadi.", "“Rahmat” means “thank you” in Uzbek, and my name begins with it. Touch the crew and it scatters.", "«Rahmat» по-узбекски — «спасибо», с него начинается моё имя. Коснитесь команды — разбежится."],
+  text: ["Istagingizni bajargan jamoa xayrlashgani keldi. Ularga tegib ko‘ring, qochib ketadi.", "“Rahmat” means “thank you” in Uzbek, and my name begins with it. Touch the crew and it scatters.", "«Rahmat» по-узбекски — «спасибо», с него начинается моё имя. Коснитесь команды — разбежится."],
   you: ["Siz", "You", "Вы"],
 };
 
 export const footer = {
   made: [
-    "Bu sayt ham vibe coding bilan qurilgan. Bino maketi ArchiVision rejasidan, personajlar va o‘yinlar o‘z loyihalarimdan olingan.",
-    "This site is vibe coded too. The building comes from an ArchiVision plan; the characters and games come from my own projects.",
-    "Этот сайт тоже сделан в стиле vibe coding. Здание — по плану из ArchiVision, персонажи и игры — из моих проектов.",
+    "Bu sayt ham vibe coding bilan qurilgan. Personajlar va o‘yinlar o‘z loyihalarimdan olingan.",
+    "This site is vibe coded too. The characters and games come from my own projects.",
+    "Этот сайт тоже сделан в стиле vibe coding. Персонажи и игры — из моих проектов.",
   ],
   source: ["Saytning kodi", "Source of this site", "Код сайта"],
-  replay: ["Ochilishini qayta ko‘rish", "Replay the opening", "Показать открытие ещё раз"],
-  top: ["Tomga chiqish", "Up to the roof", "Подняться на крышу"],
+  top: ["Yuqoriga", "Back to the top", "Наверх"],
 };

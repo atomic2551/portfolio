@@ -2,7 +2,7 @@
 
 **Live:** https://atomic2551.github.io/portfolio/ (Uzbek, [English](https://atomic2551.github.io/portfolio/en/), [Russian](https://atomic2551.github.io/portfolio/ru/))
 
-The site is an 8-storey building with a 5-storey security block next to it. The plan of the main building is real: ArchiVision read it from a CAD drawing. Every floor is a drawer with a project inside, and seven of the projects can be tried on the page. The page is plain HTML, CSS and JavaScript; Three.js is loaded only for the building. Without WebGL or JavaScript the page still shows all of its content.
+The visitor says what is needed; hundreds of cursors, the AI crew, turn into it, draw the screen of a project that already does the job, line by line, and play a small scene beside it. Pictures further down are drawn the same way, and seven of the projects can be tried on the page. Plain HTML, CSS and JavaScript, no packages. Without JavaScript the page still shows all of its content.
 
 ## Saytni tahrirlash
 
@@ -17,27 +17,27 @@ The site is an 8-storey building with a 5-storey security block next to it. The 
 
 **Yangi rasm:** `python tools/img.py rasm.png nomi` (Pillow kerak). Keyin `nomi` ni `content.mjs` dagi `gallery` ga yozing.
 
-**Yangi loyiha:** kichigi `content.mjs` dagi `more.items` ga, xavfsizlik yo‘nalishidagisi `block.cards` ga qo‘shiladi. `fresh: true` yozilsa, "yangi" belgisi chiqadi. Loyihalar soni `ui.description`, `ui.sheet` va `facts.rows` da ham yozilgan.
+**Yangi loyiha:** kichigi `content.mjs` dagi `more.items` ga, xavfsizlik yo‘nalishidagisi `block.cards` ga qo‘shiladi. `fresh: true` yozilsa, "yangi" belgisi chiqadi. Loyihalar soni `ui.description` va `facts.rows` da ham yozilgan.
 
 **Claude skill’lari:** ro‘yxati `content.mjs` dagi `skills` da, rasmi `sk-<nomi>`.
 
 **CV:** `cv/Rahmatjon_Boboqulov_CV.pdf` faylini shu nom bilan almashtiring.
 
-**3D bino va kran:** kodi `src/tower/` da. O‘zgartirilsa, `npm install` va `npm run tower`, keyin `node build.mjs`.
+**Istaklar (bosh ekran):** `content.mjs` dagi `ask.list`. Har qatorda loyiha, tugma matni, namunaviy so‘rov, topiladigan so‘z bo‘laklari (`words`), rang (`paint`) va sahna (`shape`) bor. Birinchi sakkiztasi tugma bo‘lib chiqadi.
 
-**Kirish animatsiyasi:** `src/intro.js`, matni `content.mjs` dagi `intro` da. Har bir brauzerda bir marta ko‘rinadi; sahifa oxiridagi "Ochilishini qayta ko‘rish" tugmasi uni takrorlaydi.
+**Sahnalar:** `src/scenes.js`. Har sahna qatlamlardan iborat: qora rasm, rang va harakat.
 
 **Yakun (RAHMAT → RAHMATJON):** `src/app.js` dagi "the farewell" qismi, matni `content.mjs` dagi `thanks` da.
-
-**Yangi yil bezagi** (qor, chiroqlar, archa) har yili 18-dekabrdan 14-yanvargacha o‘zi yoqiladi. Sanalar `src/app.js` dagi `festive` qatorida.
 
 | Joy | Nima |
 |---|---|
 | `src/content.mjs` | matnlar, raqamlar, havolalar |
 | `src/style.css`, `src/app.js` | ko‘rinish va harakat |
 | `src/drawings.mjs` | kod bilan chizilgan reja, daftar, muqovalar |
-| `src/tower/` | 3D bino; `plan.json` ArchiVision’dagi haqiqiy reja, `block.js` xavfsizlik bloki |
+| `src/ask.js` | bosh ekran: so‘rov, sichqonchalar, loyiha |
+| `src/draw.js` | rasmni chiziqlarga ajratib chizadi va bo‘yaydi |
+| `src/scenes.js` | loyihalar sahnalari |
 | `assets/` | tayyor rasm, video, ovoz |
 | `index.html`, `en/`, `ru/` | `build.mjs` yasaydi, qo‘lda tahrirlanmaydi |
 
-Avvalgi ko‘rinishlar teglarda saqlangan: `v1` eski dizayn, `v2` kran va animatsiyalardan oldingi bino, `v3` xavfsizlik blokidan oldingi bino.
+Avvalgi ko‘rinishlar teglarda saqlangan: `v1` eski dizayn, `v2` kran va animatsiyalardan oldingi bino, `v3` xavfsizlik blokidan oldingi bino, `v4` brigada chizgan bino.
