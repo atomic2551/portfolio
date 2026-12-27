@@ -1446,6 +1446,24 @@ export const contact = {
   },
 };
 
+// The opening of a first visit: the crew (writer, editor, designer, architect, developer, draughtsman, tester, light) and the button.
+// `lost` is the letter the editor forgets, counted from the end of the headline; the tester puts it back.
+export const intro = {
+  crew: [
+    ["AI yozuvchi", "AI writer", "AI-автор"],
+    ["AI muharrir", "AI editor", "AI-редактор"],
+    ["AI dizayner", "AI designer", "AI-дизайнер"],
+    ["AI arxitektor", "AI architect", "AI-архитектор"],
+    ["AI dasturchi", "AI developer", "AI-разработчик"],
+    ["AI chizmachi", "AI draughtsman", "AI-чертёжник"],
+    ["AI tester", "AI tester", "AI-тестировщик"],
+    ["AI yorituvchi", "AI light", "AI-свет"],
+  ],
+  launch: ["Saytni ishga tushirish", "Launch the site", "Запустить сайт"],
+  skip: ["O‘tkazib yuborish", "Skip", "Пропустить"],
+  lost: [10, 8, 9],
+};
+
 export const footer = {
   made: [
     "Bu sayt ham vibe coding bilan qurilgan. Bino maketi ArchiVision rejasidan, personajlar va o‘yinlar o‘z loyihalarimdan olingan.",
@@ -1453,5 +1471,6 @@ export const footer = {
     "Этот сайт тоже сделан в стиле vibe coding. Здание — по плану из ArchiVision, персонажи и игры — из моих проектов.",
   ],
   source: ["Saytning kodi", "Source of this site", "Код сайта"],
+  replay: ["Ochilishini qayta ko‘rish", "Replay the opening", "Показать открытие ещё раз"],
   top: ["Tomga chiqish", "Up to the roof", "Подняться на крышу"],
 };

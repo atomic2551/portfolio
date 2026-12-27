@@ -28,10 +28,18 @@ setTime(root.dataset.theme === "dark" ? 21 : 15.5);
 sun.addEventListener("input", () => { setTime(+sun.value); store.set("theme", root.dataset.theme); });
 themeBtn.addEventListener("click", () => { setTime(isNight(+sun.value) ? 15.5 : 21); store.set("theme", root.dataset.theme); });
 
+// ---- the opening of a first visit (src/intro.js); the head of the page decides whether it is played ----
+let raised; const model = new Promise((ok) => { raised = ok; }); let opening = root.classList.contains("intro");
+async function overture() {
+  store.set("intro", "1"); let run; try { [run] = await Promise.all([import(`./intro.js?v=${D.verIntro}`), Promise.race([Promise.all(["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))), wait(1500)])]); } catch { opening = false; root.classList.remove("intro", "sketch"); model.then((t) => t?.build()); return; }
+  window.introOn = true; scrollTo({ top: 0, behavior: "instant" }); const hour = +sun.value; await run.play({ words: D.intro, photo: `${D.up}assets/img/photo-160.webp`, tower: model, hour, setTime, wide: wide.matches }); opening = false;
+}
+if (opening) overture();
+
 // ---- the tower: one 3D model that plays the hero and, further down, the story of how a project is built ----
 const stage = $("#stage"), story = $("#story"), storyStage = $("#story-stage"), labels = $$("#dirs a").sort((a, b) => a.dataset.floor - b.dataset.floor), leads = $("#leads"); let touched = false;
 const day = new Date(), festive = (day.getMonth() === 11 && day.getDate() >= 18) || (day.getMonth() === 0 && day.getDate() <= 14); // New Year on the site
-function poster() { stage.querySelector("canvas")?.remove(); leads.remove(); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
+function poster() { stage.querySelector("canvas")?.remove(); leads.remove(); raised(null); stage.prepend(el("img", { src: `${D.up}assets/img/tower-${root.dataset.theme === "dark" ? "night" : "day"}.webp`, alt: "" })); }
 async function raise() {
   const canvas = $("#tower"); let make; try { [{ createTower: make }] = await Promise.all([import(`./tower.js?v=${D.ver}`), ...["500", "700", "800"].map((w) => document.fonts.load(`${w} 40px Onest`, D.name))]); } catch { return poster(); }
   const lines = labels.map(() => leads.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"))); let ends = [];
@@ -40,7 +48,7 @@ async function raise() {
   measure();
   try {
     tower = make({
-      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff", "#dfe8ff", "#cfeef5", "#cfdcff", "#ffe3b0", "#ffc4d2"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive,
+      canvas, screens: D.screens, rooms: { 7: `${D.up}assets/img/floor-8.webp` }, paints: ["#ffffff", "#ffc9bd", "#ffd98a", "#9fe3c0", "#c9b3ff", "#ffc7a6", "#a9cbff", "#ffffff", "#dfe8ff", "#cfeef5", "#cfdcff", "#ffe3b0", "#ffc4d2"], font: "Onest, sans-serif", text: { ...D.sheet, year: String(day.getFullYear()), sign: D.sign }, still, small: !wide.matches, festive, asleep: opening,
       layout: (w, h, part) => {
         if (part === "story") return wide.matches ? { x: 0.36, y: 0.57, span: 64, wide: 92 } : { x: 0.5, y: 0.57, span: 62, wide: 56 };
         if (!wide.matches) return { x: 0.425, y: 0.47, span: 66, wide: 63, zoom: 1 };
@@ -53,7 +61,7 @@ async function raise() {
       onOpen: (i, why) => { if (why === "built") { if (!touched) tower.open(7); } else show(i); }, onHover: (i) => { if (i >= 0) touched = true; }, onGo: (i) => enter(i, labels[i].hash),
     });
   } catch (e) { console.warn("3D is not available here:", e); return poster(); }
-  tower.time(+sun.value, true); if (still) tower.open(7); else tower.stir(1.4);
+  raised(tower); tower.time(+sun.value, true); if (still) tower.open(7); else tower.stir(1.4);
   // the canvas moves between its two places; they are never on the screen together
   let follow = () => {}; const at = new Map([[stage, false], [storyStage, false]]), place = () => { const host = at.get(stage) || still ? stage : at.get(storyStage) ? storyStage : null; if (host && canvas.parentNode !== host) { host.prepend(canvas); tower.part(host === stage ? "hero" : "story"); } if (at.get(stage) || at.get(storyStage)) { tower.resume(); follow(); } else tower.pause(); };
   for (const box of at.keys()) { watch(box, (on) => { at.set(box, on); place(); }, 0.01); new ResizeObserver(() => { if (box === stage) measure(); if (canvas.parentNode === box) tower.resize(); }).observe(box); }
@@ -85,6 +93,8 @@ async function settle(to) {
   off.abort();
 }
 addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) settle(document.getElementById(id)); });
+
+$("#replay").addEventListener("click", async () => { if (still || opening) return; scrollTo({ top: 0, behavior: "instant" }); await wait(350); opening = true; root.classList.add("intro", "sketch"); tower?.clear(); overture(); });
 
 // ---- header, menu, the lift ----
 const burger = $("#burger"), nav = $("#nav"), menu = (on) => { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };

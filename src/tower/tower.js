@@ -44,7 +44,7 @@ export function skyAt(h) {
   return { top: hex(a[1], b[1], t), bottom: hex(a[2], b[2], t), sun: hex(a[3], b[3], t), sunI: mix(a[4], b[4], t), sky: hex(a[5], b[5], t), skyI: mix(a[6], b[6], t), sheet: hex(a[7], b[7], t), line: hex(a[8], b[8], t), night: mix(a[9], b[9], t) };
 }
 
-export function createTower({ canvas, screens, paints, rooms, font, text, still = false, small = false, festive = false, layout, onFrame, onSky, onHover, onOpen, onGo }) {
+export function createTower({ canvas, screens, paints, rooms, font, text, still = false, small = false, festive = false, asleep = false, layout, onFrame, onSky, onHover, onOpen, onGo }) {
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   gl.outputColorSpace = SRGBColorSpace; gl.debug.checkShaderErrors = false; gl.shadowMap.enabled = true; gl.shadowMap.type = PCFSoftShadowMap; gl.setClearAlpha(0);
   const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy()), scene = new Scene(), cam = new PerspectiveCamera(FOV, 1, 8, 400), world = new Group();
@@ -131,7 +131,7 @@ export function createTower({ canvas, screens, paints, rooms, font, text, still 
 
   // ---- state ----
   let az = HOME.az, el = HOME.el, azT = az, elT = el, foc = 0, spin = 0, opened = -1, hovered = -1, hour = 15.5, hourT = 15.5, start = 0, built = still ? 1 : 0, last = 0, raf = 0, live = false, ready = false, seen = true, lightDirty = true, W = 1, H = 1, box = { x: 0.5, y: 0.5, span: 46, wide: 40 };
-  let part = "hero", p = 0, pT = 0, lit = -1, hold = 0; // part being played; place in the story, 0..5; hour the light was last set for
+  let part = "hero", p = 0, pT = 0, lit = -1, hold = 0, pace = 1; // part being played; place in the story, 0..5; hour the light was last set for
   const jib = { a: CENTRE[0], r: CENTRE[1], y: 35, sway: 0, up: still ? 1 : 0 }, dive = { i: -1, k: 0, done: null };
   const tmp = new Vector3(), eye = new Vector3(), dayGlass = new Color("#2f7f8d"), dayGlass2 = new Color("#6db9c1"), warmA = new Color("#ffd88a"), warmB = new Color("#ffb35c"), coolA = new Color("#b9f1ff"), coolB = new Color("#4fb6ff"), darkGlass = new Color("#141f57"), blockGlass = new Color("#4f9fd6"), blockGlass2 = new Color("#a8dcf6"), col = new Color();
 
@@ -201,7 +201,8 @@ export function createTower({ canvas, screens, paints, rooms, font, text, still 
     raf = 0; if (!live) return; const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; let busy = false; const f = still ? 1 : 1 - Math.exp(-9 * dt);
     if (part === "story") { if (Math.abs(pT - p) > 0.0015) { p += (pT - p) * (still ? 1 : 1 - Math.exp(-7 * dt)); busy = true; } else p = pT; tell(); }
     else {
-      if (built < 1) { start ||= now; built = clamp((now - start) / 1000 / END); working(built * END); busy = true; if (built >= 1) onOpen?.(-1, "built"); }
+      if (built < 1 && asleep) { built = 0; working(0); }
+      else if (built < 1) { start ||= now; built = clamp(((now - start) / 1000 / END) * pace); working(built * END); busy = true; if (built >= 1) onOpen?.(-1, "built"); }
       else if (drive(dt)) busy = true;
       { const to = opened >= LEVELS ? 1 : 0; if (Math.abs(to - foc) > 0.001) { foc += (to - foc) * (still ? 1 : 1 - Math.exp(-4.5 * dt)); busy = true; } else foc = to; }
       if (Math.abs(spin) > 0.0004) { azT += spin * dt; spin *= Math.exp(-3.2 * dt); busy = true; }
@@ -255,6 +256,10 @@ export function createTower({ canvas, screens, paints, rooms, font, text, still 
     open(i) { if (i === opened) return; opened = i; season?.stir(0.35); hold = i < 0 || i >= LEVELS ? 0 : 2.3; // the crane helps on the tower only
       if (!tilted) elT = i < 0 ? HOME.el : rad(33); const f = floors[i]; if (f && f.x < 0.15) aim(f, azT); dress(i); onOpen?.(i); kick(); },
     hover(i) { hovered = i; kick(); },
+    /** for the opening: an empty site, then the work at a chosen speed; the left, right and nearest corner of a storey on the screen */
+    clear() { asleep = true; built = start = 0; opened = hovered = dive.i = -1; hold = foc = spin = 0; tilted = false; az = azT = HOME.az; el = elT = HOME.el; floors.forEach((f) => { f.x = f.v = f.glow = 0; }); onOpen?.(-1); kick(); },
+    build(speed = 1) { if (asleep || built < 1) { start = asleep ? 0 : performance.now() - (built * END * 1000) / speed; pace = speed; asleep = false; kick(); } },
+    grip(i) { const f = floors[i], p = f.h.outline.map(([x, y]) => { tmp.set(x, HIGH * 0.5, -y).applyMatrix4(f.g.matrixWorld).project(cam); return [((tmp.x + 1) / 2) * W, ((1 - tmp.y) / 2) * H]; }), most = (k) => p.reduce((a, b) => (k(b) > k(a) ? b : a)); return [most((q) => -q[0]), most((q) => q[0]), most((q) => q[1])]; },
     time(h, now = false) { hourT = h; if (now) { hour = h; lightDirty = true; } kick(); },
     nudge(a) { azT += a; kick(); },
     /** plays "hero" or "story"; the canvas is moved between the two places by the page */
