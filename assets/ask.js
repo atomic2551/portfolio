@@ -1,5 +1,5 @@
 // The first screen: the visitor says what is needed, hundreds of cursors become it, draw the picture and show the project that already does the job.
-import { arrow, ARROW, covered, INKS, studio } from "./draw.js?v=02151ecb";
+import { arrow, ARROW, covered, INKS, studio } from "./draw.js?v=ad3352f1";
 import { FIELD, SCENES } from "./scenes.js?v=da4507b9";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), root = document.documentElement;
 const hole = (x) => { x.globalCompositeOperation = "destination-out"; }, bar = (x, a) => a.forEach((r) => { x.beginPath(); x.roundRect(...r); x.fill(); });
@@ -19,7 +19,7 @@ const SHAPES = {
   sums: (x) => bar(x, [[90, 40, 44, 150, 10], [37, 93, 150, 44, 10], [230, 93, 140, 44, 10], [230, 250, 140, 40, 10], [230, 315, 140, 40, 10], [92, 236, 42, 42, 21], [37, 286, 150, 38, 10], [92, 334, 42, 42, 21]]),
 };
 
-export function ask(A, { still }) {
+export function ask(A, { still, font }) {
   const box = $("#top"), cv = $(".swarm", box), g = cv.getContext("2d"), wash = $(".wash", box), shot = $(".screen", box), paper = $("canvas", shot), input = $("#wish"), log = $(".log", box), strip = $(".strip", box), h2 = $(".tell h2", box), claim = $(".tell .claim", box), who = $(".tell .have", box), go = $(".tell .btn", box);
   let W = 0, H = 0, N = 0, dots = [], raf = 0, last = 0, mouse = null, white = false, size = 18, run = 0, seen = true, art = null, scene = null, odd = false, tinted = "", state = null; const phone = () => innerWidth < 900, ok = (me) => me === run, dark = () => root.dataset.theme === "dark";
 
@@ -27,7 +27,8 @@ export function ask(A, { still }) {
   function points(paint, w, h) { const c = el("canvas", { width: w, height: h }), x = c.getContext("2d", { willReadFrequently: true }); paint(x); const d = x.getImageData(0, 0, w, h).data; let area = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 120) area += 4; const s = Math.sqrt(area / N) * 0.985, out = []; for (let y = s / 2, r = 0; y < h; y += s, r++) for (let u = r % 2 ? s : s / 2; u < w; u += s) if (d[(Math.floor(y) * w + Math.floor(u)) * 4 + 3] > 120) out.push([u, y]); return [out, s]; }
   function aim(list, s) { scene = null; size = Math.max(12, Math.min(26, s * 1.45)); const free = [...list].sort(() => Math.random() - 0.5); dots.forEach((p, i) => { const q = free[i % free.length], j = i >= free.length ? 3 : 0; p.tx = q[0] + (Math.random() - 0.5) * 2 * j; p.ty = q[1] + (Math.random() - 0.5) * 2 * j; p.wait = still ? 0 : Math.random() * 0.5; if (still) { p.x = p.tx; p.y = p.ty; } }); kick(); }
   const place = () => { if (phone()) { const top = $(".tell", box).offsetTop + $(".tell", box).offsetHeight, low = $(".askbar", box).offsetTop, room = low - top, c = Math.max(76, Math.min(118, room * 0.32)), w = Math.min(W * 0.75, (room - c - 62) * 1.6); return { x: W / 2, y: top + 34 + w / 3.2, w, c, cy: low - 8 - c / 2, my: (top + low) / 2, r: Math.min(W * 0.62, room - 40) }; } const low = $(".askbar", box).offsetTop, room = low - 64, c = Math.max(96, Math.min(196, room * 0.28)), w = Math.min(W * 0.46, (room - c - 78) * 1.6), gap = room - c - w / 1.6 - 78; return { x: W * 0.955 - Math.min(W * 0.46, 760) / 2 - 30, y: 64 + 52 + gap / 3 + w / 3.2, w, c, cy: low - 14 - gap / 3 - c / 2, my: (64 + low) / 2 + 4, r: Math.min(W * 0.36, room - 90) }; };
-  const word = () => { const y = $(".hello .gap", box), top = y.offsetTop + y.offsetParent.offsetTop, h = y.offsetHeight, [l, s] = points((x) => { let px = 420; do { px -= 4; x.font = `800 ${px}px Onest, sans-serif`; } while (x.measureText(A.word).width > W * 0.86 || px * 0.8 > h); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(A.word, W / 2, top + h / 2 + px * 0.04); }, W, H); aim(l, s); };
+  let lettered = false; font.then(() => { lettered = true; if (!state) word(); }); // the word waits for its own letters, the buttons do not
+  const word = () => { if (!lettered || !W) return; const y = $(".hello .gap", box), top = y.offsetTop + y.offsetParent.offsetTop, h = y.offsetHeight, [l, s] = points((x) => { let px = 420; do { px -= 4; x.font = `800 ${px}px Onest, sans-serif`; } while (x.measureText(A.word).width > W * 0.86 || px * 0.8 > h); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(A.word, W / 2, top + h / 2 + px * 0.04); }, W, H); aim(l, s); };
   const shape = (n) => { const { x, my: y, r } = place(), [l, s] = points(SHAPES[n] || SHAPES.star, 400, 400), k = r / 400; aim(l.map(([u, v]) => [x - r / 2 + u * k, y - r / 2 + v * k]), s * k); };
   function frame() { const { x, y, w } = place(), h = w / 1.6, L = 2 * (w + h), l = []; for (let i = 0; i < N; i++) { const lane = i % 3, o = 11 + lane * 14; let t = ((i + lane / 3) / N) * L; const a = t < w ? [t, -o] : (t -= w) < h ? [w + o, t] : (t -= h) < w ? [w - t, h + o] : [-o, h - (t - w)]; l.push([x - w / 2 + a[0], y - h / 2 + a[1]]); } aim(l, 12.5); shot.style.cssText = `left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px`; return [x - w / 2, y - h / 2, w, h]; }
   /** the crew leaves the picture and plays the scene of the project beside it; without a picture the scene takes its place */
@@ -49,7 +50,7 @@ export function ask(A, { still }) {
     if (busy || mouse) raf = requestAnimationFrame(step); else last = 0;
   }
   const kick = () => { raf ||= requestAnimationFrame(step); };
-  function fit() { W = box.clientWidth; H = box.clientHeight; const q = Math.min(2, devicePixelRatio || 1); cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0); N = phone() ? 330 : 640; const lit = ["#7fe0dd", "#9fc0ff", "#ffb48f", "#cbb2ff", "#8fe3b4", "#ff9cc4", "#ffd08a", "#a9b6ff"]; while (dots.length < N) { const i = Math.floor(Math.random() * 8); dots.push({ x: Math.random() * W, y: Math.random() < 0.5 ? -50 : H + 50, vx: 0, vy: 0, wait: 0, c: INKS[i], n: lit[i], gold: Math.random() < 0.22 }); } dots.length = N; }
+  function fit() { W = box.clientWidth; H = box.clientHeight; const q = Math.min(2, devicePixelRatio || 1); cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0); N = phone() ? 330 : 640; const lit = ["#7fe0dd", "#9fc0ff", "#ffb48f", "#cbb2ff", "#8fe3b4", "#ff9cc4", "#ffd08a", "#a9b6ff"]; while (dots.length < N) { const i = Math.floor(Math.random() * 8); const x = Math.random() * W, y = Math.random() < 0.5 ? -50 : H + 50; dots.push({ x, y, tx: x, ty: y, vx: 0, vy: 0, wait: 0, c: INKS[i], n: lit[i], gold: Math.random() < 0.22 }); } dots.length = N; }
 
   // ---- a wish comes true ----
   /** colours the page header like the first screen while it is in view */

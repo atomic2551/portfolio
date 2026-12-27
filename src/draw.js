@@ -41,4 +41,4 @@ async function sketch(e) {
   for (const c of [pic, top]) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }).finished.then(() => c.remove());
 }
 async function next() { if (busy > 4 || !queue.length) return; busy++; const e = queue.shift(); try { await sketch(e); } catch { /* the picture is simply shown */ } e.style.visibility = ""; busy--; next(); }
-export function drawPictures(list) { const io = new IntersectionObserver((x) => x.forEach((n) => { if (!n.isIntersecting) return; io.unobserve(n.target); queue.push(n.target); next(); }), { threshold: 0.35 }); for (const e of list) { if (e.tagName === "IMG") e.loading = "eager"; e.style.visibility = "hidden"; io.observe(e); } }
+export function drawPictures(list) { const io = new IntersectionObserver((x) => x.forEach((n) => { if (!n.isIntersecting) return; io.unobserve(n.target); queue.push(n.target); next(); }), { threshold: 0.35 }); for (const e of list) { e.style.visibility = "hidden"; io.observe(e); } }

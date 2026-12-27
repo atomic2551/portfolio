@@ -1,6 +1,6 @@
 // Behaviour of the page. The page reads fine without it; this file adds the crew of the first screen (ask.js), drawn pictures (draw.js) and the things to try.
-import { ask } from "./ask.js?v=b6090eed";
-import { drawPictures } from "./draw.js?v=02151ecb";
+import { ask } from "./ask.js?v=140cad56";
+import { drawPictures } from "./draw.js?v=ad3352f1";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), roomy = matchMedia("(min-width: 1180px)"), thrifty = navigator.connection?.saveData;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -23,7 +23,7 @@ const themeBtn = $("#theme"), setTheme = (v) => { root.dataset.theme = v; themeB
 setTheme(root.dataset.theme); themeBtn.addEventListener("click", () => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); store.set("theme", root.dataset.theme); });
 
 // ---- the first screen: a wish, the crew and the project behind it ----
-document.fonts.load("800 80px Onest", D.ask.word).catch(() => {}).finally(() => ask(D.ask, { still }));
+ask(D.ask, { still, font: document.fonts.load("800 80px Onest", D.ask.word).catch(() => {}) });
 if (!still) drawPictures($$(".shots img, .works .pic img, .works .pic > svg, .phones .ph img, .kit img, .steps img, .certs .fr img"));
 
 /** After a jump the floors that were passed finish loading and push the page down: stay at the door until that is over or the visitor moves. */

@@ -23,7 +23,7 @@ const themeBtn = $("#theme"), setTheme = (v) => { root.dataset.theme = v; themeB
 setTheme(root.dataset.theme); themeBtn.addEventListener("click", () => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); store.set("theme", root.dataset.theme); });
 
 // ---- the first screen: a wish, the crew and the project behind it ----
-document.fonts.load("800 80px Onest", D.ask.word).catch(() => {}).finally(() => ask(D.ask, { still }));
+ask(D.ask, { still, font: document.fonts.load("800 80px Onest", D.ask.word).catch(() => {}) });
 if (!still) drawPictures($$(".shots img, .works .pic img, .works .pic > svg, .phones .ph img, .kit img, .steps img, .certs .fr img"));
 
 /** After a jump the floors that were passed finish loading and push the page down: stay at the door until that is over or the visitor moves. */
