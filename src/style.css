@@ -5,7 +5,7 @@
   --accent: #ffb43a; --on-accent: #1e1400;
   --sky-a: #075f6c; --sky-b: #0d7a86; --head: #075f6c;
   --archivision: #0e3440; --sayroq: #17468f; --nazoratchi: #7f3417; --kernella: #361a5c; --savdo: #0b5440; --yotoqxona: #075f6c; --security: #5c1230;
-  --font: Onest, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: Onest, "Onest Stand-in", system-ui, "Segoe UI", Roboto, sans-serif;
   --side: max(20px, calc((100vw - 1240px) / 2));
 }
 [data-theme="dark"] {
@@ -32,6 +32,9 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 small { font-size: 14px; }
+/* until Onest arrives: the device's own font, stretched to the same width so that the text does not jump */
+@font-face { font-family: "Onest Stand-in"; font-weight: 400 500; src: local("Segoe UI"), local("Roboto"), local("Arial"); size-adjust: 104.5%; ascent-override: 93%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Onest Stand-in"; font-weight: 600 800; src: local("Segoe UI Bold"), local("Roboto Bold"), local("Arial Bold"); size-adjust: 99%; ascent-override: 98%; descent-override: 30%; line-gap-override: 0%; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { padding-inline: var(--side); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -158,7 +158,7 @@ ${LANGS.map((x, i) => `<link rel="alternate" hreflang="${x}" href="${person.site
 <meta property="og:type" content="profile"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${person.site}assets/og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${["uz_UZ", "en_US", "ru_RU"][L]}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}assets/icon-180.png"><meta name="theme-color" content="#edf4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap">
+<link rel="stylesheet" id="onest" media="print" fetchpriority="high" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap"></noscript>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap&text=${encodeURIComponent([...new Set(notebook.replace(/<[^>]+>/g, ""))].join("").replace(/\s/g, ""))}">
 <script>(function(d){var s,h=new Date().getHours();try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s||(h<7||h>18?"dark":"light");})(document.documentElement)</script>
 <style>${css}</style>
