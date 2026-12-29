@@ -1,6 +1,6 @@
 // The first screen: the visitor says what is needed, hundreds of cursors become it, draw the picture and show the project that already does the job.
 import { arrow, ARROW, covered, INKS, studio } from "./draw.js?v=ad3352f1";
-import { FIELD, SCENES } from "./scenes.js?v=da4507b9";
+import { FIELD, SCENES } from "./scenes.js?v=7b7d78da";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), root = document.documentElement;
 const hole = (x) => { x.globalCompositeOperation = "destination-out"; }, bar = (x, a) => a.forEach((r) => { x.beginPath(); x.roundRect(...r); x.fill(); });
 /** pictures of the wishes, black on a field of 400 × 400; each becomes a crowd */

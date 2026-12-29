@@ -1,5 +1,5 @@
 // Behaviour of the page. The page reads fine without it; this file adds the crew of the first screen (ask.js), drawn pictures (draw.js) and the things to try.
-import { ask } from "./ask.js?v=140cad56";
+import { ask } from "./ask.js?v=ea6d120a";
 import { drawPictures } from "./draw.js?v=ad3352f1";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const D = JSON.parse($("#data").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)"), roomy = matchMedia("(min-width: 1180px)"), thrifty = navigator.connection?.saveData;

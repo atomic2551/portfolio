@@ -19,9 +19,9 @@ export const ui = {
     "Rahmatjon Boboqulov: vibe coder, full-stack и мобильный разработчик",
   ],
   description: [
-    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 17 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
-    "I build web, Android, Telegram and 3D apps with AI agents. 17 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
-    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 17 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
+    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 18 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
+    "I build web, Android, Telegram and 3D apps with AI agents. 18 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
+    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 18 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
   ],
   skip: ["Asosiy qismga o‘tish", "Skip to content", "К содержанию"],
   nav: {
@@ -85,9 +85,9 @@ export const facts = {
     [
       ["Tajriba", "Experience", "Опыт"],
       [
-        "2 yildan ortiq vibe coding, 17 ta loyiha",
-        "2+ years of vibe coding, 17 projects",
-        "Более 2 лет vibe coding, 17 проектов",
+        "2 yildan ortiq vibe coding, 18 ta loyiha",
+        "2+ years of vibe coding, 18 projects",
+        "Более 2 лет vibe coding, 18 проектов",
       ],
     ],
     [
@@ -1141,9 +1141,9 @@ export const block = {
 
 export const more = {
   floor: 3,
-  short: ["yana 6 ta loyiha", "6 more projects", "ещё 6 проектов"],
+  short: ["yana 7 ta loyiha", "7 more projects", "ещё 7 проектов"],
   name: ["Boshqa ishlar", "Other work", "Другие работы"],
-  title: ["Yana oltita loyiha", "Six more projects", "Ещё шесть проектов"],
+  title: ["Yana yettita loyiha", "Seven more projects", "Ещё семь проектов"],
   text: [
     "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
     "Some are finished, some are still going. Where the code is open, it is on GitHub.",
@@ -1152,6 +1152,26 @@ export const more = {
   code: ["GitHub’da ko‘rish", "View on GitHub", "Смотреть на GitHub"],
   demo: ["Sinab ko‘rish", "Try it", "Попробовать"],
   items: [
+    {
+      name: "LAST SIGNAL",
+      fresh: true,
+      status: "done",
+      type: ["3D psixologik sirli o‘yin (Windows)", "3D psychological mystery game (Windows)", "3D психологический триллер (Windows)"],
+      text: [
+        "30 daqiqalik birinchi shaxs o‘yini: orolda 88.4 MHz dagi ovozni izlaysiz, radioni sozlab olimlar yashirgan ogohlantirishlarni topasiz va AI yadrosida o‘zingiz kim ekaningizni bilasiz. 6 bob, 5 jumboq, 3 yakun va davomi uchun teaser. Hamma model, tekstura va tovush kod bilan yaratilgan, butun o‘yin 72 ta avtomatik testdan o‘tadi.",
+        "A 30-minute first-person game: you hunt the voice on 88.4 MHz across an island, tune a radio to find what the scientists hid, and learn who you are in the AI core. 6 chapters, 5 puzzles, 3 endings and a sequel teaser. Every model, texture and sound is generated in code; the whole game passes 72 automated checks.",
+        "30-минутная игра от первого лица: вы ищете голос на 88.4 МГц на острове, настраиваете радио, чтобы найти спрятанные учёными предупреждения, и в ядре ИИ узнаёте, кто вы. 6 глав, 5 головоломок, 3 концовки и тизер продолжения. Все модели, текстуры и звуки созданы кодом; игра проходит 72 автотеста.",
+      ],
+      tags: ["Godot 4", "GDScript", "Procedural 3D", "Shaders", "Text-to-speech"],
+      link: "https://github.com/atomic2551/last-signal",
+      img: "lastsignal-core",
+      gallery: [
+        ["lastsignal-core", "AI yadrosi: yakuniy qaror", "The AI core: the final choice", "Ядро ИИ: финальный выбор"],
+        ["lastsignal-radio", "Radio: 88.4 MHz dagi birinchi aloqa", "The radio: first contact on 88.4 MHz", "Радио: первый контакт на 88.4 МГц"],
+        ["lastsignal-tower", "Tumanli tepalikdagi radio minorasi", "The radio tower on a foggy hill", "Радиовышка на туманном холме"],
+        ["lastsignal-ending", "Yashirin yakun: The Truth", "Secret ending: The Truth", "Секретная концовка: The Truth"],
+      ],
+    },
     {
       name: ["Xaridor kabineti", "Buyer’s order page", "Кабинет покупателя"],
       fresh: true,

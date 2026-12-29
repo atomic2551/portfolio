@@ -149,6 +149,46 @@
 1400
 ]
 },
+"lastsignal-core": {
+"size": [
+1280,
+720
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal-ending": {
+"size": [
+1280,
+720
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal-radio": {
+"size": [
+1280,
+720
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal-tower": {
+"size": [
+1280,
+720
+],
+"widths": [
+640,
+1280
+]
+},
 "nazoratchi-bugun": {
 "size": [
 1400,
