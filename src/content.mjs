@@ -1163,6 +1163,8 @@ export const more = {
         "30-минутная игра от первого лица: вы ищете голос на 88.4 МГц на острове, настраиваете радио, чтобы найти спрятанные учёными предупреждения, и в ядре ИИ узнаёте, кто вы. 6 глав, 5 головоломок, 3 концовки и тизер продолжения. Все модели, текстуры и звуки созданы кодом; игра проходит 72 автотеста.",
       ],
       tags: ["Godot 4", "GDScript", "Procedural 3D", "Shaders", "Text-to-speech"],
+      demo: "https://github.com/atomic2551/last-signal/releases/latest",
+      demoLabel: ["Yuklab olish (Windows)", "Download (Windows)", "Скачать (Windows)"],
       link: "https://github.com/atomic2551/last-signal",
       img: "lastsignal-core",
       gallery: [
