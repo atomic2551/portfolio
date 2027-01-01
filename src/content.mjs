@@ -19,9 +19,9 @@ export const ui = {
     "Rahmatjon Boboqulov: vibe coder, full-stack и мобильный разработчик",
   ],
   description: [
-    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 18 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
-    "I build web, Android, Telegram and 3D apps with AI agents. 18 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
-    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 18 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
+    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 19 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
+    "I build web, Android, Telegram and 3D apps with AI agents. 19 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
+    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 19 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
   ],
   skip: ["Asosiy qismga o‘tish", "Skip to content", "К содержанию"],
   nav: {
@@ -85,9 +85,9 @@ export const facts = {
     [
       ["Tajriba", "Experience", "Опыт"],
       [
-        "2 yildan ortiq vibe coding, 18 ta loyiha",
-        "2+ years of vibe coding, 18 projects",
-        "Более 2 лет vibe coding, 18 проектов",
+        "2 yildan ortiq vibe coding, 19 ta loyiha",
+        "2+ years of vibe coding, 19 projects",
+        "Более 2 лет vibe coding, 19 проектов",
       ],
     ],
     [
@@ -1141,9 +1141,9 @@ export const block = {
 
 export const more = {
   floor: 3,
-  short: ["yana 7 ta loyiha", "7 more projects", "ещё 7 проектов"],
+  short: ["yana 8 ta loyiha", "8 more projects", "ещё 8 проектов"],
   name: ["Boshqa ishlar", "Other work", "Другие работы"],
-  title: ["Yana yettita loyiha", "Seven more projects", "Ещё семь проектов"],
+  title: ["Yana sakkizta loyiha", "Eight more projects", "Ещё восемь проектов"],
   text: [
     "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
     "Some are finished, some are still going. Where the code is open, it is on GitHub.",
@@ -1152,6 +1152,28 @@ export const more = {
   code: ["GitHub’da ko‘rish", "View on GitHub", "Смотреть на GitHub"],
   demo: ["Sinab ko‘rish", "Try it", "Попробовать"],
   items: [
+    {
+      name: "LAST SIGNAL II",
+      fresh: true,
+      status: "done",
+      type: ["3D psixologik sirli o‘yin, davomi (Windows)", "3D psychological mystery, the sequel (Windows)", "3D психологический триллер, продолжение (Windows)"],
+      text: [
+        "LAST SIGNAL davomi: 2037-yil, qizingizning bolalikdagi rasmlaridan qurilgan shaharda uyg‘onasiz, radio esa hali ham yoniq. 6 bob, 5 yakun, o‘yin ichidagi kinematik roliklar va har bir qahramon uchun alohida neyron ovoz (Kokoro, oflayn). Musiqa birinchi qismning Kestrel mavzusiga qurilgan, o‘yin 403 ta avtomatik testdan o‘tadi.",
+        "The sequel to LAST SIGNAL: it is 2037, you wake in a city built from your daughter’s childhood drawings, and the radio is still on. 6 chapters, 5 endings, in-engine cutscenes and a neural voice for every character (Kokoro, offline). The score is built on the first game’s Kestrel theme; the game passes 403 automated checks.",
+        "Продолжение LAST SIGNAL: 2037 год, вы просыпаетесь в городе, построенном по детским рисункам вашей дочери, а радио всё ещё включено. 6 глав, 5 концовок, кат-сцены на движке и нейросетевой голос для каждого персонажа (Kokoro, офлайн). Музыка построена на теме Kestrel из первой части; игра проходит 403 автотеста.",
+      ],
+      tags: ["Godot 4", "GDScript", "Cutscenes", "Neural voices", "Procedural 3D"],
+      demo: "https://github.com/atomic2551/last-signal-ii/releases/latest",
+      demoLabel: ["Yuklab olish (Windows)", "Download (Windows)", "Скачать (Windows)"],
+      link: "https://github.com/atomic2551/last-signal-ii",
+      img: "lastsignal2-city",
+      gallery: [
+        ["lastsignal2-city", "District 07: yomg‘irli sokin shahar", "District 07: the silent city in the rain", "District 07: тихий город под дождём"],
+        ["lastsignal2-metro", "Yer osti metrosi, avariya chiroqlari", "The underground metro on emergency light", "Подземное метро в аварийном свете"],
+        ["lastsignal2-dish", "Bo‘rondagi observatoriya antennasi", "The observatory dish in the storm", "Антенна обсерватории в шторм"],
+        ["lastsignal2-origin", "ORIGIN: xotiralar yo‘lagi", "ORIGIN: the corridor of memories", "ORIGIN: коридор воспоминаний"],
+      ],
+    },
     {
       name: "LAST SIGNAL",
       fresh: true,
@@ -1162,7 +1184,7 @@ export const more = {
         "A 30-minute first-person game: you hunt the voice on 88.4 MHz across an island, tune a radio to find what the scientists hid, and learn who you are in the AI core. 6 chapters, 5 puzzles, 3 endings and a sequel teaser. Every model, texture and sound is generated in code; the whole game passes 72 automated checks.",
         "30-минутная игра от первого лица: вы ищете голос на 88.4 МГц на острове, настраиваете радио, чтобы найти спрятанные учёными предупреждения, и в ядре ИИ узнаёте, кто вы. 6 глав, 5 головоломок, 3 концовки и тизер продолжения. Все модели, текстуры и звуки созданы кодом; игра проходит 72 автотеста.",
       ],
-      tags: ["Godot 4", "GDScript", "Procedural 3D", "Shaders", "Text-to-speech"],
+      tags: ["Godot 4", "GDScript", "Procedural 3D", "Shaders", "Neural voices"],
       demo: "https://github.com/atomic2551/last-signal/releases/latest",
       demoLabel: ["Yuklab olish (Windows)", "Download (Windows)", "Скачать (Windows)"],
       link: "https://github.com/atomic2551/last-signal",

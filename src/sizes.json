@@ -189,6 +189,46 @@
 1280
 ]
 },
+"lastsignal2-city": {
+"size": [
+1280,
+703
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal2-dish": {
+"size": [
+1280,
+703
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal2-metro": {
+"size": [
+1280,
+703
+],
+"widths": [
+640,
+1280
+]
+},
+"lastsignal2-origin": {
+"size": [
+1280,
+703
+],
+"widths": [
+640,
+1280
+]
+},
 "nazoratchi-bugun": {
 "size": [
 1400,
