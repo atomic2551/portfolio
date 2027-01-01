@@ -35,6 +35,13 @@ export const SCENES = {
     [(c) => { c.beginPath(); for (const [a, b] of [[260, 6], [370, 88], [346, 88], [346, 190], [174, 190], [174, 88], [150, 88]]) c.lineTo(a, b); c.fill(); cut(c); c.fillRect(242, 136, 36, 54); c.fillRect(194, 106, 30, 28); c.fillRect(296, 106, 30, 28); }, W, (x, y, t) => { const k = loop(t, 7) * 7, d = ease(clamp((k - (190 - y) * 0.016) / 0.45)), up = ease(clamp((k - 6.2) / 0.7)); return [x, y - 130 * (1 - d) - 30 * up, d < 0.05 || up > 0.9 ? 0 : 1]; }],
     [(c) => { round([84, 112, 34], [436, 118, 28])(c); box([80, 140, 9, 50, 2], [432, 140, 8, 50, 2])(c); }, "#8fe3a8", (x, y, t) => [x + ((190 - y) / 190) * 6 * sin(t * 1.6 + x * 0.01), y]], [box([20, 190, 480, 7, 3]), GOLD],
   ],
+  // the tower sends its waves over the sea
+  tower: [
+    [(c) => { c.lineWidth = 11; c.lineCap = "round"; c.beginPath(); c.moveTo(254, 62); c.lineTo(222, 166); c.moveTo(266, 62); c.lineTo(298, 166); c.moveTo(240, 104); c.lineTo(286, 128); c.moveTo(280, 104); c.lineTo(234, 128); c.stroke(); }, W],
+    [round([260, 48, 12]), RED, (x, y, t) => zoom(x, y, 260, 48, 1 + 0.35 * Math.max(0, sin(t * 3)))],
+    ...[0, 1, 2].map((i) => [(c) => { c.lineWidth = 11; c.lineCap = "round"; for (const s of [0, Math.PI]) { c.beginPath(); c.arc(0, 0, 60, s - 0.7, s + 0.7); c.stroke(); } }, "#7cfc9a", (x, y, t) => { const k = loop(t, 2.7, i / 3), z = 0.5 + 2.4 * k; return [260 + x * z, 48 + y * z * 0.8, k > 0.92 ? 0 : 1 - k * 0.4]; }]),
+    [box([40, 176, 440, 9, 4]), BLUE, (x, y, t) => [x, y + 5 * sin(x * 0.045 + t * 2)]],
+  ],
   // a pawn goes over the board
   pawn: [
     [box(...[0, 2, 4, 6].map((i) => [36 + i * 64, 172, 60, 22, 3])), W], [box(...[1, 3, 5].map((i) => [36 + i * 64, 172, 60, 22, 3])), GOLD],

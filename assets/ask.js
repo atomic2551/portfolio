@@ -1,6 +1,6 @@
 // The first screen: the visitor says what is needed, hundreds of cursors become it, draw the picture and show the project that already does the job.
 import { arrow, ARROW, covered, INKS, studio } from "./draw.js?v=ad3352f1";
-import { FIELD, SCENES } from "./scenes.js?v=7b7d78da";
+import { FIELD, SCENES } from "./scenes.js?v=8967a4eb";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), root = document.documentElement;
 const hole = (x) => { x.globalCompositeOperation = "destination-out"; }, bar = (x, a) => a.forEach((r) => { x.beginPath(); x.roundRect(...r); x.fill(); });
 /** pictures of the wishes, black on a field of 400 × 400; each becomes a crowd */
@@ -14,6 +14,7 @@ const SHAPES = {
   card: (x) => { x.translate(200, 200); x.rotate(-0.16); bar(x, [[-118, -172, 236, 344, 28]]); hole(x); x.beginPath(); x.ellipse(-46, -24, 30, 18, 0.2, 0, 7); x.ellipse(46, -24, 30, 18, -0.2, 0, 7); x.fill(); x.lineWidth = 20; x.lineCap = "round"; x.beginPath(); x.arc(0, 34, 60, 0.35, 2.8); x.stroke(); },
   lens: (x) => { x.lineWidth = 46; x.beginPath(); x.arc(168, 166, 118, 0, 7); x.stroke(); x.lineWidth = 58; x.lineCap = "round"; x.beginPath(); x.moveTo(272, 270); x.lineTo(356, 354); x.stroke(); bar(x, [[152, 98, 32, 88, 14], [152, 206, 32, 32, 16]]); },
   cross: (x) => bar(x, [[142, 40, 116, 320, 18], [40, 142, 320, 116, 18]]),
+  tower: (x) => { x.lineCap = "round"; x.lineWidth = 26; x.beginPath(); x.moveTo(190, 150); x.lineTo(128, 372); x.moveTo(210, 150); x.lineTo(272, 372); x.stroke(); x.lineWidth = 20; x.beginPath(); x.moveTo(172, 214); x.lineTo(244, 272); x.moveTo(228, 214); x.lineTo(156, 272); x.moveTo(144, 318); x.lineTo(256, 318); x.stroke(); x.beginPath(); x.arc(200, 128, 26, 0, 7); x.fill(); x.lineWidth = 24; for (const r of [70, 116]) { x.beginPath(); x.arc(200, 128, r, -2.7, -0.44); x.stroke(); } },
   cloud: (x) => { for (const [a, b, r] of [[130, 230, 78], [215, 170, 100], [300, 236, 70]]) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); } bar(x, [[120, 220, 190, 88, 30]]); },
   star: (x) => { x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 82 : 190, a = (i * Math.PI) / 5 - Math.PI / 2; x.lineTo(200 + Math.cos(a) * r, 210 + Math.sin(a) * r); } x.fill(); },
   sums: (x) => bar(x, [[90, 40, 44, 150, 10], [37, 93, 150, 44, 10], [230, 93, 140, 44, 10], [230, 250, 140, 40, 10], [230, 315, 140, 40, 10], [92, 236, 42, 42, 21], [37, 286, 150, 38, 10], [92, 334, 42, 42, 21]]),

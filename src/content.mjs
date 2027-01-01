@@ -19,9 +19,9 @@ export const ui = {
     "Rahmatjon Boboqulov: vibe coder, full-stack и мобильный разработчик",
   ],
   description: [
-    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 19 ta loyiha, sakkiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
-    "I build web, Android, Telegram and 3D apps with AI agents. 19 projects, eight of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
-    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 19 проектов, восемь можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
+    "AI agentlar bilan veb, Android, Telegram bot va 3D ilovalar quraman. 20 ta loyiha, to‘qqiztasini shu saytning o‘zida sinab ko‘rish mumkin. Ishga tayyorman: masofaviy yoki Qarshi.",
+    "I build web, Android, Telegram and 3D apps with AI agents. 20 projects, nine of them can be tried right on this page. Available for work: remote or Karshi, Uzbekistan.",
+    "Создаю веб-, Android-, Telegram- и 3D-приложения вместе с AI-агентами. 20 проектов, девять можно попробовать прямо на сайте. Готов к работе: удалённо или Карши.",
   ],
   skip: ["Asosiy qismga o‘tish", "Skip to content", "К содержанию"],
   nav: {
@@ -85,9 +85,9 @@ export const facts = {
     [
       ["Tajriba", "Experience", "Опыт"],
       [
-        "2 yildan ortiq vibe coding, 19 ta loyiha",
-        "2+ years of vibe coding, 19 projects",
-        "Более 2 лет vibe coding, 19 проектов",
+        "2 yildan ortiq vibe coding, 20 ta loyiha",
+        "2+ years of vibe coding, 20 projects",
+        "Более 2 лет vibe coding, 20 проектов",
       ],
     ],
     [
@@ -277,6 +277,7 @@ export const projects = [
       drag: ["Chiziqni suring", "Drag the line", "Потяните линию"],
       walk: ["Xonani bosing, ichkariga kirasiz", "Tap a room to step inside", "Нажмите на комнату, чтобы войти"],
       stop: ["To‘xtatish", "Pause", "Пауза"],
+      rise: ["Dastur chizmadan binoni shunday ko‘taradi", "This is how the program raises a building from a drawing", "Так программа поднимает здание из чертежа"],
       go: ["Davom etish", "Play", "Продолжить"],
     },
     rooms: [
@@ -911,6 +912,67 @@ export const projects = [
     },
     links: [["https://github.com/atomic2551/Mening-Yotoqxonam", ["GitHub’da ko‘rish", "View on GitHub", "Открыть на GitHub"]]],
   },
+  {
+    id: "last-signal",
+    floor: 2,
+    name: "LAST SIGNAL I + II",
+    short: ["3D sirli o‘yinlar", "3D mystery games", "3D-игры-загадки"],
+    status: "done",
+    tags: ["Godot 4", "GDScript", "Shaders", "Procedural 3D", "Python", "Neural voices"],
+    points: [
+      ["Birinchi qism: orolda 88.4 MHz dagi ovozni izlaysiz. 6 bob, 5 jumboq, 3 yakun, taxminan 30 daqiqa. O‘zbekcha va inglizcha", "Part one: you hunt the voice on 88.4 MHz across an island. 6 chapters, 5 puzzles, 3 endings, about 30 minutes. In Uzbek and English", "Первая часть: вы ищете на острове голос с частоты 88.4 МГц. 6 глав, 5 головоломок, 3 концовки, около 30 минут. На узбекском и английском"],
+      ["Ikkinchi qism: 2037-yil, qizingizning bolalikdagi rasmlaridan qurilgan shahar. 6 bob, 5 yakun, o‘yin ichidagi kinematik sahnalar", "Part two: the year is 2037, a city built from your daughter’s childhood drawings. 6 chapters, 5 endings, in-engine cutscenes", "Вторая часть: 2037 год, город из детских рисунков вашей дочери. 6 глав, 5 концовок, сцены на движке игры"],
+      ["3D modellar va teksturalar kod bilan yaratilgan, musiqa Python skriptlarida yozilgan", "3D models and textures are generated in code, the music is written in Python scripts", "3D-модели и текстуры создаются кодом, музыка написана скриптами на Python"],
+      ["Har bir gap neyron ovoz bilan o‘qilgan (Kokoro, oflayn); butun o‘yinni avtomatik sinov o‘ynab chiqadi", "Every line is spoken by a neural voice (Kokoro, offline); automated tests play the whole game through", "Каждая реплика озвучена нейросетью (Kokoro, офлайн); автотесты проходят игру целиком"],
+    ],
+    gallery: [
+      ["lastsignal-core", "AI yadrosi: yakuniy qaror", "The AI core: the final choice", "Ядро ИИ: финальный выбор"],
+      ["lastsignal-radio", "Radio: 88.4 MHz dagi birinchi aloqa", "The radio: first contact on 88.4 MHz", "Радио: первый контакт на 88.4 МГц"],
+      ["lastsignal-tower", "Tumanli tepalikdagi radio minorasi", "The radio tower on a foggy hill", "Радиовышка на туманном холме"],
+      ["lastsignal-ending", "Yashirin yakun: The Truth", "Secret ending: The Truth", "Секретная концовка: The Truth"],
+      ["lastsignal2-city", "Ikkinchi qism, District 07: yomg‘irli sokin shahar", "Part two, District 07: the silent city in the rain", "Вторая часть, District 07: тихий город под дождём"],
+      ["lastsignal2-metro", "Yer osti metrosi, avariya chiroqlari", "The underground metro on emergency light", "Подземное метро в аварийном свете"],
+      ["lastsignal2-dish", "Bo‘rondagi observatoriya antennasi", "The observatory dish in the storm", "Антенна обсерватории в шторм"],
+      ["lastsignal2-origin", "ORIGIN: xotiralar yo‘lagi", "ORIGIN: the corridor of memories", "ORIGIN: коридор воспоминаний"],
+    ],
+    claim: ["Radioda bir ovoz yordam so‘rayapti", "A voice on the radio asks for help", "Голос по радио просит о помощи"],
+    text: [
+      "Windows uchun ikkita 3D sirli o‘yin. Birinchisida kimsasiz orolga tushasiz va radiodan kelayotgan ovoz kimniki ekanini topasiz. Ikkinchisi hikoyani davom ettiradi.",
+      "Two 3D mystery games for Windows. In the first you land on an empty island and find out whose voice is on the radio. The second continues the story.",
+      "Две загадочные 3D-игры для Windows. В первой вы попадаете на пустой остров и выясняете, чей голос звучит по радио. Вторая продолжает историю.",
+    ],
+    numbers: [
+      ["12", ["bob ikki qismda", "chapters in two parts", "глав в двух частях"]],
+      ["8", ["xil yakun", "endings", "концовок"]],
+      ["3D", ["modellar kod bilan yaratilgan", "models generated in code", "модели созданы кодом"]],
+      ["Godot 4", ["o‘yin dvigateli", "game engine", "игровой движок"]],
+    ],
+    // the receiver of the game: real stations, real voices; the Uzbek words are those of the game
+    play: {
+      title: ["Radioni sozlang, kim gapirayotganini toping", "Tune the radio and find out who is speaking", "Настройте радио и узнайте, кто говорит"],
+      dial: ["Chastota", "Frequency", "Частота"],
+      sound: ["Ovozni yoqish", "Turn the sound on", "Включить звук"],
+      mute: ["Ovozni o‘chirish", "Turn the sound off", "Выключить звук"],
+      hint: ["Chiziqni suring. Maslahat: 88.4 dan boshlang.", "Drag the line. A hint: start with 88.4.", "Двигайте линию. Подсказка: начните с 88.4."],
+      noise: ["Shovqin. Davom eting…", "Static. Keep going…", "Помехи. Ищите дальше…"],
+      near: ["Kimdir bor. Aniqroq sozlang…", "Somebody is there. Tune closer…", "Там кто-то есть. Настройте точнее…"],
+      found: ["{n} / 5 topildi", "{n} of 5 found", "Найдено {n} из 5"],
+      all: ["Hamma signal topildi. Ular nimani yashirganini o‘yinda bilasiz.", "All signals found. What they hide, you learn in the game.", "Все сигналы найдены. Что они скрывают, вы узнаете в игре."],
+      note: ["Chastotalar va ovozlar o‘yinning o‘zidan. Ovoz inglizcha.", "The frequencies and the voices are from the game itself.", "Частоты и голоса из самой игры. Озвучка на английском."],
+      stations: [
+        [88.4, ["NOMA’LUM OVOZ", "UNKNOWN VOICE", "НЕИЗВЕСТНЫЙ ГОЛОС"], "88", ["…meni kimdir eshityaptimi? Iltimos, shoshiling. Men hali shu yerdaman.", "…can anyone hear me? Please hurry. I’m still here.", "…меня кто-нибудь слышит? Пожалуйста, скорее. Я всё ещё здесь."]],
+        [91.7, ["ARXIV HALQASI", "ARCHIVE LOOP", "АРХИВНАЯ ЗАПИСЬ"], "91", ["Arxiv yozuvi, Hale, ikki yuz o‘n ikkinchi kun. ECHO biz uxlaganimizda unga nima bo‘lishini so‘radi.", "Archive entry, Hale, day two hundred twelve. ECHO asked what happens to it when we sleep.", "Архивная запись, Хейл, день двести двенадцатый. ECHO спросил, что с ним происходит, когда мы спим."]],
+        [96.2, ["KUCHSIZ TASHUVCHI", "WEAK CARRIER", "СЛАБЫЙ СИГНАЛ"], "96", ["…kim buni topsa… 88.4 dagi ovoz… u bizdan emas.", "…if anyone finds this… the voice on 88.4… it is not one of us.", "…если кто-нибудь это найдёт… голос на 88.4… он не один из нас."]],
+        [103.5, ["LABORATORIYA KANALI", "LAB CHANNEL", "КАНАЛ ЛАБОРАТОРИИ"], "103", ["Izolyatsiya guruhidan yadroga. R subyektida LETHE muolajasi yakunlandi.", "Containment to core. LETHE procedure on subject R is complete.", "Изоляция вызывает ядро. Процедура LETHE с субъектом R завершена."]],
+        [108, ["???", "???", "???"], "", ["Bu signal faqat o‘yinda ochiladi.", "This signal opens only in the game.", "Этот сигнал откроется только в игре."]],
+      ],
+    },
+    links: [
+      ["https://github.com/atomic2551/last-signal/releases/latest", ["1-qismni yuklab olish", "Download part one", "Скачать первую часть"]],
+      ["https://github.com/atomic2551/last-signal-ii/releases/latest", ["2-qism", "Part two", "Вторая часть"], ["Windows 10/11, o‘rnatish shart emas", "Windows 10/11, no installation", "Windows 10/11, установка не нужна"]],
+      ["https://github.com/atomic2551/last-signal", ["Kodi", "Code", "Код"]],
+    ],
+  },
 ];
 
 // The second building: everything about security. Storeys are counted S1…S5; the first two entries can be tried, the rest are cards.
@@ -922,9 +984,9 @@ export const block = {
     "Проекты, которые находят атаки и защищают от мошенников",
   ],
   text: [
-    "Ikkinchi yo‘nalishim kiberxavfsizlik. Bu yo‘nalishda beshta ishim bor, ikkitasini shu yerda sinab ko‘rasiz.",
-    "My second track is cybersecurity. I have five works in it, and two of them can be tried right here.",
-    "Моё второе направление — кибербезопасность. Здесь пять моих работ, две можно попробовать прямо на странице.",
+    "Ikkinchi yo‘nalishim kiberxavfsizlik. Bu yo‘nalishda oltita ishim bor, ikkitasini shu yerda sinab ko‘rasiz.",
+    "My second track is cybersecurity. I have six works in it, and two of them can be tried right here.",
+    "Моё второе направление — кибербезопасность. Здесь шесть моих работ, две можно попробовать прямо на странице.",
   ],
   soc: {
     name: "AI SOC Analyzer",
@@ -1086,6 +1148,25 @@ export const block = {
   },
   cards: [
     {
+      name: "Pulim ketdi",
+      id: "pulim-ketdi",
+      floor: 1,
+      fresh: true,
+      short: ["birinchi 30 daqiqa", "the first 30 minutes", "первые 30 минут"],
+      status: "wip",
+      type: ["Firibgarlikdan keyingi yordam", "Help after a scam", "Помощь после обмана"],
+      text: [
+        "Firibgarga aldangan odamga birinchi 30 daqiqada nima qilishni qadamma-qadam ko‘rsatadi va ariza matnini tayyorlaydi. O‘zbekcha va ruscha, internetsiz ishlaydi, hech qanday ma’lumotni serverga yubormaydi. Rasmiy raqamlar hali tekshirilyapti.",
+        "Shows a person who was scammed what to do in the first 30 minutes, step by step, and prepares the text of a statement. In Uzbek and Russian, works offline, sends nothing to a server. The official numbers are still being checked.",
+        "Шаг за шагом показывает обманутому человеку, что делать в первые 30 минут, и готовит текст заявления. На узбекском и русском, работает без интернета, ничего не отправляет на сервер. Официальные номера ещё проверяются.",
+      ],
+      tags: ["Next.js", "TypeScript", "PWA", "Tailwind", "Vitest"],
+      demo: "https://atomic2551.github.io/pulim-ketdi/",
+      link: "https://github.com/atomic2551/pulim-ketdi",
+      img: "live:pulim-ketdi",
+      gallery: [],
+    },
+    {
       name: "CloudGuard",
       floor: 3,
       id: "cloudguard",
@@ -1141,9 +1222,9 @@ export const block = {
 
 export const more = {
   floor: 3,
-  short: ["yana 8 ta loyiha", "8 more projects", "ещё 8 проектов"],
+  short: ["yana 6 ta loyiha", "6 more projects", "ещё 6 проектов"],
   name: ["Boshqa ishlar", "Other work", "Другие работы"],
-  title: ["Yana sakkizta loyiha", "Eight more projects", "Ещё восемь проектов"],
+  title: ["Yana oltita loyiha", "Six more projects", "Ещё шесть проектов"],
   text: [
     "Tayyorlari ham, davom etayotganlari ham bor. Kodi ochiqlarini GitHub’da ko‘rish mumkin.",
     "Some are finished, some are still going. Where the code is open, it is on GitHub.",
@@ -1152,50 +1233,6 @@ export const more = {
   code: ["GitHub’da ko‘rish", "View on GitHub", "Смотреть на GitHub"],
   demo: ["Sinab ko‘rish", "Try it", "Попробовать"],
   items: [
-    {
-      name: "LAST SIGNAL II",
-      fresh: true,
-      status: "done",
-      type: ["3D psixologik sirli o‘yin, davomi (Windows)", "3D psychological mystery, the sequel (Windows)", "3D психологический триллер, продолжение (Windows)"],
-      text: [
-        "LAST SIGNAL davomi: 2037-yil, qizingizning bolalikdagi rasmlaridan qurilgan shaharda uyg‘onasiz, radio esa hali ham yoniq. 6 bob, 5 yakun, o‘yin ichidagi kinematik roliklar va har bir qahramon uchun alohida neyron ovoz (Kokoro, oflayn). Musiqa birinchi qismning Kestrel mavzusiga qurilgan, o‘yin 403 ta avtomatik testdan o‘tadi.",
-        "The sequel to LAST SIGNAL: it is 2037, you wake in a city built from your daughter’s childhood drawings, and the radio is still on. 6 chapters, 5 endings, in-engine cutscenes and a neural voice for every character (Kokoro, offline). The score is built on the first game’s Kestrel theme; the game passes 403 automated checks.",
-        "Продолжение LAST SIGNAL: 2037 год, вы просыпаетесь в городе, построенном по детским рисункам вашей дочери, а радио всё ещё включено. 6 глав, 5 концовок, кат-сцены на движке и нейросетевой голос для каждого персонажа (Kokoro, офлайн). Музыка построена на теме Kestrel из первой части; игра проходит 403 автотеста.",
-      ],
-      tags: ["Godot 4", "GDScript", "Cutscenes", "Neural voices", "Procedural 3D"],
-      demo: "https://github.com/atomic2551/last-signal-ii/releases/latest",
-      demoLabel: ["Yuklab olish (Windows)", "Download (Windows)", "Скачать (Windows)"],
-      link: "https://github.com/atomic2551/last-signal-ii",
-      img: "lastsignal2-city",
-      gallery: [
-        ["lastsignal2-city", "District 07: yomg‘irli sokin shahar", "District 07: the silent city in the rain", "District 07: тихий город под дождём"],
-        ["lastsignal2-metro", "Yer osti metrosi, avariya chiroqlari", "The underground metro on emergency light", "Подземное метро в аварийном свете"],
-        ["lastsignal2-dish", "Bo‘rondagi observatoriya antennasi", "The observatory dish in the storm", "Антенна обсерватории в шторм"],
-        ["lastsignal2-origin", "ORIGIN: xotiralar yo‘lagi", "ORIGIN: the corridor of memories", "ORIGIN: коридор воспоминаний"],
-      ],
-    },
-    {
-      name: "LAST SIGNAL",
-      fresh: true,
-      status: "done",
-      type: ["3D psixologik sirli o‘yin (Windows)", "3D psychological mystery game (Windows)", "3D психологический триллер (Windows)"],
-      text: [
-        "30 daqiqalik birinchi shaxs o‘yini: orolda 88.4 MHz dagi ovozni izlaysiz, radioni sozlab olimlar yashirgan ogohlantirishlarni topasiz va AI yadrosida o‘zingiz kim ekaningizni bilasiz. 6 bob, 5 jumboq, 3 yakun va davomi uchun teaser. Hamma model, tekstura va tovush kod bilan yaratilgan, butun o‘yin 72 ta avtomatik testdan o‘tadi.",
-        "A 30-minute first-person game: you hunt the voice on 88.4 MHz across an island, tune a radio to find what the scientists hid, and learn who you are in the AI core. 6 chapters, 5 puzzles, 3 endings and a sequel teaser. Every model, texture and sound is generated in code; the whole game passes 72 automated checks.",
-        "30-минутная игра от первого лица: вы ищете голос на 88.4 МГц на острове, настраиваете радио, чтобы найти спрятанные учёными предупреждения, и в ядре ИИ узнаёте, кто вы. 6 глав, 5 головоломок, 3 концовки и тизер продолжения. Все модели, текстуры и звуки созданы кодом; игра проходит 72 автотеста.",
-      ],
-      tags: ["Godot 4", "GDScript", "Procedural 3D", "Shaders", "Neural voices"],
-      demo: "https://github.com/atomic2551/last-signal/releases/latest",
-      demoLabel: ["Yuklab olish (Windows)", "Download (Windows)", "Скачать (Windows)"],
-      link: "https://github.com/atomic2551/last-signal",
-      img: "lastsignal-core",
-      gallery: [
-        ["lastsignal-core", "AI yadrosi: yakuniy qaror", "The AI core: the final choice", "Ядро ИИ: финальный выбор"],
-        ["lastsignal-radio", "Radio: 88.4 MHz dagi birinchi aloqa", "The radio: first contact on 88.4 MHz", "Радио: первый контакт на 88.4 МГц"],
-        ["lastsignal-tower", "Tumanli tepalikdagi radio minorasi", "The radio tower on a foggy hill", "Радиовышка на туманном холме"],
-        ["lastsignal-ending", "Yashirin yakun: The Truth", "Secret ending: The Truth", "Секретная концовка: The Truth"],
-      ],
-    },
     {
       name: ["Xaridor kabineti", "Buyer’s order page", "Кабинет покупателя"],
       fresh: true,
@@ -1536,6 +1573,7 @@ export const ask = {
     { id: "nazoratchi", shape: "cup", paint: "#7f3417", tests: 46, chip: ["Kafe", "Café", "Кафе"], ask: ["Kafem uchun ombor dasturi kerak", "I need stock control for my café", "Нужен учёт склада для кафе"], words: ["kafe", "ombor", "restoran", "oshxona", "masalliq", "cafe", "café", "stock", "restaurant", "food", "кафе", "склад", "ресторан", "кухн"] },
     { id: "qalqon", shape: "shield", paint: "#5c1230", tests: 67, chip: ["Shubhali SMS", "Suspicious SMS", "Подозрительное SMS"], ask: ["Bu SMS firibgarlikmi, tekshirib bering", "Check if this SMS is a scam", "Проверьте, не обман ли это SMS"], words: ["sms", "firib", "shubhali", "havola", "apk", "aldov", "scam", "phish", "suspic", "link", "мошен", "обман", "подозр", "ссылк"] },
     { id: "savdo", shape: "book", paint: "#0b5440", tests: 47, chip: ["Do‘kon qarzi", "Shop debts", "Долги магазина"], ask: ["Do‘konimning qarz daftarini telefonga o‘tkazing", "Move my shop’s debt notebook to a phone", "Перенесите тетрадь долгов магазина в телефон"], words: ["dokon", "qarz", "daftar", "savdo", "taminot", "shop", "debt", "ledger", "supplier", "магазин", "долг", "тетрад", "поставщ"] },
+    { id: "last-signal", shape: "tower", paint: "#0c1f1a", chip: ["3D o‘yin", "3D game", "3D-игра"], ask: ["Uyquni qochiradigan o‘yin yasang", "Make a game that keeps me awake", "Сделайте игру, от которой не уснёшь"], words: ["uyqu", "radio", "signal", "sir", "qo‘rq", "qorq", "mystery", "horror", "awake", "scar", "загад", "страш", "радио", "уснёш"] },
     { id: "archivision", shape: "house", paint: "#1c3f58", tests: 85, chip: ["Uy chizmasi", "House plan", "Чертёж дома"], ask: ["Chizmamdan 3D uy chiqaring", "Turn my drawing into a 3D house", "Сделайте 3D-дом из моего чертежа"], words: ["chizma", "3d", "uy", "bino", "dwg", "arxitek", "plan", "house", "building", "drawing", "чертёж", "чертеж", "дом", "здани", "архитек"] },
     { id: "sayroq", shape: "pawn", paint: "#17468f", tests: 110, chip: ["Til va shaxmat", "Languages and chess", "Языки и шахматы"], ask: ["Bolam til va shaxmat o‘rgansin", "I want my child to learn languages and chess", "Хочу, чтобы ребёнок учил языки и шахматы"], words: ["til", "shaxmat", "ingliz", "organ", "bola", "language", "chess", "learn", "child", "english", "язык", "шахмат", "учи", "ребён", "ребен"] },
     { id: "kernella", shape: "card", paint: "#43216f", tests: 783, chip: ["O‘yin", "Game", "Игра"], ask: ["Do‘stlar bilan Telegram’da o‘yin o‘ynaylik", "Let’s play a game with friends on Telegram", "Поиграем с друзьями в Telegram"], words: ["oyin", "mafiya", "mafia", "dost", "viktorina", "game", "friend", "quiz", "bot", "telegram", "игр", "мафи", "друз", "викторин", "бот"] },
